@@ -501,7 +501,7 @@ details[open].cal summary{margin-bottom:8px}
 </div></section>
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="135" data-d="2026-12-22">Build 135 · 22 Dec 2026</span>. The same build number on GitHub and on the published page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="137" data-d="2026-12-22">Build 137 · 22 Dec 2026</span>. The same build number on GitHub and on the published page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -3363,7 +3363,7 @@ $('phCopy').onclick=async()=>{const t=$('phUrl').textContent;try{await navigator
 /* Install as an app. tools/build-app.js makes a copy of this page with an app manifest, for a web address of its own. There, the menu gets
    an Install button and the page keeps itself on the device for use without a connection. The page on Claude has no manifest, because it
    runs in Claude's frame where nothing can be installed; once APPURL holds the app's address, its Install button leads there instead. */
-const APPURL='',AP={host:!!document.querySelector('link[rel="manifest"]')&&/^https?:$/.test(location.protocol),ask:null,wait:null,ready:false,
+const APPURL='https://drugs-bunnny.github.io/shuffleboard-physics-app/',AP={host:!!document.querySelector('link[rel="manifest"]')&&/^https?:$/.test(location.protocol),ask:null,wait:null,ready:false,
  app:['standalone','fullscreen','minimal-ui'].some(m=>matchMedia(`(display-mode:${m})`).matches)||navigator.standalone===true};
 if(AP.host||APPURL){
  const nb=document.createElement('button');nb.id='apBtn';nb.type='button';$('vtabs').append(nb);$('apBox').hidden=false;
