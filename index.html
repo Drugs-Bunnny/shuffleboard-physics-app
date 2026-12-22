@@ -35,9 +35,9 @@ p{margin:0 0 .8em;max-width:68ch}
 .vseg{margin-top:10px;gap:6px}.vseg button{min-height:38px;padding:4px 12px;font-size:15px}
 .tablefig.off{position:absolute;left:0;top:0;width:100%;visibility:hidden;pointer-events:none}
 .altfig{min-height:0;height:clamp(230px,min(38vw,52vh),480px);margin:12px 0 8px;border-radius:6px;box-shadow:0 10px 24px #0007;overflow:hidden;background:#160d08}.altfig[hidden]{display:none}#altCap{margin-bottom:8px}.glfig{height:clamp(300px,min(50vw,64vh),660px)}.glfig canvas{touch-action:none;cursor:grab;outline-offset:-3px}.glfig canvas:active{cursor:grabbing}#glMsg{position:absolute;inset:0;display:grid;place-content:center;color:#f4e6cf;background:#160d08}#glMsg[hidden],#camSeg[hidden],#glNote[hidden]{display:none}#camSeg{margin:0 0 8px}#glMore{margin:0 0 8px;font-size:14px;color:#c9b498}#glMore summary{cursor:pointer;min-height:32px;padding:4px 0;color:var(--maple)}
-@media(max-width:600px){.altfig{height:clamp(260px,105vw,560px)}.glfig{height:clamp(240px,125vw,max(240px,100svh - 398px))}#camSeg.vseg{display:grid;grid-template-columns:repeat(5,minmax(0,auto));gap:6px;margin:0 0 8px;padding:0;overflow:visible}#camSeg.vseg[hidden]{display:none}#camSeg.vseg button{padding:4px 2px}#camSeg #camFol{grid-column:1/-1}.on3d #flSlot{display:none}.seg.vseg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}.vseg button{flex:none;font-size:14px;padding:4px 11px}.hero .lede{display:none}}
+@media(max-width:600px){.altfig{height:clamp(260px,105vw,560px)}.glfig{height:clamp(240px,125vw,max(240px,100svh - 408px))}#camSeg.vseg{display:grid;grid-template-columns:repeat(5,minmax(0,auto));gap:6px;margin:0 0 8px;padding:0;overflow:visible}#camSeg.vseg[hidden]{display:none}#camSeg.vseg button{padding:4px 2px}#camSeg #camFol{grid-column:1/-1}.on3d #flSlot{display:none}.hero .lede{display:none}}
 .tablefig{min-height:0;height:clamp(110px,16vw,210px);margin:12px 0 8px;border-radius:6px;box-shadow:0 10px 24px #0007}
-#flTxt{margin:2px 0 8px;max-width:110ch}#flSlot label{display:none}#flSlot button{width:100%;margin:2px 0 8px}
+#flTxt{margin:2px 0 8px;max-width:110ch}#flSlot label{display:none}#flSlot{display:flex;gap:6px}#flSlot>div{flex:1}#flSlot button{width:100%;margin:2px 0 8px;padding:6px 4px}.stage:not(.ontop) #flSlot #aimBox{display:none}
 /* flicking on a phone: the whole table fits between the tabs and the bar, and the speed slider steps aside */
 @media(max-width:600px){body.flick #dockV{display:none}body.flick .tablefig{height:min(560px,calc(100dvh - 172px))}body.flick .altfig{height:min(clamp(260px,105vw,560px),calc(100dvh - 172px))}}
 #flLine{display:none}@media(max-width:600px){body.flick #flLine{display:block;margin:0 0 6px;font-weight:600;font-size:15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
@@ -105,9 +105,9 @@ ol li{margin-bottom:.5em;max-width:68ch}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 /* on phones the table fits above a dock with the release speed, the shot type and Shoot, which stays at the bottom of the screen while the simulator is in view */
 .dock{display:none}
-@media(max-width:600px){.tablefig{height:max(430px,min(200vw,100svh - 262px))}
-.dock{display:block;position:sticky;bottom:0;z-index:20;margin:16px calc(-1*max(5vw,16px)) 0;padding:8px max(5vw,16px) calc(10px + env(safe-area-inset-bottom));background:#2f110a;border-top:1px solid #ffffff3a;box-shadow:0 -6px 18px #0006}
-.dock input[type=range]{height:32px}.dockrow{display:grid;grid-template-columns:3fr 1.25fr;gap:6px}.dockrow .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.dockrow button{padding:6px 2px}
+@media(max-width:600px){.tablefig{height:max(330px,min(200vw,100svh - 268px))}
+.dock{display:block;position:sticky;bottom:0;z-index:20;margin:16px calc(-1*max(5vw,16px)) 0;padding:6px max(5vw,16px) calc(8px + env(safe-area-inset-bottom));background:#2f110a;border-top:1px solid #ffffff3a;box-shadow:0 -6px 18px #0006}
+.dock input[type=range]{height:26px}.dockrow{display:grid;grid-template-columns:3fr 1.25fr;gap:6px}.dockrow .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.dockrow button{padding:6px 2px}
 .dock .tipbox{top:auto;bottom:calc(100% + 6px)}}
 #gameTxt{margin-top:8px}.mc{border-left-color:#c8202e}.mc[hidden]{display:none}.mc table{border-collapse:collapse;font-size:15px}.mc th,.mc td{padding:4px 10px;border-bottom:1px solid #ffffff22;text-align:left}.mc td.n{text-align:right;font-variant-numeric:tabular-nums}.mc ol{margin:6px 0;padding-left:22px}.mc li{margin:3px 0}.mc summary{cursor:pointer;font-weight:700;margin-top:10px}.mc .btns{margin-top:8px}.mcrev{border-top:1px solid #ffffff26;margin-top:10px;padding-top:8px}.mcrev:empty{display:none}
 /* controls sit in four labelled groups; the close-up shows the scoring end bigger, same true shape */
@@ -169,7 +169,7 @@ details.cal summary{list-style:none;cursor:pointer;display:flex;justify-content:
 .stage.up .tablefig{height:clamp(480px,100svh - 216px,1000px);max-width:360px;margin-inline:auto}
 .stage.up .zoomfig{height:520px;max-width:360px}
 .stage.flat .tablefig{height:auto}.stage.flat .zoomfig{height:clamp(190px,30vw,400px)}
-@media(max-width:600px){.viewrow{display:block}.viewrow .vseg{max-width:none}#dirSeg{margin-top:6px}.viewrow+.stage .tablefig{margin-top:8px}.stage:not(.flat) .tablefig{height:max(430px,min(200vw,100svh - 306px));max-width:none}.stage.up .zoomfig{height:min(115vw,62vh);max-width:none}body.flick .stage:not(.flat) .tablefig{height:min(560px,calc(100dvh - 172px))}}
+@media(max-width:600px){.viewrow+.stage .tablefig{margin-top:8px}.stage:not(.flat) .tablefig{height:max(330px,min(200vw,100svh - 268px));max-width:none}.stage.up .zoomfig{height:min(115vw,62vh);max-width:none}body.flick .stage:not(.flat) .tablefig{height:min(560px,calc(100dvh - 172px))}}
 @media(min-width:900px){.stage.up{position:relative;padding-left:264px}.stage.up .tablecol{position:absolute;left:0;top:0;bottom:0;width:240px}.stage.up .tablefig{position:sticky;top:60px;margin:12px 0 8px}.stage.up .legend{padding-top:12px}
 .stage.up .zoomwrap:not([hidden]){display:grid;grid-template-columns:360px minmax(0,1fr);gap:20px;align-items:start}.stage.up #zoomCap{margin-top:14px}}
 details.cal summary::-webkit-details-marker{display:none}details.cal summary h3{margin:0}
@@ -177,6 +177,32 @@ details.cal summary::-webkit-details-marker{display:none}details.cal summary h3{
 details[open].cal .sumh{font-size:0}details[open].cal .sumh::after{content:"▴";font-size:14px}
 details[open].cal summary{margin-bottom:8px}
 @media(max-width:600px){.deck,.tools{padding:10px}.bar{display:grid;gap:8px}.bar .seg,.bar .btns{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}.bar .seg button{grid-column:span 4}.bar .btns button{grid-column:span 3;padding:6px 3px;font-size:14px;line-height:1.15}.bar #go,.bar #cmp{grid-column:span 6}}
+/* the more you rarely need, folded; small headings inside the settings tabs */
+.more{margin:4px 0 8px;font-size:14px;color:#c9b498}.more summary{cursor:pointer;min-height:32px;padding:5px 0;color:var(--maple)}.more .note{margin:0 0 8px}#scaleMore{margin-top:14px}
+.hero .grp a,.hero .more a{color:var(--maple)}
+.sh{grid-column:1/-1;font:600 14px Oswald,sans-serif;letter-spacing:.06em;color:var(--maple);margin:8px 0 -6px;padding-top:12px;border-top:1px solid #ffffff24}.sh:first-child{margin-top:0;padding-top:0;border-top:0}
+#vwMore,.acch,#resLine{display:none}
+/* phones: one row of views with the rest under More, whole tab names, switches beside their labels, and the last result in the bar at the bottom */
+@media(max-width:600px){
+.hero{padding-top:10px}.hero h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0)}
+.viewrow{display:flex;flex-wrap:wrap;gap:6px}.viewrow .vseg{display:contents}.viewrow button,#camSeg button{min-height:40px;font-size:15px;padding:4px 8px}.viewrow button{flex:1 1 auto;white-space:nowrap}
+#vwMore{display:block}#vwMore.on{background:var(--maple);color:var(--walnut);border-color:var(--maple)}
+.viewrow [data-v=far],.viewrow [data-v=side],.viewrow [data-v=curve]{order:1}.viewrow [data-d]{order:2}
+.viewrow:not(.more) :is([data-v=far],[data-v=side],[data-v=curve],[data-d]),.viewrow #dirSeg[hidden] button{display:none}
+#resLine{display:block;margin:0 0 2px;font-weight:600;font-size:15px;line-height:20px;min-height:20px;color:#fff}body.flick #resLine{display:none}
+.legend.one{display:none}#out{font-size:17px;margin-top:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;border:0;margin-top:10px}.tabs button{flex:1 1 auto;border:1px solid #ffffff30;border-radius:8px;padding:6px 10px;font-size:15px;min-height:42px}.tabs button[aria-selected=true]{background:var(--maple);color:var(--walnut);border-color:var(--maple)}.tabs button[hidden]{display:none}
+[data-tabset=deck]>.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}[data-tabset=deck]>.tabs button{padding:6px 2px}.tabs button[data-s]{font-size:0}.tabs button[data-s]::after{content:attr(data-s);font-size:15px}
+.bar{grid-template-columns:minmax(0,1fr)}.bar .btns #cmp,.bar .btns #reset{grid-column:span 6}.bar .btns #reset{order:1}.bar .btns :is(#slow,#still,#sndBar){grid-column:span 4;order:2}
+.stack td:first-child{text-align:left;font-size:16px}.stack td:first-child::before{content:none}.ctrls{gap:12px}.ctrls .btns{gap:6px}.ctrls .btns button{padding:8px 10px;font-size:15px}.ctrls input[type=range]{display:block;height:32px}
+.ctrls .sw{display:flex;align-items:center;justify-content:space-between;gap:10px}.sw>label{flex:1 1 0}.sw .seg{flex:none;gap:6px;flex-wrap:nowrap}.sw .seg button{padding:6px 12px}
+/* Learn, Calibrate and the home-screen steps: each section folds to a row with its title, one open at a time */
+nav .sub{display:none}html[data-view=learn],html[data-view=calibrate]{scroll-padding-top:46px}
+.acc{padding-block:0}.acc.open{padding-bottom:24px}.acc:not(.open)>.wrap,.acc h2:not(.acch){display:none}
+.acch{display:block;margin:0 calc(-1*max(5vw,16px));letter-spacing:0}.acch button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;min-height:68px;padding:10px max(5vw,16px);border:0;border-radius:0;background:none;color:var(--ink);text-align:left;font:600 20px/1.15 Oswald,Impact,sans-serif}
+.acch small{display:block;margin-top:4px;font:400 15px/1.3 "Source Sans 3",sans-serif;color:var(--muted)}.acch button::after{content:"▾";font:400 18px/1 sans-serif;color:var(--muted)}.acc.open .acch button::after{content:"▴"}.acch button:focus-visible{outline-offset:-3px}
+.lgrid{gap:10px}.lgrid .card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px}.lgrid .card>*{grid-column:1/-1;margin:0}.lgrid .card>h3{grid-column:1}.lgrid .card>.btns{grid-column:2;grid-row:1}
+}
 </style></head><body>
 
 <nav class="top" id="nav" aria-label="Parts of the page"><div class="vtabs" id="vtabs"><button data-pv="play" aria-current="page">Play</button><button data-pv="learn">Learn</button><button data-pv="calibrate">Calibrate</button></div>
@@ -187,7 +213,8 @@ details[open].cal summary{margin-bottom:8px}
 <header class="hero band"><div class="wrap">
 <h1>Shuffleboard shot physics<span class="bnum" id="bnum"></span></h1>
 <p class="lede">Your 12 ft Nordic Standard, drawn to scale. Set a throw and press <b>Shoot</b>.</p>
-<div class="viewrow"><div class="seg vseg" id="viewSeg" role="group" aria-label="Table view"><button data-v="top" aria-pressed="true">Top down</button><button data-v="3d" aria-pressed="false">3D</button><button data-v="shoot" aria-pressed="false">Shooter's eye</button><button data-v="far" aria-pressed="false">Scoring end</button><button data-v="side" aria-pressed="false">From the side</button><button data-v="curve" aria-pressed="false">Curve, exaggerated</button></div>
+<div class="viewrow" id="viewRow"><div class="seg vseg" id="viewSeg" role="group" aria-label="Table view"><button data-v="top" aria-pressed="true">Top down</button><button data-v="3d" aria-pressed="false">3D</button><button data-v="shoot" aria-pressed="false">Shooter's eye</button><button data-v="far" aria-pressed="false">Scoring end</button><button data-v="side" aria-pressed="false">From the side</button><button data-v="curve" aria-pressed="false">Curve, exaggerated</button></div>
+<button id="vwMore" aria-expanded="false" aria-controls="viewRow">More ▾</button>
 <div class="seg vseg" id="dirSeg" role="group" aria-label="Which way the table lies in Top down"><button data-d="h" aria-pressed="true">↔ Horizontal</button><button data-d="v" aria-pressed="false">↕ Vertical</button></div></div>
 <div class="stage" id="stage">
 <div class="tablecol"><div class="fig tablefig"><canvas id="tbl" aria-label="Top-down view of a shuffleboard table with simulated puck paths"></canvas></div></div>
@@ -216,7 +243,7 @@ details[open].cal summary{margin-bottom:8px}
  <div><label for="rel">Release point <output id="relO"></output></label><input id="rel" type="range" min="5" max="45" step="1" value="30"></div>
  <div><label for="push">Wrist push <output id="pushO"></output></label><input id="push" type="range" min="-10" max="10" step="0.1" value="0"></div>
  <div><label for="spin">Spin rate (twist shots) <output id="spinO"></output></label><input id="spin" type="range" min="0.2" max="6" step="0.1" value="1.5"></div>
- <div><label>Aim</label><div class="btns"><button id="aimOn" aria-pressed="false" title="Tap a spot on the board and the release speed and line to stop there are worked out">Tap the board to aim</button></div></div>
+ <div id="aimBox"><label>Aim</label><div class="btns"><button id="aimOn" aria-pressed="false" title="Tap a spot on the board and the release speed and line to stop there are worked out">Tap the board to aim</button></div></div>
  <div id="flBox"><label>Shoot by hand</label><div class="btns"><button id="flOn" aria-pressed="false" title="Flick a puck up the table with a finger or the mouse: how fast you flick sets the release speed">Flick to shoot</button></div></div>
 </div></div>
 <div class="grp" data-tab="Table"><h3>Table</h3><div class="ctrls">
@@ -229,29 +256,35 @@ details[open].cal summary{margin-bottom:8px}
  <div><label for="lh">Lump height (lumpy sand) <output id="lhO"></output></label><input id="lh" type="range" min="0.01" max="0.1" step="0.01" value="0.02" disabled></div>
 </div></div>
 <div class="grp" data-tab="Pucks and games"><h3>Pucks on the board and games</h3><div class="ctrls">
- <div><label>Pucks on the board <output id="bdO"></output></label><div class="btns"><button id="bdAdd">Add puck</button><button id="bdKeep" disabled title="Make where everything stopped the new board">Keep positions</button><button id="bdClr" disabled>Clear</button><button id="bdUndo" disabled title="Undo the last change to the pucks on the board (Ctrl+Z)">Undo</button></div></div>
- <div><label>Colour of added pucks</label><div class="seg" id="bdCol"><button data-c="a" aria-pressed="true">Amber</button><button data-c="r" aria-pressed="false">Red</button><button data-c="b" aria-pressed="false">Blue</button></div></div>
- <div class="wide"><label for="shCode">Share this setup: the board and the throw</label><div class="btns"><button id="shGo" title="Put this board and throw into the page's link">Share this setup</button><button id="shCopy" hidden>Copy link</button><input id="shCode" type="text" spellcheck="false" autocomplete="off" placeholder="or paste a setup code or link here" style="flex:1 1 220px;min-height:44px;border-radius:8px;padding:6px 10px;font:15px 'Source Sans 3',sans-serif;background:#ffffff14;color:inherit;border:1px solid #ffffff40"><button id="shLoad">Load</button></div><p class="note" id="shOut" aria-live="polite" style="margin-top:6px"></p></div>
- <div><label>Match: red against blue, 4 pucks each a round</label><div class="btns"><button id="gmGo">Play a match</button><button id="gmNext" hidden>Next round</button></div></div>
- <div class="wide"><p class="note">In a match the beads on the table's rails keep the score: Red's counter is by the shooter, Blue's is at the scoring end, and one bead is slid to the coloured post for each point.</p></div>
- <div><label>Play to</label><div class="seg" id="gmTo"><button data-t="15" aria-pressed="true">15 points</button><button data-t="21" aria-pressed="false">21 points</button></div></div>
- <div><label>Blue is played by</label><div class="seg" id="gmCpu"><button data-c="0" aria-pressed="true">A person</button><button data-c="1" aria-pressed="false">The computer</button></div></div>
- <div><label>Coach notes before and after each throw</label><div class="seg" id="gmCo"><button data-o="1" aria-pressed="true">On</button><button data-o="0" aria-pressed="false">Off</button></div></div>
+ <h4 class="sh">Pucks on the board</h4>
+ <div><label>On the board now <output id="bdO"></output></label><div class="btns"><button id="bdAdd">Add puck</button><button id="bdKeep" disabled title="Make where everything stopped the new board">Keep positions</button><button id="bdClr" disabled>Clear</button><button id="bdUndo" disabled title="Undo the last change to the pucks on the board (Ctrl+Z)">Undo</button></div></div>
+ <div class="sw"><label>Colour of added pucks</label><div class="seg" id="bdCol"><button data-c="a" aria-pressed="true">Amber</button><button data-c="r" aria-pressed="false">Red</button><button data-c="b" aria-pressed="false">Blue</button></div></div>
+ <h4 class="sh">Match</h4>
+ <div><label>Red against blue, 4 pucks each a round</label><div class="btns"><button id="gmGo">Play a match</button><button id="gmNext" hidden>Next round</button></div></div>
+ <div class="wide"><p class="note">The beads on the rails keep the score: Red's by the shooter, Blue's at the scoring end.</p></div>
+ <div class="sw"><label>Play to</label><div class="seg" id="gmTo"><button data-t="15" aria-pressed="true">15 points</button><button data-t="21" aria-pressed="false">21 points</button></div></div>
+ <div class="sw"><label>Blue is played by</label><div class="seg" id="gmCpu"><button data-c="0" aria-pressed="true">A person</button><button data-c="1" aria-pressed="false">The computer</button></div></div>
+ <div class="sw"><label>Coach notes before and after each throw</label><div class="seg" id="gmCo"><button data-o="1" aria-pressed="true">On</button><button data-o="0" aria-pressed="false">Off</button></div></div>
+ <h4 class="sh">Share</h4>
+ <div class="wide"><label for="shCode">The board and the throw, as a link or code</label><div class="btns"><button id="shGo" title="Put this board and throw into the page's link">Share this setup</button><button id="shCopy" hidden>Copy link</button><input id="shCode" type="text" spellcheck="false" autocomplete="off" placeholder="or paste a setup code or link here" style="flex:1 1 220px;min-height:44px;border-radius:8px;padding:6px 10px;font:15px 'Source Sans 3',sans-serif;background:#ffffff14;color:inherit;border:1px solid #ffffff40"><button id="shLoad">Load</button></div><p class="note" id="shOut" aria-live="polite" style="margin-top:6px"></p></div>
 </div></div>
 <div class="grp" data-tab="View and estimates"><h3>View and estimates</h3><div class="ctrls">
- <div><label>Where it could land (single shots)</label><div class="seg" id="cloud"><button data-k="1" aria-pressed="true">Show</button><button data-k="0" aria-pressed="false">Hide</button></div></div>
+ <h4 class="sh">Show after a shot</h4>
+ <div class="sw"><label>Why it stopped there</label><div class="seg" id="wySeg"><button data-y="1" aria-pressed="true">Show</button><button data-y="0" aria-pressed="false">Hide</button></div></div>
+ <div class="sw"><label>Where it could land</label><div class="seg" id="cloud"><button data-k="1" aria-pressed="true">Show</button><button data-k="0" aria-pressed="false">Hide</button></div></div>
+ <div class="sw"><label>Ghost stops: what each estimate changes</label><div class="seg" id="ghost"><button data-g="1" aria-pressed="true">Show</button><button data-g="0" aria-pressed="false">Hide</button></div></div>
+ <div class="sw"><label>Hit bars: how firm and square</label><div class="seg" id="hbSeg"><button data-h="1" aria-pressed="true">Show</button><button data-h="0" aria-pressed="false">Hide</button></div></div>
+ <div class="sw"><label>Hit replay</label><div class="seg" id="rpSeg"><button data-r="1" aria-pressed="true">Show</button><button data-r="0" aria-pressed="false">Hide</button></div></div>
+ <div class="sw"><label>Forces and energy</label><div class="seg" id="nrgSeg"><button data-n="1" aria-pressed="true">Show</button><button data-n="0" aria-pressed="false">Hide</button></div></div>
+ <h4 class="sh">Picture and sound</h4>
+ <div class="sw"><label>Close-up of the scoring end</label><div class="seg" id="zoomSeg"><button data-z="1" aria-pressed="true">Show</button><button data-z="0" aria-pressed="false">Hide</button></div></div>
+ <div class="sw"><label>Sound: sand slide and hits</label><div class="seg" id="sndSeg"><button data-s="1" aria-pressed="false">On</button><button data-s="0" aria-pressed="true">Off</button></div></div>
+ <h4 class="sh">Estimates in the model</h4>
  <div><label for="rerr">Release error, <span id="rerrL">an estimate</span> <output id="rerrO"></output></label><input id="rerr" type="range" min="0.5" max="3" step="0.1" value="1"></div>
- <div><label>Which way spin bends the puck</label><div class="seg" id="bend"><button data-r="0" aria-pressed="true" title="The model's guess">↻ left</button><button data-r="1" aria-pressed="false" title="Reversed from the model's guess">↻ right</button></div></div>
  <div><label for="beta">Front-edge load from tilt and sand plowing <output id="betaO"></output></label><input id="beta" type="range" min="0" max="0.4" step="0.01" value="0.16"></div>
  <div><label for="ki">Weight spread in the puck, an estimate <output id="kiO"></output></label><input id="ki" type="range" min="0.5" max="0.62" step="0.01" value="0.5"></div>
- <div><label>Ghost stops: what each estimate changes (single shots)</label><div class="seg" id="ghost"><button data-g="1" aria-pressed="true">Show</button><button data-g="0" aria-pressed="false">Hide</button></div></div>
- <div><label>Hit bars: how firm and how square a hit is</label><div class="seg" id="hbSeg"><button data-h="1" aria-pressed="true">Show</button><button data-h="0" aria-pressed="false">Hide</button></div></div>
- <div><label>Forces and energy readout (single shots)</label><div class="seg" id="nrgSeg"><button data-n="1" aria-pressed="true">Show</button><button data-n="0" aria-pressed="false">Hide</button></div></div>
- <div><label>Why did that happen? Each effect's share (single shots)</label><div class="seg" id="wySeg"><button data-y="1" aria-pressed="true">Show</button><button data-y="0" aria-pressed="false">Hide</button></div></div>
- <div><label>Hit replay, frame by frame (single shots)</label><div class="seg" id="rpSeg"><button data-r="1" aria-pressed="true">Show</button><button data-r="0" aria-pressed="false">Hide</button></div></div>
+ <div class="sw"><label>Which way spin bends the puck</label><div class="seg" id="bend"><button data-r="0" aria-pressed="true" title="The model's guess">↻ left</button><button data-r="1" aria-pressed="false" title="Reversed from the model's guess">↻ right</button></div></div>
  <div class="wide"><a href="#phone" id="phLink">Put this page on your phone's home screen</a></div>
- <div><label>Sound: sand slide and hits</label><div class="seg" id="sndSeg"><button data-s="1" aria-pressed="false">On</button><button data-s="0" aria-pressed="true">Off</button></div></div>
- <div><label>Close-up of the scoring end</label><div class="seg" id="zoomSeg"><button data-z="1" aria-pressed="true">Show</button><button data-z="0" aria-pressed="false">Hide</button></div></div>
 </div></div>
 </div></div>
 <div class="lesson mc" id="mc" hidden><div class="lhead"><span class="k">Match coach</span></div><div id="mcAd" aria-live="polite"></div><div id="mcRev" class="mcrev" aria-live="polite"></div>
@@ -277,27 +310,27 @@ details[open].cal summary{margin-bottom:8px}
 </div>
 <div class="tools"><h2 class="th">Helpers</h2><div class="tabset" data-tabset="tools"><div class="tabs" role="tablist" aria-label="Helpers"></div>
 <div class="tgt" id="wiBox" data-tab="What if"><h3>What if: the same shot with one thing changed</h3>
-<p class="note">Throws the shot as set and again with one thing changed, both paths on the table at once (as set in dark, the change in orange, which lies on top where the two paths are the same), and explains the difference: the simple rule for that change next to what the simulator gives.</p>
+<p class="note">Throws your shot twice, with one thing changed, and explains the difference.</p><details class="more"><summary>How it works</summary><p class="note">Throws the shot as set and again with one thing changed, both paths on the table at once (as set in dark, the change in orange, which lies on top where the two paths are the same), and explains the difference: the simple rule for that change next to what the simulator gives.</p></details>
 <div class="btns"><select id="wiK" style="flex:1 1 200px;width:auto;margin:0" aria-label="What to change"></select><select id="wiV" style="flex:1 1 220px;width:auto;margin:0" aria-label="Change it to"></select><button id="wiGo">Compare</button></div>
 <div id="wiOut" class="note ahout" style="margin-top:8px" aria-live="polite"></div></div>
 <div class="tgt" id="zsBox" data-tab="Zone speeds"><h3>Release speed for each zone</h3>
-<p class="note">Speed windows for the settings above, worked out from the simulator for an open board, ignoring any amber pucks. Press one to set the release speed to its middle and shoot. The ± shows how much room for error the window leaves.</p>
+<p class="note">Press a speed to set it and shoot. The ± is your room for error.</p><details class="more"><summary>How it works</summary><p class="note">Speed windows for the settings above, worked out from the simulator for an open board, ignoring any amber pucks. Press one to set the release speed to its middle and shoot. The ± shows how much room for error the window leaves.</p></details>
 <div class="scroll"><table id="tgtT"></table></div></div>
 <div class="tgt" id="hsBox" data-tab="Hit and stick"><h3>Hit and stick</h3>
-<p class="note">Speeds that knock a chosen puck off the board while your puck stays in play, from the simulator's start position and settings, with every puck on the board in place. Line up with <b>Aim at it</b> first; it sets the start position to the puck's line.</p>
+<p class="note">Finds speeds that knock a puck off while yours stays in play. Press <b>Aim at it</b> first.</p><details class="more"><summary>How it works</summary><p class="note">Speeds that knock a chosen puck off the board while your puck stays in play, from the simulator's start position and settings, with every puck on the board in place. Line up with <b>Aim at it</b> first; it sets the start position to the puck's line.</p></details>
 <div class="btns"><select id="hsT" style="flex:1 1 220px;width:auto;margin:0"></select><button id="hsAim">Aim at it</button><button id="hsGo">Find speeds</button></div>
 <div id="hsOut" class="note" style="margin-top:8px" aria-live="polite"></div></div>
 <div class="tgt" id="ahBox" data-tab="Aim helper"><h3>Aim helper: send a board puck where you want it</h3>
-<p class="note">Pick a puck on the board and where it should go: a spot you tap on the table, or the middle of a zone straight ahead of it (a bump). The simulator works out the start position, wrist push and release speed for your chosen shot type, with every puck on the board in place, sets the sliders, and explains why that line and that speed work.</p>
+<p class="note">Pick a puck and where to send it. The sliders are set for you, and it says why that shot works.</p><details class="more"><summary>How it works</summary><p class="note">Pick a puck on the board and where it should go: a spot you tap on the table, or the middle of a zone straight ahead of it (a bump). The simulator works out the start position, wrist push and release speed for your chosen shot type, with every puck on the board in place, sets the sliders, and explains why that line and that speed work.</p></details>
 <div class="btns"><select id="ahT" style="flex:1 1 200px;width:auto;margin:0"></select><select id="ahG" style="flex:1 1 200px;width:auto;margin:0"><option value="spot">to a spot I tap on the table</option><option value="3">bump it into the 3 zone</option><option value="2">bump it into the 2 zone</option><option value="1">bump it into the 1 zone</option></select><button id="ahGo">Work it out</button></div>
 <div id="ahOut" class="note ahout" style="margin-top:8px" aria-live="polite"></div></div>
 <div class="tgt" id="adBox" data-tab="Strategy advisor"><h3>Strategy advisor: which shot to play here</h3>
-<p class="note">For the board as it is, the advisor tries the usual options (a lag into the 3 zone on the clearest lane, a hanger, a takeout of each opposing puck, a bump of your own, a guard), throws each 24 times with a small release error, then plays out the throws still to come, so a guard or a lead that is easy to knock off counts for what it is worth by the end of the round. It compares the shots by average score and risk. Red pucks on the board are one side, blue the other; amber ones are in the way but don't score. In a match it plays for whoever is to throw, with the pucks each side has left.</p>
+<p class="note">Tries the usual shots on this board, with an estimated release error, and ranks them. Red and blue pucks are the two sides; amber ones don't score.</p><details class="more"><summary>How it works</summary><p class="note">For the board as it is, the advisor tries the usual options (a lag into the 3 zone on the clearest lane, a hanger, a takeout of each opposing puck, a bump of your own, a guard), throws each 24 times with a small release error, then plays out the throws still to come, so a guard or a lead that is easy to knock off counts for what it is worth by the end of the round. It compares the shots by average score and risk. Red pucks on the board are one side, blue the other; amber ones are in the way but don't score. In a match it plays for whoever is to throw, with the pucks each side has left.</p></details>
 <div class="btns"><div class="seg" id="adMe"><button data-c="r" aria-pressed="true">I'm red</button><button data-c="b" aria-pressed="false">I'm blue</button></div><select id="adL" aria-label="Throws still to come after this one" style="flex:1 1 240px;width:auto;margin:0"><option value="0">This is the last puck of the round</option><option value="1" selected>1 throw to come: they have the last</option><option value="2">2 to come: one each, you have the last</option><option value="3">3 to come: they have the last</option><option value="4">4 to come: two each, you have the last</option><option value="5">5 to come: they have the last</option><option value="6">6 to come: three each, you have the last</option><option value="7">7 to come: they have the last</option></select><button id="adGo">Compare shots</button></div>
 <div id="adOut" class="note ahout" style="margin-top:8px" aria-live="polite"></div></div>
 </div></div>
-<p class="note" id="scaleNote">Simulated with 48 friction contact points under the puck. Numbers are illustrative; your table will differ.</p>
-<div class="dock" id="dock"><p id="flLine" aria-hidden="true"></p><div id="dockV"></div><div class="dockrow" id="dockRow"></div></div>
+<details class="more" id="scaleMore"><summary>What is measured and what is an estimate</summary><p class="note" id="scaleNote">Simulated with 48 friction contact points under the puck. Numbers are illustrative; your table will differ.</p><p class="note">Sand friction, bounce, grip, front-edge load, spin bend and weight spread are estimates until you <a href="#guide">calibrate them</a>. The board's curve is an estimate too.</p></details>
+<div class="dock" id="dock"><p id="resLine" aria-hidden="true"></p><p id="flLine" aria-hidden="true"></p><div id="dockV"></div><div class="dockrow" id="dockRow"></div></div>
 </div></div></header>
 
 <section class="band" id="phone"><div class="wrap two">
@@ -425,11 +458,11 @@ details[open].cal summary{margin-bottom:8px}
 <section class="band" id="summary"><div class="wrap">
  <h2>The three shots compared</h2>
  <div class="scroll"><table class="stack"><thead><tr><th></th><th>Straight (no spin)</th><th>Twist ↺ or ↻</th></tr></thead><tbody>
- <tr><td>Release for a distance</td><td>Harder</td><td>Slightly softer, since spin adds distance</td></tr>
- <tr><td>Sand bumps</td><td>Knocked off line</td><td>Knocked off line about as much in the model, though players often find twist steadier</td></tr>
- <tr><td>Late drift from the board's curve</td><td>Full effect</td><td>Can be partly offset by choosing the spin that bends against the drift</td></tr>
- <tr><td>After a hit</td><td>Plain, predictable angles</td><td>Target and shooter both thrown off line</td></tr>
- <tr><td>Best for</td><td>Hard hits down the middle</td><td>Lags, hangers, shots near the edge, controlled roll-offs</td></tr>
+ <tr><td>Release for a distance</td><td data-l="Straight">Harder</td><td data-l="Twist">Slightly softer, since spin adds distance</td></tr>
+ <tr><td>Sand bumps</td><td data-l="Straight">Knocked off line</td><td data-l="Twist">Knocked off line about as much in the model, though players often find twist steadier</td></tr>
+ <tr><td>Late drift from the board's curve</td><td data-l="Straight">Full effect</td><td data-l="Twist">Can be partly offset by choosing the spin that bends against the drift</td></tr>
+ <tr><td>After a hit</td><td data-l="Straight">Plain, predictable angles</td><td data-l="Twist">Target and shooter both thrown off line</td></tr>
+ <tr><td>Best for</td><td data-l="Straight">Hard hits down the middle</td><td data-l="Twist">Lags, hangers, shots near the edge, controlled roll-offs</td></tr>
  </tbody></table></div>
 </div></section>
 </div>
@@ -501,7 +534,7 @@ details[open].cal summary{margin-bottom:8px}
 </div></section>
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="137" data-d="2026-12-22">Build 137 · 22 Dec 2026</span>. The same build number on GitHub and on the published page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="141" data-d="2026-12-22">Build 141 · 22 Dec 2026</span>. The same build number on GitHub and on the published page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -968,7 +1001,7 @@ function drawT(){
  if(zoomOn&&zc.clientWidth){const W0=zc.clientWidth,H0=zc.clientHeight,pt=H0>W0,[W,H]=pt?[H0,W0]:[W0,H0],g=zgeom(W,H);zoomWin=[(-g.ox-g.rail)/g.sx-.13,g.sx]}
  if(!hidden)paint(tc,0);
  if(zoomWin&&!lag){const sv=[PORT,lastG,LBL];paint(zc,1);const k=sv[1]?zoomWin[1]/sv[1].g.sx:0;[PORT,lastG,LBL]=sv;
-  const t=`Close-up of the scoring end, ${k.toFixed(1)}× bigger than the main table, same true shape, so sideways drift is easier to see. The scale across the end is in cm from the centre line.`;if($('zoomCap').textContent!=t)$('zoomCap').textContent=t}
+  const t=`Close-up of the scoring end, ${k.toFixed(1)}× bigger, same true shape. The scale is in cm from the centre line.`;if($('zoomCap').textContent!=t)$('zoomCap').textContent=t}
  if(VIEW!='top')altDraw();
 }
 /* the rail beads keep the match score: how many each side has slid along its rod (21 beads, so the display stops there) */
@@ -998,11 +1031,13 @@ let GLR=null;function glare(){if(GLR)return GLR;const w=640,h=220,c=GLR=document
  return c}
 /* how the table is lit and how deep its gutters are drawn: chosen for the picture, not measured */
 const GDEP=.05,RAILZ=.014,LAMPX=[.18,.5,.82];
+/* upright or side-on is the choice above the table, or else the screen's width, never the figure's proportions: a phone inside another app can be short enough to look wide */
+const upright=()=>{const c=$('stage').classList;return c.contains('up')||!c.contains('flat')&&matchMedia('(max-width:600px)').matches};
 function paint(tc,zm,noBeads){const tx=tc.getContext('2d');
- /* a canvas taller than wide (phones) draws the table upright: the same landscape drawing, turned so the shooter is at the bottom */
+ /* upright (phones, or Vertical) is the same landscape drawing, turned so the shooter is at the bottom */
  /* side-on, the figure is made exactly as tall as the table needs; on phones it keeps its tall CSS height and the table is centred */
- if(!zm){const f=tc.parentElement,fw=f.clientWidth;if(!fw)return;/* the table is on a part of the page that isn't showing */if(f.clientHeight>fw*1.2)f.style.height='';else{const h=Math.ceil(geom(fw,1e5).bh)+'px';if(f.style.height!=h)f.style.height=h}}
- const[CW,CH]=fit(tc);if(!CW||!CH)return;PORT=zm?CH>CW:CH>CW*1.2;PL=PORT?1:0;const[W,H]=PORT?[CH,CW]:[CW,CH],g=zm?zgeom(W,H):geom(W,H),x=tx,d=devicePixelRatio||1;
+ if(!zm){const f=tc.parentElement,fw=f.clientWidth;if(!fw)return;/* the table is on a part of the page that isn't showing */if(upright())f.style.height='';else{const h=Math.ceil(geom(fw,1e5).bh)+'px';if(f.style.height!=h)f.style.height=h}}
+ const[CW,CH]=fit(tc);if(!CW||!CH)return;PORT=zm?CH>CW:upright();PL=PORT?1:0;const[W,H]=PORT?[CH,CW]:[CW,CH],g=zm?zgeom(W,H):geom(W,H),x=tx,d=devicePixelRatio||1;
  const top=g.py(WH),bot=g.py(-WH),l=g.px(0),r=g.px(L);
  const rot=c=>PORT?c.setTransform(0,-d,d,0,0,CH*d):c.setTransform(d,0,0,d,0,0);
  /* the cabinet, sand and playfield never change during a shot: paint them once into a cached canvas and copy it each frame */
@@ -2525,11 +2560,15 @@ try{const v=localStorage.getItem('sb-dir');if(v=='h'||v=='v')DIR=v}catch(e){}
 function dirUI(){const top=VIEW=='top',now=DIR||dirAuto(),st=$('stage');$('dirSeg').hidden=!top;[...$('dirSeg').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==now));
  st.classList.toggle('up',top&&DIR=='v');st.classList.toggle('flat',top&&DIR=='h');tc.parentElement.style.height=''/* paint() measures it afresh */}
 /* picking what the screen would choose anyway hands the choice back to it, so turning a phone still turns the table */
-function setDir(v){DIR=v==dirAuto()?null:v;FL=null;try{DIR?localStorage.setItem('sb-dir',DIR):localStorage.removeItem('sb-dir')}catch(e){}dirUI();drawT()}
+function setDir(v){DIR=v==dirAuto()?null:v;FL=null;try{DIR?localStorage.setItem('sb-dir',DIR):localStorage.removeItem('sb-dir')}catch(e){}dirUI();vwMore(false);drawT()}
 $('dirSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b)setDir(b.dataset.d)});
 DIRQ.addEventListener('change',()=>{dirUI();drawT()});
+/* on a phone the first three views and More share one row; More opens the other views and which way the table lies, and carries the name of the view in use when that is one of them */
+const VWN={far:'Scoring end',side:'Side',curve:'Curve'};
+function vwMore(on){$('viewRow').classList.toggle('more',on);$('vwMore').setAttribute('aria-expanded',on);$('vwMore').textContent=(VWN[VIEW]||'More')+(on?' ▴':' ▾');$('vwMore').classList.toggle('on',!!VWN[VIEW])}
+$('vwMore').onclick=()=>vwMore(!$('viewRow').classList.contains('more'));
 function setView(v){if(!VIEWS[v])v='top';VIEW=v;FL=null;dirUI();if(flick&&!flViews.includes(v))flSet(false);[...$('viewSeg').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));
- document.querySelector('.tablefig').classList.toggle('off',v!='top');$('altCap').hidden=v=='top';$('altFig').hidden=v=='top'||v=='3d';$('glFig').hidden=$('camSeg').hidden=$('glMore').hidden=v!='3d';$('stage').classList.toggle('on3d',v=='3d');if(v!='shoot')$('glNote').hidden=true;
+ document.querySelector('.tablefig').classList.toggle('off',v!='top');$('altCap').hidden=v=='top';$('altFig').hidden=v=='top'||v=='3d';$('glFig').hidden=$('camSeg').hidden=$('glMore').hidden=v!='3d';$('stage').classList.toggle('on3d',v=='3d');$('stage').classList.toggle('ontop',v=='top');vwMore(false);if(v!='shoot')$('glNote').hidden=true;
  try{v=='top'?localStorage.removeItem('sb-view'):localStorage.setItem('sb-view',v)}catch(e){}drawT()}
 $('viewSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;setView(b.dataset.v);/* on a phone, bring the 3D picture up under the menu, so its buttons and text fit above the bar at the bottom */if(VIEW=='3d'&&innerWidth<=600)scrollTo({top:glC.getBoundingClientRect().top+scrollY-$('nav').offsetHeight-6,behavior:reduce?'auto':'smooth'})});
 /* flicking in Shooter's eye uses the same steps as on the top-down table */
@@ -3290,13 +3329,14 @@ cgRender();rcRender();/* the guide's results step reads the sand setting that lo
 shFromHash();/* a shared setup in the link wins over what this browser remembered */
 
 /* ---------- tabs: the settings and the helpers show one panel at a time; the choice is kept in this browser ---------- */
+const TABS_SHORT={'Pucks and games':'Pucks','View and estimates':'View'};/* what fits on a phone; the full name is still what screen readers say */
 const TABK='sb-tabs';let TABS={};try{TABS=JSON.parse(localStorage.getItem(TABK))||{}}catch(e){}
 function tabShow(set,i,keep=true){const root=document.querySelector(`[data-tabset="${set}"]`),P=[...root.querySelectorAll(':scope>[data-tab]')],B=[...root.querySelectorAll(':scope>.tabs>button')];
  i=Math.max(0,Math.min(P.length-1,i|0));P.forEach((p,k)=>p.hidden=k!=i);B.forEach((b,k)=>{b.setAttribute('aria-selected',k==i);b.tabIndex=k==i?0:-1});
  if(keep){TABS[set]=i;try{localStorage.setItem(TABK,JSON.stringify(TABS))}catch(e){}}
  if(set=='tools'&&P[i].id=='ahBox'||P[i].querySelector('canvas'))drawT();if(set=='ana'){if(RP)rpDraw();if(keep)anaUI()}}
 document.querySelectorAll('[data-tabset]').forEach(root=>{const set=root.dataset.tabset,P=[...root.querySelectorAll(':scope>[data-tab]')],bar=root.querySelector(':scope>.tabs');
- bar.innerHTML=P.map((p,k)=>`<button role="tab" id="tab-${set}-${k}" aria-controls="${p.id||(p.id=`tp-${set}-${k}`)}">${p.dataset.tab}</button>`).join('');
+ bar.innerHTML=P.map((p,k)=>`<button role="tab"${TABS_SHORT[p.dataset.tab]?` data-s="${TABS_SHORT[p.dataset.tab]}"`:''} id="tab-${set}-${k}" aria-controls="${p.id||(p.id=`tp-${set}-${k}`)}">${p.dataset.tab}</button>`).join('');
  P.forEach((p,k)=>{p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',`tab-${set}-${k}`)});
  bar.onclick=e=>{const b=e.target.closest('button');if(b)tabShow(set,[...bar.children].indexOf(b))};
  bar.onkeydown=e=>{const n=P.length,c=bar.contains(document.activeElement)?[...bar.children].indexOf(document.activeElement):[...bar.children].findIndex(b=>b.getAttribute('aria-selected')=='true');let k=null;if(e.key=='ArrowRight')k=(c+1)%n;else if(e.key=='ArrowLeft')k=(c+n-1)%n;if(k!=null){const st=e.key=='ArrowRight'?1:n-1;while(bar.children[k].hidden)k=(k+st)%n;tabShow(set,k);bar.children[k].focus();e.preventDefault()}};
@@ -3313,9 +3353,14 @@ $('vtabs').onclick=e=>{const b=e.target.closest('button');if(b)pageShow(b.datase
 /* the part of the page an element is on */
 const pageOf=el=>{const p=el.closest('[data-page]');return p&&p.dataset.page};
 {let p='play';try{p=sessionStorage.getItem(PAGEK)||p}catch(e){}let t=null;try{t=/^#[a-z]+$/i.test(location.hash)&&document.querySelector(location.hash)}catch(e){}
- if(/^#setup/i.test(location.hash))p='play';else if(t&&pageOf(t))p=pageOf(t);pageShow(p);if(t)t.scrollIntoView()}
+ if(/^#setup/i.test(location.hash))p='play';else if(t&&pageOf(t))p=pageOf(t);pageShow(p);if(t)setTimeout(()=>{reveal(t);t.scrollIntoView()},0)}
+/* on a phone each section of Learn and Calibrate, and the home-screen steps, folds to a row with its title; one is open at a time. On a wider screen the rows are hidden and everything shows */
+const ACCT={phone:'Home-screen icon, and tips for playing at the table',techniques:'Six guided lessons on the table',challenges:'Five puzzles to solve on the table',distance:'Why a little harder goes a lot further',crown:'Why shots drift late, and what dish and bow do',spin:'What a twist does to distance and line',hits:'Where both pucks go after a spinning hit',summary:'Straight and twist, side by side',guide:'Sand and bounce in about 10 minutes',consistency:'Ten lags show how steady your throw is',cards:'Sand, bounce, bend or grip on its own',test:'Six checks to do at the table'};
+function accShow(sec,on){document.querySelectorAll('section.acc').forEach(s=>{if(s!=sec&&s.closest('[data-page]')!=sec.closest('[data-page]'))return;const o=s==sec&&on;s.classList.toggle('open',o);s.querySelector('.acch button').setAttribute('aria-expanded',o)})}
+document.querySelectorAll('[data-page]>section.band').forEach(sec=>{const h=sec.querySelector('h2');if(!h||!sec.id)return;const a=document.createElement('h2');a.className='acch';a.innerHTML=`<button aria-expanded="false"><span>${h.innerHTML}${ACCT[sec.id]?`<small>${ACCT[sec.id]}</small>`:''}</span></button>`;sec.prepend(a);sec.classList.add('acc');
+ a.firstChild.onclick=()=>{const on=!sec.classList.contains('open');accShow(sec,on);if(on)scrollTo({top:sec.getBoundingClientRect().top+scrollY-$('nav').offsetHeight})}});
 /* bring a control into view: show its part of the page, open the tab and any folded card it sits in (used by links in the text, and by the tests) */
-function reveal(sel){const el=typeof sel=='string'?document.querySelector(sel):sel;if(!el)return false;const pg=pageOf(el);if(pg&&pg!=PAGE)pageShow(pg);
+function reveal(sel){const el=typeof sel=='string'?document.querySelector(sel):sel;if(!el)return false;const pg=pageOf(el);if(pg&&pg!=PAGE)pageShow(pg);const ac=el.closest('section.acc');if(ac&&!ac.classList.contains('open'))accShow(ac,true);if(el.closest('#viewRow'))vwMore(true);
  for(let p=el;p;p=p.parentElement){if(p.tagName=='DETAILS')p.open=true;if(p.dataset&&p.dataset.tab!=null&&p.parentElement&&p.parentElement.dataset.tabset){const P=[...p.parentElement.querySelectorAll(':scope>[data-tab]')];if(p.hidden)tabShow(p.parentElement.dataset.tabset,P.indexOf(p))}}return true}
 /* a link shows the part of the page its target is on, and opens a folded calibration card */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.querySelector(a.getAttribute('href'));if(t)reveal(t)});
@@ -3387,10 +3432,18 @@ if(AP.host||APPURL){
   if(AP.app&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
  ui()}
 /* on a phone the release speed, shot type and Shoot move into the dock, and the close-up moves up under the result; on a wider screen they go back */
-{const mq=matchMedia('(max-width:600px)'),mv=[[$('v').parentElement,()=>$('dockV')],[$('shot'),()=>$('dockRow')],[$('go'),()=>$('dockRow')],[$('flBox'),()=>$('flSlot')]].map(([el,to])=>{const a=document.createComment('');el.before(a);return{el,to,a}}),
+{const mq=matchMedia('(max-width:600px)'),mv=[[$('v').parentElement,()=>$('dockV')],[$('shot'),()=>$('dockRow')],[$('go'),()=>$('dockRow')],[$('flBox'),()=>$('flSlot')],[$('aimBox'),()=>$('flSlot')]].map(([el,to])=>{const a=document.createComment('');el.before(a);return{el,to,a}}),
   zw=$('zoomWrap'),za=document.createComment('');zw.before(za);
  const place=()=>{mv.forEach(({el,to,a})=>mq.matches?to().append(el):a.after(el));mq.matches?$('lesson').before(zw):za.after(zw)};
  mq.addEventListener('change',place);place()}
+/* the bar at the bottom of a phone repeats the last result in one short line, so it shows without scrolling; other messages show their first sentence */
+{const res=$('resLine'),short=()=>{const t=$('out').textContent;if(!t)return runs.length?'Sliding…':'Set the speed, then Shoot';
+  if(!runs.length||!runs.every(r=>T>=r.res.t)||/^(Aim|That spot|Strategy|The computer|Tap a|End the)/.test(t))return t.split(/\.(?=\s|$)/)[0];
+  const NM={0:'Straight',1:'↺',[-1]:'↻'},z=r=>zone(r.res);
+  if(runs.length>1)return runs.map(r=>`${r.name||NM[r.s]}: ${z(r)}`).join(' · ');
+  const r=runs[0];if(r.res.end!='stop')return z(r);const y=Math.abs(r.res.y*IN);return`${z(r)} · ${((L-r.res.x)*IN).toFixed(1)} cm from the end · ${y<.05?'on centre':y.toFixed(1)+(r.res.y>0?' left':' right')}`};
+ const upd=()=>{const t=short();if(res.textContent!=t)res.textContent=t;$('legend').classList.toggle('one',$('legend').children.length==1)};
+ new MutationObserver(upd).observe($('out'),{childList:true,characterData:true,subtree:true});new MutationObserver(upd).observe($('legend'),{childList:true});upd()}
 /* read-only hook for tests/run.js */
 window.SB={gl:{ready:()=>!!W3&&$('glMsg').hidden,lose:()=>g3Ren.forceContextLoss(),now:g3N,goal:g3G,follow:()=>g3Follow,lvl:()=>g3Lvl,pucks:()=>W3.pucks.filter(p=>p.g.visible).map(p=>({x:p.g.position.x,y:-p.g.position.z,h:p.g.position.y,ring:p.mark.visible})),T:()=>T,shot:c=>{if(c)g3Go(c,1);g3Paint();return glC.toDataURL('image/jpeg',.92)},view:k=>{g3View(k,1);g3Paint()}},reveal,flick:{on:()=>flick,map:flMap,n:()=>FLH.length,at:(x,y)=>{drawT();const b=altC.getBoundingClientRect(),q=ALTCM.pj(x,y,0),u=ALTCM.un(q[0],q[1]);return{x:b.left+q[0],y:b.top+q[1],u}}},beads:beadN,setScore:(r,b)=>{GM.sc={r,b};gameUI();drawT()},page:{show:pageShow,now:()=>PAGE},mc:{adv:()=>MC.adv&&JSON.parse(JSON.stringify(MC.adv)),log:()=>JSON.parse(JSON.stringify(GM.log||[])),rounds:()=>JSON.parse(JSON.stringify(GM.rounds||[])),txt:()=>$('mc').hidden?null:{ad:$('mcAd').textContent,rev:$('mcRev').textContent,sc:$('mcSc').textContent},opts:()=>({...MO})},wy:()=>WY&&!$('wy').hidden?{rows:WY.st.map(q=>({k:q.k,dF:q.dF,dS:q.dS})),fin:{x:WY.fin.x,y:WY.fin.y},res:{x:WY.res.x,y:WY.res.y,end:WY.res.end},x0:WY.P.x0,y0:WY.P.y0,txt:$('wyBody').textContent}:null,tips:Object.keys(TIPS),ph:()=>PH,ap:()=>({host:AP.host,app:AP.app,ask:!!AP.ask,wait:!!AP.wait,ready:AP.ready}),tab:tabShow,ls:{start:lsStart,go:lsGo,end:lsEnd,keys:LESSONS.map(l=>l.k),state:()=>LS&&{k:LS.l.k,i:LS.i,n:LS.l.steps.length,d:LS.d,t:$('lsT').textContent,b:$('lsB').textContent},act:j=>LS.l.steps[LS.i].a[j][1](LS.d),runs:()=>runs.map(r=>({name:r.name,end:r.res.end,x:r.res.x,y:r.res.y,hit0:r.res.hit0,others:r.res.others}))},aimAt,aimSolve,ah:{solve:ahSolve,run:ahRun,shot:()=>shot,last:()=>AH&&{ok:AH.ok,err:AH.err,miss:AH.miss,ctl:AH.ctl,first:AH.first}},sim,params,zone,L,R,Z,FOUL,G,SAND,WH,view:()=>{drawT();return{...lastG,PORT}},vw:{set:setView,get:()=>VIEW,info:()=>{drawT();return altInfo},names:Object.keys(VIEWS)},zoom:()=>{drawT();return zoomWin&&{sx:zoomWin[1],from:zoomWin[0]}},state:()=>JSON.parse(JSON.stringify({BOARD,GM})),grip:()=>MUC,bounce:()=>EC,setBoard:b=>{BOARD=b.map(q=>({x:q.x,y:q.y,c:q.c||'a'}));bdChanged(false)},share:{encode:shEncode,decode:shDecode},ad:{run:me=>{const A=adRun(me);$('adOut').innerHTML=adText(A);return{me:A.me,now:A.now,C:A.C.map(c=>({k:c.k,j:c.j,name:c.name,s:c.s,o:c.o,aim:c.aim,mean:c.mc.mean,sd:c.mc.sd,win:c.mc.win,worse:c.mc.worse,S:c.mc.S,la:c.la})),seq:A.seq,ham:A.ham}},left:n=>{adLeft=n;$('adL').value=n},quick:(B,q,c)=>qThrow(B,q,c,adQ()),plan:(B,me,last)=>adPlan(B,me,last,adQ()),set:i=>adSet(i),score:(list,me)=>adScore(list,me),txt:()=>$('adOut').textContent,cands:me=>adCands(me).map(c=>c.name)},ch:{keys:CHS.map(c=>c.k),start:chStart,pick:i=>{if(CH&&!CH.done){CH.pick=i;chRender()}},run:()=>chRun(),own:()=>{const o=chOwn();return o&&{ok:o.ok}},state:()=>CH&&{k:CH.c.k,pick:CH.pick,done:CH.done,right:CH.right||null,n:CH.d.ch.length,T:CH.d.T.map(t=>({s:t.s,...t.o})),out:$('chOut').textContent,runs:runs.map(r=>({end:r.res.end,x:r.res.x,y:r.res.y,hit0:r.res.hit0,others:r.res.others}))}},rp:{state:()=>RP&&!$('rp').hidden?{n:RP.fr.length,i:RP.cur,hi:RP.hi,hits:RP.res.hits.length,contact:RP.i,kind:RP.fr[RP.cur].kind,t:RP.fr[RP.cur].t,txt:$('rpTxt').textContent,e:$('rpE').textContent,h:RP.h,p:RP.fr[RP.cur].p}:null,go:i=>rpGo(i),hit:k=>RP&&rpLoad(RP.run,k)},rc:{fit:rows=>{const F=rcFit(rows);return{n:F.n,off:F.off,ok:F.ok,v:F.v,p:F.p,d:F.d}},err:()=>relErr(),on:rcOn,lag:rcLag,best:rcBest,set:r=>{RL.r=r;rcSave();rcRender()}},cg:{sw:()=>({run:!!CGW.t0,last:CGW.last,msg:CGW.msg}),prog:()=>$('cgProg').textContent,go:cgGo,set:(a,b)=>{if(a)CG.s=a;if(b)CG.b=b;cgSave();cgRender()},sand:()=>cgFitSand(),bnc:()=>cgFitBnc(),apply:cgApply,defaults:cgDefaults,result:()=>{const X=cgResult();return{mu0:X.mu0,mu1:X.mu1,e0:X.e0,e1:X.e1,v0:X.v0,v1:X.v1,x0:X.r0.x,x1:X.r1.x,s0:X.h0.s,s1:X.h1.s}}},hb:()=>{const r=pv.a>0&&pv.res?pv.res:runs.length==1?runs[0].res:null,d=r&&hbData(r,BOARD);return d&&{send:d.send,edge:d.edge,full:d.full,cut:d.cut,vT:d.h.vT,j:d.h.j}},nrg:()=>runs.length==1?(({E0,slide,spin,others,sand,hits,gutter,slope})=>({E0,slide,spin,others,sand,hits,gutter,slope}))(nrgAt(runs[0].res,T)):null,wi:(k,i)=>{const w=wiRun(k,i);return w&&{k:w.k,lab:w.lab,a:{x:w.ra.x,y:w.ra.y,end:w.ra.end,x0:w.A.x0},b:{x:w.rb.x,y:w.rb.y,end:w.rb.end,x0:w.B.x0},txt:$('wiOut').textContent}},wiOpts:k=>wiOpts(k).map(o=>o[0]),snd:{on:()=>sndOn,ready:()=>!!SBUF,log:()=>({...SLOG,hits:[...SLOG.hits],live:SV.length}),clear:()=>{SLOG={hits:[],voices:0,peak:0}},clips:Object.keys(SNDS)},ghost:()=>ghostOn()?runs[0].ghost.map(d=>({n:d.n,eff:d.eff,who:d.who,cal:!!d.cal})):null};
 }
