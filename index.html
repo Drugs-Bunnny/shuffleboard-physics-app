@@ -258,6 +258,7 @@ nav .sub{display:none}html[data-view=learn],html[data-view=calibrate]{scroll-pad
 <div class="grp" data-tab="Pucks and games"><h3>Pucks on the board and games</h3><div class="ctrls">
  <h4 class="sh">Pucks on the board</h4>
  <div><label>On the board now <output id="bdO"></output></label><div class="btns"><button id="bdAdd">Add puck</button><button id="bdKeep" disabled title="Make where everything stopped the new board">Keep positions</button><button id="bdClr" disabled>Clear</button><button id="bdUndo" disabled title="Undo the last change to the pucks on the board (Ctrl+Z)">Undo</button></div></div>
+ <div><label id="rndL">Random red and blue pucks</label><div class="btns" id="bdRnd" role="group" aria-labelledby="rndL" aria-describedby="rndN"><button data-n="1">1 each</button><button data-n="2">2 each</button><button data-n="3">3 each</button><button data-n="4">4 each</button></div><p class="note" id="rndN">Lays out a new random board in the scoring zones. Tap again for another one; Undo brings the old one back.</p></div>
  <div class="sw"><label>Colour of added pucks</label><div class="seg" id="bdCol"><button data-c="a" aria-pressed="true">Amber</button><button data-c="r" aria-pressed="false">Red</button><button data-c="b" aria-pressed="false">Blue</button></div></div>
  <h4 class="sh">Match</h4>
  <div><label>Red against blue, 4 pucks each a round</label><div class="btns"><button id="gmGo">Play a match</button><button id="gmNext" hidden>Next round</button></div></div>
@@ -534,7 +535,7 @@ nav .sub{display:none}html[data-view=learn],html[data-view=calibrate]{scroll-pad
 </div></section>
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="141" data-d="2026-12-22">Build 141 · 22 Dec 2026</span>. The same build number on GitHub and on the published page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="143" data-d="2026-12-22">Build 143 · 22 Dec 2026</span>. The same build number on GitHub and on the published page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -1474,6 +1475,11 @@ function bdChanged(shoot=true){
 $('bdAdd').onclick=()=>{if(BOARD.length>=BMAX)return;snap();
  const free=SPOTS.find(([sx,sy])=>BOARD.every(b=>Math.hypot(b.x-sx,b.y-sy)>2.2*R))||[L-Z-.1*Math.random(),(Math.random()-.5)*.25];
  BOARD.push({x:free[0],y:free[1],c:addCol});bdChanged()};
+/* a random board: n red and n blue, anywhere a puck would still count in a game (wholly past the start of the 1 zone, hangers included), never touching */
+function rndBoard(n){const x0=L-FOUL+R+.002,x1=L-.002,w=WH-R-.002;
+ for(;;){const nb=[];for(let k=0;k<400&&nb.length<2*n;k++){const x=x0+Math.random()*(x1-x0),y=(Math.random()*2-1)*w;if(nb.every(b=>Math.hypot(b.x-x,b.y-y)>2.2*R))nb.push({x,y,c:nb.length%2?'b':'r'})}
+  if(nb.length==2*n)return nb}}
+$('bdRnd').onclick=e=>{const k=e.target.closest('[data-n]');if(!k||k.disabled||GM.on||drag)return;snap();BOARD=rndBoard(+k.dataset.n);bdChanged()};
 $('bdClr').onclick=()=>{if(BOARD.length)snap();BOARD=[];bdChanged()};
 
 /* ---------- keep positions, and the two-player game ---------- */
@@ -1512,7 +1518,7 @@ function nextRound(){
 function gameUI(){
  const on=GM.on;if(typeof adUI=='function')adUI();$('gmGo').textContent=on?'End game':'Play a game';$('gameTxt').hidden=!on;
  $('gmNext').hidden=!(on&&GM.roundOver);$('gmNext').textContent=GM.over?'New game':'Next round';
- undoUI();[...$('bdCol').children].forEach(k=>k.disabled=on);[...$('gmTo').children,...$('gmCpu').children].forEach(k=>k.disabled=on);
+ undoUI();[...$('bdCol').children,...$('bdRnd').children].forEach(k=>k.disabled=on);[...$('gmTo').children,...$('gmCpu').children].forEach(k=>k.disabled=on);
  const cpuT=on&&!GM.roundOver&&isCpu(GM.turn);$('go').disabled=cpuT;if(typeof mcRender=='function')mcRender();['bdAdd','bdClr','cmp'].forEach(id=>$(id).disabled=on||(id=='bdClr'&&!BOARD.length)||(id=='bdAdd'&&BOARD.length>=BMAX));keepUI();
  if(!on)return;
  const sc=`Red ${GM.sc.r}, Blue ${GM.sc.b} (to ${GM.to||15})`,st=GM.roundOver?'':` · ${PNAME[GM.turn]}${cpuT?' (the computer)':''} to throw: ${GM.left[GM.turn]} puck${GM.left[GM.turn]==1?'':'s'} left, ${PNAME[other(GM.turn)]} ${GM.left[other(GM.turn)]}. ${cpuT?'The computer is choosing its shot.':'Choose a shot and press Shoot.'}`;
