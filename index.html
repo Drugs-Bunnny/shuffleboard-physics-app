@@ -144,6 +144,13 @@ ol li{margin-bottom:.5em;max-width:68ch}
 .lgrid .card{display:flex;flex-direction:column}.lgrid h3{margin-top:0}.lgrid .card p{flex:1}
 .lgrid .phys{font-size:15px;color:var(--muted)}
 .cg{margin-top:14px}.cgprog{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:15px}.cgprog span{white-space:nowrap}.cgprog .d{color:light-dark(#1d7a4a,#7fd18f);font-weight:700}.cgsw{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 6px}.cgsw #cgSw{min-height:64px;font-size:18px;flex:1 1 260px;touch-action:manipulation}.cgsw #cgSw.run{background:#c8202e;border-color:#c8202e;color:#fff}#cgSwT{font:700 30px/1 'Source Sans 3',sans-serif;font-variant-numeric:tabular-nums;min-width:4.5ch;text-align:right}.cgnav{margin-bottom:12px}.cgnav button{flex:1 1 140px}.cg .cgt th,.cg .cgt td{padding:6px 8px 6px 0;vertical-align:middle}.cg .cgt input{margin:0;min-width:84px}.cg td.cgr{font-size:15px;font-weight:400;white-space:normal}.cgbad{color:var(--redT);font-weight:600}.cgeq{font-family:Oswald,sans-serif;font-size:18px}.light button.primary{background:var(--red);border-color:var(--red);color:#fff}.cgfoot{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}#rcBody .cgt input[type=checkbox]{width:24px;height:24px;min-width:0;min-height:0;display:inline-block;accent-color:var(--red)}#rcBody .cgt{max-width:640px}.rcsvg{width:100%;max-width:640px;height:auto;display:block;margin:10px 0}@media(max-width:600px){#rcBody .cgt input{min-width:70px}}
+.lgf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;margin:12px 0}.lgf #lgSw{min-height:44px;touch-action:manipulation}.lgf #lgSw.run{background:#c8202e;border-color:#c8202e;color:#fff}.cal .lgc{display:flex;gap:10px;align-items:center;margin:0 0 12px;font-weight:400}.cal .lgc input{width:24px;height:24px;min-height:0;margin:0;flex:none;accent-color:var(--red)}
+.lg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px 40px}.lg2 h3,.lgw h3{margin-top:0}.lgw{margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}.lgv{margin:0 0 12px;display:grid;gap:10px}.lgv dt{font-weight:600}.lgv dd{margin:0;max-width:80ch}.tag.n{background:var(--rule);color:var(--ink)}#lgBody [data-del]{min-height:36px;padding:2px 12px}#lgBody .cgt{max-width:640px}#lgBody .btns{margin-top:10px}
+/* practice plan: one row per shot, with the chance as a bar, opened for the aim and the drill */
+#prBody{max-width:860px}#prBody h3{margin:1.2em 0 .3em}.prr{border-bottom:1px solid var(--rule)}.prr summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 120px 116px 14px;gap:14px;align-items:center;min-height:52px}.prr summary::-webkit-details-marker{display:none}.prr summary::after{content:"▾";color:var(--muted)}.prr[open] summary::after{content:"▴"}.prr summary:focus-visible{outline:3px solid var(--maple)}.prr .btns{margin:4px 0 16px}.prb{height:10px;border-radius:5px;background:var(--rule);overflow:hidden}.prb i{display:block;height:100%;background:#3d9a5b}.prn{font-size:15px;color:var(--muted)}
+#prBody button.primary{background:var(--red);border-color:var(--red);color:#fff}.prc{margin:14px 0;border-left:4px solid var(--red)}#prBody .prc h3{margin-top:0}.prt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.prt button{min-height:72px;font-size:20px;background:var(--bg);touch-action:manipulation}.prt .yes{background:#1d7a4a;border-color:#1d7a4a;color:#fff}.prd{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:12px 0}.prd i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 sans-serif;border:1px solid var(--muted)}.prd i.y{background:#1d7a4a;border-color:#1d7a4a;color:#fff}.prd i.o{border-color:var(--rule)}.prd span{margin-left:6px}.prm{padding:10px 14px;background:var(--panel);border-left:4px solid #3d9a5b}
+.prh{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;min-height:40px}.prh>span:first-child{flex:0 0 230px;font-weight:600}.prsp{height:30px;max-width:100%}
+@media(max-width:600px){.prr summary{grid-template-columns:minmax(0,1fr) 104px 14px;gap:2px 10px;padding:8px 0}.prr summary b{grid-row:1/3}.prr .prb{grid-column:2;grid-row:1;height:8px;align-self:end}.prr .prn{grid-column:2;grid-row:2;font-size:14px}.prr summary::after{grid-column:3;grid-row:1/3}.prh>span:first-child{flex-basis:100%}}
 .cg td small{display:block;color:var(--muted);font-weight:400}
 /* tidy layout: an action bar that stays with the table, settings and helpers in tabs, analysis panels in a grid */
 .deck{margin-top:18px;background:#00000026;border:1px solid #ffffff24;border-radius:12px;padding:12px 14px 16px}
@@ -225,8 +232,8 @@ nav .sub{display:none}html[data-view=learn],html[data-view=calibrate]{scroll-pad
 </style></head><body>
 
 <nav class="top" id="nav" aria-label="Parts of the page"><div class="vtabs" id="vtabs"><button data-pv="play" aria-current="page">Play</button><button data-pv="learn">Learn</button><button data-pv="calibrate">Calibrate</button></div>
-<div class="sub" data-sub="learn" hidden><a href="#techniques">Shot techniques</a><a href="#challenges">Challenges</a><a href="#situations">Real situations</a><a href="#distance">Speed and distance</a><a href="#curve">Board curve</a><a href="#spins">Spin and friction</a><a href="#hits">Spin in hits</a></div>
-<div class="sub" data-sub="calibrate" hidden><a href="#guide">Sand and bounce</a><a href="#consistency">Your consistency</a><a href="#cards">Bend, grip and board curve</a></div></nav>
+<div class="sub" data-sub="learn" hidden><a href="#techniques">Shot techniques</a><a href="#practice">Practice plan</a><a href="#challenges">Challenges</a><a href="#situations">Real situations</a><a href="#distance">Speed and distance</a><a href="#curve">Board curve</a><a href="#spins">Spin and friction</a><a href="#hits">Spin in hits</a></div>
+<div class="sub" data-sub="calibrate" hidden><a href="#guide">Sand and bounce</a><a href="#consistency">Your consistency</a><a href="#shotlog">Real shot log</a><a href="#cards">Bend, grip and board curve</a></div></nav>
 
 <div data-page="play">
 <header class="hero band"><div class="wrap">
@@ -394,6 +401,12 @@ nav .sub{display:none}html[data-view=learn],html[data-view=calibrate]{scroll-pad
  <details class="more lm"><summary>Where the numbers and shots come from</summary><p class="cap">Numbers in the lessons come from the simulator at your current table settings (sand, board curve and any calibration), so they change if you change those. Values tagged <span class="tag c">confirmed</span> were measured on your table: the 335 × 38 cm playfield, the 53 mm, 280 g, 23 mm tall pucks and the 15 cm zones. Values tagged <span class="tag e">estimate</span> were not, and each lesson says where the model simplifies.</p><p class="cap">How the shots are played comes from players' guides: <a href="https://www.mccluretables.com/pages/shuffleboard-shots">McClure Tables, types of shuffleboard shots</a>, <a href="https://www.shuffleboard.net/blog/shuffleboard-shots">shuffleboard.net, shuffleboard shots</a> and <a href="https://www.shuffleboard.net/blog/shooting-ol-go-around">shuffleboard.net, shooting the go-around</a>. The physics is this page's simulator.</p></details>
 </div></section>
 
+<section class="band" id="practice"><div class="wrap">
+ <h2>Your practice plan</h2>
+ <p>Which shots suit your hand, which ones practice would improve most, and what to aim for. Take a shot to your table, throw it ten times and tap how it went.</p>
+ <div class="light" id="prBody"></div>
+</div></section>
+
 <section class="band" id="challenges"><div class="wrap">
  <h2>Shot challenges: predict, then see why</h2>
  <p>Pick an answer before anything moves, then throw the shots and see which answers were right, and why. Red pucks are yours, blue ones your opponent's.</p>
@@ -536,6 +549,11 @@ nav .sub{display:none}html[data-view=learn],html[data-view=calibrate]{scroll-pad
  <div class="card light cal cg" id="rc"><div id="rcBody"></div></div>
 </div></section>
 
+<section class="band" id="shotlog"><div class="wrap">
+ <h2>Real shots against the simulator</h2>
+ <div class="card light cal cg" id="lg"><div id="lgBody"></div></div>
+</div></section>
+
 <section class="band" id="cards"><div class="wrap">
  <h2>Bend, grip and board curve</h2>
  <p>Smaller effects, one card each. Do the sand first: these fits use it.</p>
@@ -564,7 +582,7 @@ nav .sub{display:none}html[data-view=learn],html[data-view=calibrate]{scroll-pad
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="155" data-d="2026-12-23">Build 155 · 23 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="158" data-d="2026-12-23">Build 158 · 23 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -3172,8 +3190,222 @@ $('rcBody').addEventListener('input',e=>{const el=e.target.closest('input[data-r
  if(c==2){RL.r[j][2]=el.checked;el.closest('tr').querySelectorAll('input[type=number]').forEach(i=>i.disabled=el.checked)}else RL.r[j][c]=el.value;rcSave();
  const F=rcFit();[...$('rcBody').querySelectorAll('td.cgr')].forEach((d,k)=>d.innerHTML=rcRes(F.Q[k]));$('rcFitT').innerHTML=rcText(F)});
 function rcApply(on){const F=rcFit();if(on&&!F.ok)return;if(on)RC={v:Math.max(.05,Math.min(15,F.v)),p:Math.max(.05,Math.min(15,F.p)),n:F.n,on:true};else if(RC)RC.on=false;
- rcSave();rcRender();refresh();reshoot();if(!on)$('rcOut').textContent=`Back to the slider's ±${(+$('rerr').value).toFixed(1)}%, an estimate. Your lags are kept.`}
+ if(on)prNote();rcSave();rcRender();refresh();reshoot();if(!on)$('rcOut').textContent=`Back to the slider's ±${(+$('rerr').value).toFixed(1)}%, an estimate. Your lags are kept.`}
 $('rcBody').addEventListener('click',e=>{const id=e.target.id;if(id=='rcUse')rcApply(true);else if(id=='rcDef')rcApply(false);else if(id=='rcMore'){RL.n=Math.min(RCMAX,RL.n+5);rcSave();rcRender()}else if(id=='rcClr'){RL={n:RCN,r:[]};rcSave();rcRender()}});
+/* ---------- real shot log: where a real puck stopped against where the simulator expects it, and which estimate is behind the difference ----------
+   Distance needs a time: a puck that slides for t seconds left the hand at μgt, so the simulator can say how far it should have gone; without a time nobody
+   knows how hard it was thrown and only the line is checked. Every timed shot also measures μ by itself (2d ÷ gt², as in the guide), so the sand comes from the
+   average of the latest LGT timed shots, the guide's included.
+   Line: at the distance the puck really went, the sideways miss is shared between a steady sideways push in your release, the side-to-side curve and the spin bend. Each has its own
+   signature: the push moves every shot the same way, the curve pulls shots from both sides towards the middle, the bend parts ↺ from ↻. The three are fitted together by
+   least squares, held near their starting estimates (LGP: how far off each could plausibly be, estimates themselves), so a few shots move them little and many shots decide. */
+const LGMAX=60,LGT=10,LGF=30,LGP=[1,.15,.16],LGN={0:'Straight',1:'Twist ↺','-1':'Twist ↻'};
+let LG={r:[],f:{s:0,y:'19',rel:'30',t:'',x:'',w:'',an:false},b:null},lgOld=null,lgMsg='';
+try{const d=JSON.parse(localStorage.getItem('sb-log'));if(d&&Array.isArray(d.r)){const s8=(v,k)=>String(v??k).slice(0,8),cl=q=>({s:[0,1,-1].includes(q.s)?q.s:0,y:s8(q.y,'19'),rel:s8(q.rel,'30'),t:s8(q.t,''),x:s8(q.x,''),w:s8(q.w,''),an:!!q.an});
+ LG={r:d.r.filter(q=>q&&typeof q=='object').slice(-LGMAX).map(q=>({...cl(q),sp:+q.sp>0&&+q.sp<=6?+q.sp:1.5,d:+q.d||0,m:q.m&&typeof q.m=='object'?{x:Number.isFinite(q.m.x)?q.m.x:null,y:Number.isFinite(q.m.y)?q.m.y:null}:null})).filter(q=>!lgRow(q).err),f:d.f?cl(d.f):LG.f,b:d.b&&typeof d.b=='object'?d.b:null}}}catch(e){}
+const lgSave=()=>{try{localStorage.setItem('sb-log',JSON.stringify(LG))}catch(e){}};
+/* one shot as typed (cm from an edge, seconds) in the simulator's metres, or what is wrong with it */
+function lgRow(q){const y=cgNum(q.y),rel=cgNum(q.rel),t=cgNum(q.t),x=cgNum(q.x),w=cgNum(q.w),W=2*WH*IN,far=L*IN-rel;
+ if(!(rel>=5&&rel<=60))return{err:'where you let go should be 5 to 60 cm from your end'};if(!(y>=2&&y<=W-2))return{err:`the start should be 2 to ${W-2} cm from the left edge`};
+ if(isNaN(x)||isNaN(w))return{err:'add both distances for where it stopped'};if(!(x>=0&&x<=far-20))return{err:`the stop should be 0 to ${Math.round(far-20)} cm from the far end`};if(!(w>=0&&w<=W))return{err:`the board is ${W} cm wide`};
+ if(!isNaN(t)){const mu=2*(far-x)/IN/(G*t*t);if(!(t>=.5&&t<=15)||mu<.02||mu>.12)return{err:'that time does not fit the distance: check it, or leave it empty'}}
+ return{s:q.s,sp:q.sp||1.5,x0:rel/IN,y0:WH-y/IN,t:isNaN(t)?null:t,x:L-x/IN,y:WH-w/IN,d:(far-x)/IN,an:!!q.an}}
+const lgCur=()=>({push:0,crown:+$('crown').value,beta:(rev?-1:1)*+$('beta').value});
+let lgC=new Map(),lgCK='';
+/* the simulator's answer for one logged shot at the current settings, with how far each of the three causes would move it sideways */
+function lgPred(q){const p=params(0),K=[p.mu,p.crown,p.sag,p.ed,p.edL,p.beta].join();if(K!=lgCK){lgCK=K;lgC=new Map()}
+ const id=[q.s,q.sp,q.x0,q.y0,q.t,q.x].join();if(lgC.has(id))return lgC.get(id);
+ const b={...p,x0:q.x0,y0:q.y0,spin:q.s*q.sp,push:0,lump:null,others:[],free:1},go=o=>sim({...b,...o}),o={};
+ /* at the speed that carries it as far as it really went */
+ let v=Math.sqrt(2*p.mu*G*q.d),r=go({v0:v});v*=Math.sqrt(q.d/(r.x-q.x0));r=go({v0:v});o.v=v;o.y=r.y;
+ o.J=[go({v0:v,push:.01}).y-r.y,(go({v0:v,crown:p.crown+.1}).y-r.y)/.1,q.s?(go({v0:v,beta:p.beta+.05}).y-r.y)/.05:0];
+ /* at the speed its time says it had */
+ if(q.t){let u=p.mu*G*q.t;r=go({v0:u});u*=q.t/r.t;r=go({v0:u});o.tx=r.x;o.ty=r.y}
+ lgC.set(id,o);return o}
+function lgInv(A){const[[a,b,c],[d,e,f],[g,h,i]]=A,D=a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g);return[[e*i-f*h,c*h-b*i,b*f-c*e],[f*g-d*i,a*i-c*g,c*d-a*f],[d*h-e*g,b*g-a*h,a*e-b*d]].map(r=>r.map(v=>v/D))}
+/* where each setting stood before "Use what my shots say" changed it, so using it twice does not count the same shots twice */
+function lgBase(){const c=lgCur(),b=LG.b||{},on=(k,tol)=>b[k]&&Math.abs(b[k].to-c[k])<tol;return{crown:on('crown',.026)?b.crown.from:c.crown,beta:on('beta',.006)?b.beta.from:c.beta}}
+function lgFit(){const A=LG.r.map(lgRow),c=lgCur(),b=lgBase(),E=relErr(),P=A.map(lgPred),out={A,P,n:A.length};
+ const gd=(cgFitSand().keep||[]).map(r=>[r.d*IN,r.t]),tm=A.filter(q=>q.t).map(q=>[q.d*IN,q.t]),rows=[...gd,...tm].slice(-LGT),S=cgFitSand(rows),mu=params(0).mu;
+ out.nt=tm.length;out.S=S;out.gd=Math.max(0,rows.length-tm.length);out.mu=mu;
+ if(S.n){out.muSe=Math.max(S.se||0,S.mu*S.tErrN);out.muZ=(S.mu-mu)/out.muSe}
+ /* sideways: x = change from the current settings in [push cm/s, curve mm, front-edge load] */
+ const ix=A.map((q,i)=>i).filter(i=>!A[i].an).slice(-LGF);out.ix=ix;
+ const m0=[0,b.crown-c.crown,b.beta-c.beta],r=ix.map(i=>A[i].y-P[i].y),J=ix.map(i=>P[i].J),s2=ix.map(i=>(E.p*P[i].J[0])**2+.003**2);
+ let x=m0,C=null,k=1,w=ix.map(()=>1);
+ for(let it=0;it<4;it++){const M=LGP.map((s,i)=>LGP.map((_,j)=>i==j?1/(s*s):0)),h=LGP.map((s,i)=>m0[i]/(s*s));
+  J.forEach((j,n)=>{const g=w[n]/(s2[n]*k);for(let a=0;a<3;a++){h[a]+=g*j[a]*r[n];for(let d=0;d<3;d++)M[a][d]+=g*j[a]*j[d]}});
+  C=lgInv(M);x=C.map(q=>q[0]*h[0]+q[1]*h[1]+q[2]*h[2]);
+  const z=r.map((v,n)=>(v-J[n][0]*x[0]-J[n][1]*x[1]-J[n][2]*x[2])/Math.sqrt(s2[n]));
+  /* more scatter than the release error explains widens the answer; a single wild throw is weighed down */
+  w=z.map(v=>Math.min(1,2.5/Math.max(1e-9,Math.abs(v)/Math.sqrt(k))));k=ix.length>3?Math.max(1,z.reduce((a,v,n)=>a+w[n]*v*v,0)/(ix.length-1)):1}
+ out.x=x;out.sd=C.map((q,i)=>Math.sqrt(Math.max(0,q[i])));out.c=c;out.res=r;out.left=r.map((v,n)=>v-J[n][0]*x[0]-J[n][1]*x[1]-J[n][2]*x[2]);
+ const rms=a=>a.length?Math.sqrt(a.reduce((s,v)=>s+v*v,0)/a.length):0,tw=ix.filter(i=>A[i].s);
+ /* enough shots that show a cause at all: any for the push, off-centre ones for the curve, twists for the bend */
+ const nn=[ix.length>=5,ix.filter(i=>Math.abs(A[i].y0)>.04).length>=4,tw.length>=4],st=i=>!nn[i]||out.sd[i]>.7*LGP[i]?'more':Math.abs(x[i])>2*out.sd[i]?'off':'ok';
+ const md=S.n?cgMean(S.keep.map(q=>q.d)):2.7;
+ out.V=[{k:'sand',st:!S.n||S.n<3?'more':Math.abs(out.muZ)>2?'off':'ok',eff:S.n?md*Math.abs(S.mu/mu-1):0},
+  {k:'crown',st:st(1),eff:rms(J.map(j=>j[1]*x[1]))},{k:'beta',st:st(2),eff:rms(ix.map((i,n)=>J[n][2]*x[2]).filter((_,n)=>A[ix[n]].s))},{k:'push',st:st(0),eff:rms(J.map(j=>j[0]*x[0]))}];
+ out.tw=tw.length;
+ /* the average miss now, and with what the shots say, on these same shots */
+ const mean=a=>a.length?a.reduce((s,v)=>s+Math.abs(v),0)/a.length:null,T=A.map((q,i)=>i).filter(i=>A[i].t),use=k=>out.V.find(v=>v.k==k).st=='off';
+ out.mx=mean(T.map(i=>A[i].x-P[i].tx));out.mx1=mean(T.map(i=>A[i].x-A[i].x0-(P[i].tx-A[i].x0)*(use('sand')?S.mu/mu:1)));
+ out.my=mean(r);out.my1=mean(r.map((v,n)=>v-(use('crown')?J[n][1]*x[1]:0)-(use('beta')?J[n][2]*x[2]:0)));
+ return out}
+const lgLR=v=>Math.abs(v)<.0005?'on line':`${lcm(Math.abs(v))} ${v>0?'left':'right'}`,lgFS=v=>Math.abs(v)<.0005?'spot on':`${lcm(Math.abs(v),0)} ${v>0?'further':'shorter'}`;
+const lgDate=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
+/* the far end of the board with the last shot: a ring where the simulator expected it, a filled puck where it stopped */
+function lgSvg(q,P){const px=q.t?P.tx:q.x,py=q.t?P.ty:P.y,a=Math.min(px,L+.06),lo=Math.min(L-.6,q.x-.08,a-.08),x=v=>((v-lo)*100).toFixed(1),y=v=>((WH-v)*100+3).toFixed(1),W=(L-lo)*100+14,c=q.s?(q.s>0?'#c8202e':'#2a5bd7'):'#4b535c';
+ return`<svg class="rcsvg" viewBox="0 0 ${W.toFixed(0)} 44" role="img" aria-label="Your last shot: where the simulator expected it and where it stopped"><rect x="0" y="3" width="${x(L)}" height="38" fill="#efd3a4"/>${[1,2,3].map(k=>`<line x1="${x(L-k*Z)}" x2="${x(L-k*Z)}" y1="3" y2="41" stroke="#1a120c" stroke-width="${k<3?.6:.3}"${k<3?'':' stroke-dasharray="2 2"'}/>`).join('')}${[3,2,1].map((n,k)=>`<text x="${x(L-(k+.5)*Z)}" y="26" text-anchor="middle" font-size="10" font-weight="900" style="fill:#1a120c" opacity=".28">${n}</text>`).join('')}
+ <line x1="${x(a)}" y1="${y(py)}" x2="${x(q.x)}" y2="${y(q.y)}" stroke="#1a120c" stroke-width=".5" stroke-dasharray="1.5 1"/><circle cx="${x(a)}" cy="${y(py)}" r="2.65" fill="none" stroke="#1a120c" stroke-width=".7" stroke-dasharray="1.4 .9"/><circle cx="${x(q.x)}" cy="${y(q.y)}" r="2.65" fill="${c}" stroke="#fff" stroke-width=".5"/></svg>`}
+function lgLast(F){const i=F.n-1,q=F.A[i],P=F.P[i],E=relErr(),dy=q.y-P.y,h=[];
+ if(q.t){const dx=q.x-P.tx,sw=2*CGT/q.t*q.d,sa=($('sand').value=='my'?.03:.08)*q.d;
+  h.push(`<p><b>Distance: ${lgFS(dx)}${Math.abs(dx)<.0005?'':' than expected'}.</b> Sliding for ${q.t.toFixed(1)} s, it should have stopped ${P.tx>L?'past the far end':lcm(L-P.tx,0)+' from the end'}, and it stopped ${lcm(L-q.x,0)} from it. A stopwatch 0.1 s out explains about ±${lcm(sw,0)} ${TE}${Math.abs(dx)<=sw?', so this one shot is within what timing by hand can tell':`, and the sand setting about ±${lcm(sa,0)}, so the sand is the first suspect. ${dx>0?'Slower sand stops a puck sooner, so to slide this long it was thrown harder than the simulator thinks, and went further':'Faster sand lets a puck glide longer, so it was thrown softer than the simulator thinks, and went less far'}`}.</p>`)}
+ else h.push('<p><b>Distance: not checked.</b> Without a time the page cannot know how hard you threw it.</p>');
+ if(q.an)h.push('<p><b>Line: not checked,</b> because you angled this one.</p>');
+ else{const ha=E.p*Math.abs(P.J[0]),o=[['the board\'s side-to-side curve',Math.abs(P.J[1])*LGP[1]],['how much spin bends the puck',Math.abs(P.J[2])*LGP[2]]].sort((a,b)=>b[1]-a[1])[0];
+  h.push(`<p><b>Line: ${Math.abs(dy)<.0005?'as expected':lgLR(dy)+' of where it should be'}.</b> An ordinary release error of ±${E.p.toFixed(1)} cm/s ${relTag()} moves it ±${lcm(ha)}${Math.abs(dy)<=1.5*ha?', so this one says nothing about the table yet':`, so this is more than that usually explains${o[1]>.003?`. The likeliest estimate behind it is ${o[0]} (±${lcm(o[1])} here)`:', and no estimate can move a straight shot from the middle: it was the release, or a board that leans'}`}.</p>`)}
+ return lgSvg(q,P)+`<p class="cap" style="margin:-4px 0 10px">Dashed ring: where the simulator expected it${q.t?'':', at the distance it really went'}. Filled: where it stopped.</p>`+h.join('')}
+const LGQ={sand:'Sand friction',crown:'The board\'s curve',beta:'Spin bend',push:'Your own release'};
+function lgSays(F,k){const{S,c,x,sd}=F,v=F.V.find(q=>q.k==k),cur=$('sand').value=='my'?'':' '+TE;
+ if(k=='sand'){if(v.st=='more')return`Needs ${3-(S.n||0)} more timed shot${3-(S.n||0)==1?'':'s'}. The simulator uses μ ${F.mu.toFixed(3)}${cur}.`;
+  const src=`${S.n} timed throw${S.n==1?'':'s'}${F.gd?`, ${F.gd} from the step-by-step guide`:''}${S.out.length?`, ${S.out.length} left out for not fitting the rest`:''}`;
+  return v.st=='ok'?`μ ${F.mu.toFixed(3)}${cur} fits your shots, which say ${S.mu.toFixed(3)} ± ${F.muSe.toFixed(3)} (${src}).`:`Your shots say μ ${S.mu.toFixed(3)} ± ${F.muSe.toFixed(3)} (${src}); the simulator uses ${F.mu.toFixed(3)}${cur}. Your sand is ${S.mu<F.mu?'faster':'slower'}: about ${lcm(v.eff,0)} on a shot.`}
+ const cw=m=>Math.abs(m)<.005?'flat':`${Math.abs(m).toFixed(2)} mm ${m<0?'concave':'convex'}`,bw=b=>Math.abs(b)<.005?'no bend':`${Math.round(Math.abs(b)*100)}% front-edge load, ↻ bending ${b>0?'left':'right'}`;
+ if(k=='crown')return v.st=='more'?`Throw some straight shots from about 10 cm off centre, on both sides. The simulator uses ${cw(c.crown)} ${TE}.`:v.st=='ok'?`${cw(c.crown)} fits your shots (good to about ±${sd[1].toFixed(2)} mm).`:`Your shots fit ${cw(c.crown+x[1])} (± ${sd[1].toFixed(2)}) better than ${cw(c.crown)}: about ${lcm(v.eff)} sideways.`;
+ if(k=='beta')return v.st=='more'?`Throw some ↺ and some ↻ from the same spot: it shows as a gap between them. The simulator uses ${bw(c.beta)} ${TE}.`:v.st=='ok'?`${bw(c.beta)} fits your twist shots (good to about ±${Math.round(sd[2]*100)}%).`:`Your twist shots fit ${bw(Math.max(-.4,Math.min(.4,c.beta+x[2])))} better than ${bw(c.beta)}: about ${lcm(v.eff)} sideways.`;
+ return v.st=='more'?'A few more shots show whether you push to one side.':v.st=='ok'?'No steady push to either side.':`All your shots drift ${x[0]>0?'left':'right'}, as if you push ${Math.abs(x[0]).toFixed(1)} cm/s that way: about ${lcm(v.eff)}. That is your hand, or a table that leans that way (check it with a level). No setting changes for it.`}
+function lgVerdict(F){const off=F.V.filter(v=>v.st=='off').sort((a,b)=>b.eff-a.eff),fix=off.filter(v=>v.k!='push'),chip={off:'<span class="tag e">looks off</span>',ok:'<span class="tag c">fits</span>',more:'<span class="tag n">too early</span>'};
+ const old=LG.r.map(q=>q.m&&q.m.x).filter(v=>v!=null),t5=a=>a.reduce((s,v)=>s+Math.abs(v),0)/a.length;
+ return`<h3>What your shots say</h3><p>${off.length?`<b>Most likely cause of the misses: ${LGQ[off[0].k].toLowerCase()}.</b>`:F.V.every(v=>v.st=='more')?'<b>Too early to name a cause.</b> One shot is mostly the luck of the throw; a cause shows as the same miss again and again.':'<b>Nothing looks off so far.</b> What is left is the ordinary scatter of throwing and timing.'}</p>
+ <dl class="lgv">${F.V.map(v=>`<div><dt>${LGQ[v.k]} ${chip[v.st]}</dt><dd>${lgSays(F,v.k)}</dd></div>`).join('')}</dl>
+ ${F.mx!=null||F.my!=null?`<p>The simulator misses these shots by ${[F.mx!=null?`${lcm(F.mx,0)} in distance`:'',F.my!=null?`${lcm(F.my)} sideways`:''].filter(Boolean).join(' and ')} on average.${fix.length?` With what your shots say it would be ${[F.mx!=null?lcm(F.mx1,0):'',F.my!=null?lcm(F.my1):''].filter(Boolean).join(' and ')}.`:''}${old.length>=10?` When you logged them, the first five timed shots were ${lcm(t5(old.slice(0,5)),0)} off and the latest five ${lcm(t5(old.slice(-5)),0)}.`:''}</p>`:''}
+ <div class="btns">${fix.length?'<button id="lgUse" class="primary">Use what my shots say</button>':''}${lgOn()?'<button id="lgBack">Back to how it was</button>':''}</div>`}
+/* is something the log set still in use? */
+const lgOn=()=>{const b=LG.b||{},c=lgCur();return!!(b.mu&&$('sand').value=='my'&&Math.abs(SAND.my[0]-b.mu.to)<5e-6||b.crown&&Math.abs(b.crown.to-c.crown)<.026||b.beta&&Math.abs(b.beta.to-c.beta)<.006)};
+function lgSet(k,v,sand){if(k=='mu'){if(sand&&sand!='my'){$('sand').value=sand;try{localStorage.removeItem('sb-mu')}catch(e){}}else{setMy(v);$('sand').value='my';try{localStorage.setItem('sb-mu',v)}catch(e){}}}
+ else if(k=='crown')$('crown').value=v;else{$('beta').value=Math.abs(v).toFixed(2);rev=v<0;[...$('bend').children].forEach(q=>q.setAttribute('aria-pressed',q.dataset.r==(rev?'1':'0')))}}
+const lgDone=()=>{refresh();slowCalc();reshoot();save();cgRender();lgSave();lgRender()};
+function lgUse(){const F=lgFit(),off=k=>F.V.find(v=>v.k==k).st=='off',c=lgCur(),base=lgBase(),b=LG.b||{},did=[];
+ if(off('sand')){const again=b.mu&&$('sand').value=='my'&&Math.abs(SAND.my[0]-b.mu.to)<5e-6;b.mu={from:again?b.mu.from:F.mu,sand:again?b.mu.sand:$('sand').value,to:F.S.mu};lgSet('mu',F.S.mu);did.push(`sand μ ${F.S.mu.toFixed(3)}`)}
+ if(off('crown')){const v=Math.max(-3,Math.min(3,Math.round((c.crown+F.x[1])*20)/20));b.crown={from:base.crown,to:v};lgSet('crown',v);did.push(`curve ${Math.abs(v).toFixed(2)} mm ${v<0?'concave':v>0?'convex':'(flat)'}`)}
+ if(off('beta')){const v=Math.max(-.4,Math.min(.4,Math.round((c.beta+F.x[2])*100)/100));b.beta={from:base.beta,to:v};lgSet('beta',v);did.push(`front-edge load ${Math.round(Math.abs(v)*100)}%`)}
+ LG.b=b;lgMsg=did.length?`Now in use everywhere: ${did.join(', ')}.`:'';lgDone();return did}
+function lgBack(){const b=LG.b||{},c=lgCur();if(b.mu&&$('sand').value=='my'&&Math.abs(SAND.my[0]-b.mu.to)<5e-6)lgSet('mu',b.mu.from,b.mu.sand);
+ if(b.crown&&Math.abs(b.crown.to-c.crown)<.026)lgSet('crown',b.crown.from);if(b.beta&&Math.abs(b.beta.to-c.beta)<.006)lgSet('beta',b.beta.from);LG.b=null;lgMsg='The settings from before are back. Your shots are kept.';lgDone()}
+const lgIn=(id,lab,step,ph='')=>`<label>${lab}<input data-f="${id}" type="number" inputmode="decimal" min="0" step="${step}" value="${esc(LG.f[id])}"${ph?` placeholder="${ph}"`:''}></label>`;
+const LGW={t0:0};
+function lgForm(){const f=LG.f;return`<h3>Log a shot</h3><p>Any straight or twist shot that hit nothing and stopped on the board. Measure to the <b>centre</b> of the puck. Left is as you see it from your end.</p>
+ <div class="seg" id="lgS" role="group" aria-label="Shot type">${[0,1,-1].map(s=>`<button data-s="${s}" aria-pressed="${f.s==s}">${LGN[s]}</button>`).join('')}</div>
+ <div class="lgf">${lgIn('y','Started from the left edge, cm (19 is the middle)',.5)}${lgIn('rel','Let go, cm from your end',1)}${lgIn('x','Stopped, cm from the far end',.5)}${lgIn('w','Stopped, cm from the left edge',.5)}${lgIn('t','Slide time, s (optional)',.01,'no time')}
+ <button id="lgSw" class="${LGW.t0?'run':''}">${LGW.t0?'■ Stop as it stops':'▶ Time it: tap as you let go'}</button></div>
+ <label class="lgc"><input type="checkbox" data-f="an"${f.an?' checked':''}> I angled it across the board on purpose</label>
+ <div class="btns"><button id="lgAdd" class="primary">Add this shot</button></div><p class="cap" id="lgOut" aria-live="polite">${lgMsg}</p>`}
+function lgList(F){if(!F.n)return lgOld?'<div class="btns"><button id="lgUndo">Put the shots back</button></div>':'';
+ const row=i=>{const q=F.A[i],P=F.P[i];return`<tr><td>${i+1}. ${LGN[q.s]}<small>${lgDate(LG.r[i].d)}</small></td><td>${q.t?lgFS(q.x-P.tx):'not timed'}</td><td>${q.an?'angled':lgLR(q.y-P.y)}</td><td><button data-del="${i}" aria-label="Remove shot ${i+1}">✕</button></td></tr>`};
+ return`<details class="more lm"><summary>All ${F.n} shot${F.n==1?'':'s'}</summary><table class="cgt"><thead><tr><th>Shot</th><th>Distance</th><th>Line</th><th></th></tr></thead><tbody>${F.A.map((_,i)=>row(F.n-1-i)).join('')}</tbody></table>
+ <p class="cap">Measured against the simulator as it is set now. The newest ${LGMAX} shots are kept; the sand uses the latest ${LGT} timed ones, so it follows your sand as it changes.</p><div class="btns"><button id="lgClr">Clear the log</button>${lgOld?'<button id="lgUndo">Put the shots back</button>':''}</div></details>`}
+function lgRender(){const F=lgFit(),op=!!$('lgBody').querySelector('details[open]');
+ $('lgBody').innerHTML=`<div class="lg2"><div>${lgForm()}</div><div aria-live="polite">${F.n?`<h3>Your last shot</h3>${lgLast(F)}`:`<h3>What it does</h3><p>It replays each real shot in the simulator and shows how far apart they are. After a few shots it can say which estimate is behind the misses: the sand, the board's curve, the spin bend, or your own release.</p><p class="cap">Works before you calibrate anything. Time the slide when you can: that is what shows how hard you threw. For hits, use <a href="#calBounce">the bounce step</a> and <a href="#calGrip">the grip card</a>.</p>`}</div></div>${F.n?`<div class="lgw">${lgVerdict(F)}</div>`:''}${lgList(F)}`;
+ if(op){const d=$('lgBody').querySelector('details');if(d)d.open=true}}
+function lgAdd(){const q={...LG.f,sp:+$('spin').value,d:Date.now()},r=lgRow(q);if(r.err){lgMsg='';$('lgOut').innerHTML=`<span class="cgbad">Check: ${r.err}.</span>`;return false}
+ const P=lgPred(r);q.m={x:r.t?+(r.x-P.tx).toFixed(4):null,y:r.an?null:+(r.y-P.y).toFixed(4)};LG.r.push(q);LG.r=LG.r.slice(-LGMAX);lgOld=null;Object.assign(LG.f,{t:'',x:'',w:''});lgMsg=`Shot ${LG.r.length} added.`;lgSave();lgRender();return true}
+function lgPress(){if(!LGW.t0){LGW.t0=performance.now();$('lgSw').textContent='■ Stop as it stops';$('lgSw').classList.add('run')}
+ else{const t=((performance.now()-LGW.t0)/1000).toFixed(2);LGW.t0=0;LG.f.t=t;lgSave();$('lgBody').querySelector('[data-f=t]').value=t;$('lgSw').textContent='▶ Time it: tap as you let go';$('lgSw').classList.remove('run')}}
+$('lgBody').addEventListener('input',e=>{const k=e.target.dataset.f;if(!k)return;LG.f[k]=k=='an'?e.target.checked:e.target.value;lgSave()});
+/* like the guide's stopwatch, this one reacts as the finger lands; Enter or Space comes as a click with no pointer */
+$('lgBody').addEventListener('pointerdown',e=>{if(e.target.id=='lgSw'&&e.button==0){e.preventDefault();lgPress()}});
+$('lgBody').addEventListener('click',e=>{const t=e.target,b=t.closest('button');if(!b)return;
+ if(b.dataset.s!=null){LG.f.s=+b.dataset.s;[...$('lgS').children].forEach(q=>q.setAttribute('aria-pressed',q==b));lgSave()}
+ else if(b.id=='lgSw'){if(e.detail==0)lgPress()}else if(b.id=='lgAdd')lgAdd();else if(b.id=='lgUse')lgUse();else if(b.id=='lgBack')lgBack();
+ else if(b.dataset.del!=null||b.id=='lgClr'){lgOld=LG.r.slice();if(b.id=='lgClr')LG.r=[];else LG.r.splice(+b.dataset.del,1);lgMsg='';lgSave();lgRender()}
+ else if(b.id=='lgUndo'){LG.r=lgOld;lgOld=null;lgSave();lgRender()}});
+/* ---------- practice plan: which shots suit your release, which to train and what to aim for ----------
+   Each shot is thrown many times with your release error (your own from the lags, or the guess), at the aim that works most often. Lags have a closed answer: a stop
+   inside a window is a release speed inside a window. Shots that meet another puck are played in the full simulator. The same shot with a release a quarter steadier shows
+   how much practice would gain, and that decides what to train. Your own drills then count as evidence next to the simulator's guess, which weighs as much as PRW throws. */
+const PRW=10,PRN=10,PRQ=.75,PRMC=40;let PR={s:[],cur:null,h:[]};/* finished drills; the one going on; your measured consistency over time */
+const PSH=[
+ {k:'lag3',name:'Lag into the 3 zone',ls:'lag',goal:'Stop in the 3 zone, or hang over the edge.',win:[-R,Z-R]},
+ {k:'lag2',name:'Safe lag: 2 zone or better',ls:'lag',goal:'Stop in the 2 or 3 zone without going off.',win:[-R,2*Z-R]},
+ {k:'hang',name:'Hanger',ls:'hanger',goal:'Stop with the puck hanging over the far edge, for 4 points.',win:[0,R]},
+ {k:'guard',name:'Place a guard',ls:'around',goal:'Stop on the centre line 60 cm from the end, within 7.5 cm along and 4 cm across.',win:[.525,.675],yw:.04},
+ {k:'take',name:'Knock off and stay',ls:'stick',goal:'Blue sits in the 3 zone. Knock it off the board and keep your own puck in play.',board:[{x:L-.11,y:0,c:'b'}],ok:r=>r.others[0].end!='stop'&&r.end=='stop'&&inPlay(r.x),
+  cand(b){const v=chMin({...b,y0:0,push:0},r=>r.others[0].end!='stop')||2.4;return[1.04,1.1,1.2,1.35].map(k=>({v0:Math.min(2.6,v*k),y0:0,push:0}))}},
+ {k:'bump',name:'Bump your puck into the 3',ls:'bump',goal:'Your own puck sits in the 1 zone. Push it up into the 3 zone.',board:[{x:L-.38,y:0,c:'r'}],ok:r=>r.others[0].end=='stop'&&pts(r.others[0].x)>=3,
+  cand(b){return[.095,.075,.05].map(d=>({v0:lBisect(v=>{const o=sim({...b,v0:v,y0:0,push:0}).others[0];return o.end=='stop'?o.x:9},L-d,1,2.6),y0:0,push:0}))}},
+ {k:'around',name:'Go around a guard',ls:'around',goal:'A guard stands 60 cm from the end. Score in the 3 zone without touching it.',board:[{x:L-.6,y:0,c:'b'}],ok:r=>r.end=='stop'&&pts(r.x)>=3&&r.others[0].moved<.002,
+  cand(){return[[.09,-.06],[.075,-.06],[.08,-.09]].map(([d,y])=>({...chSolve(0,-.12,L-d,y),yt:y,xt:L-d}))}}];
+try{const d=JSON.parse(localStorage.getItem('sb-prac'));if(d&&typeof d=='object'){const ks=PSH.map(s=>s.k),n=v=>Number.isFinite(v);
+ PR={s:(Array.isArray(d.s)?d.s:[]).filter(q=>q&&ks.includes(q.k)&&n(q.m)&&n(q.n)&&q.n>0&&q.m>=0&&q.m<=q.n).slice(-300),cur:d.cur&&ks.includes(d.cur.k)&&Array.isArray(d.cur.t)?{k:d.cur.k,t:d.cur.t.slice(0,PRN).map(v=>v?1:0)}:null,h:(Array.isArray(d.h)?d.h:[]).filter(q=>q&&n(q.v)&&n(q.p)).slice(-60)}}}catch(e){}
+const prSave=()=>{try{localStorage.setItem('sb-prac',JSON.stringify(PR))}catch(e){}};
+/* a new measured consistency goes into the history when it is put to use */
+function prNote(){if(!rcOn())return;const l=PR.h[PR.h.length-1];if(l&&Math.abs(l.v-RC.v)<1e-6&&Math.abs(l.p-RC.p)<1e-6)return;PR.h.push({d:Date.now(),v:RC.v,p:RC.p,n:RC.n});PR.h=PR.h.slice(-60);prSave()}
+const Phi=z=>.5*(1+erf(z/Math.SQRT2));
+/* the chance that a lag aimed to stop c metres from the end lands in the window [a, b] from the end (and within yw of the centre line) */
+function prLag(s,c,E,x0=X0()){const d=L-c-x0,z=e=>(Math.sqrt(Math.max(0,L-e-x0)/d)-1)/(E.v/100),a=Math.max(0,s.win[0]),v=Math.sqrt(2*params(0).mu*G*d);
+ return(Phi(z(a))-Phi(z(s.win[1])))*(s.yw?2*Phi(s.yw/(E.p/100*d/v))-1:1)}
+function prLagPlan(s,E){let b=null;for(let c=Math.max(.0,s.win[0]);c<=s.win[1]+.1;c+=.0025){const p=prLag(s,c,E);if(!b||p>b.p+1e-9)b={p,c}}
+ const T={v:1e-3,p:1e-3},q=prLag(s,b.c,{v:E.v*PRQ,p:E.p*PRQ});let best=q;for(let c=Math.max(0,s.win[0]);c<=s.win[1]+.1;c+=.0025)best=Math.max(best,prLag(s,c,{v:E.v*PRQ,p:E.p*PRQ}));
+ return{p:b.p,up:best,sp:prLag(s,b.c,{v:E.v,p:T.p}),po:prLag(s,b.c,{v:T.v,p:E.p}),c:b.c,o:{v0:vFor(0,L-b.c),y0:0,push:0}}}
+/* evenly spread pairs of normal errors (Halton points), so few throws give a steady answer and every aim meets the same ones */
+const PRZ=(()=>{const h=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};return[...Array(PRMC)].map((_,i)=>{const u=Math.sqrt(-2*Math.log(h(i+1,2))),a=2*Math.PI*h(i+1,3);return[u*Math.cos(a),u*Math.sin(a)]})})();
+let PRP=null,PRTK=0;/* the worked-out plan {key, R}, and a token that stops an older calculation */
+const prKey=()=>{const E=relErr(),p=params(0);return[$('build').dataset.n,E.v.toFixed(3),E.p.toFixed(3),p.x0,p.mu,p.crown,p.sag,p.ed,p.edL,EC,MUC].join()};
+try{const d=JSON.parse(localStorage.getItem('sb-plan'));if(d&&typeof d.key=='string'&&d.R&&PSH.every(s=>d.R[s.k]&&Number.isFinite(d.R[s.k].p)&&d.R[s.k].o))PRP=d}catch(e){}
+async function prCalc(key){const tok=++PRTK,E=relErr(),out={},base=params(0),alive=()=>tok==PRTK;let last=performance.now();
+ const rest=async()=>{if(performance.now()-last>30){await new Promise(r=>setTimeout(r,0));last=performance.now()}};
+ for(const s of PSH){if(s.win){out[s.k]=prLagPlan(s,E);await rest();if(!alive())return;continue}
+  const b={...base,lump:null,others:s.board},rate=async(o,kv,kp)=>{let n=0;for(const[a,c]of PRZ){if(s.ok(sim({...b,...o,v0:o.v0*(1+kv/100*a),push:o.push+kp/100*c})))n++;await rest();if(!alive())return 0}return n/PRMC};
+  let best=null;for(const o of s.cand(b)){const p=await rate(o,E.v,E.p);if(!alive())return;if(!best||p>best.p)best={p,o}}
+  best.sp=await rate(best.o,E.v,0);best.po=await rate(best.o,0,E.p);best.up=Math.max(best.p,await rate(best.o,E.v*PRQ,E.p*PRQ));if(!alive())return;out[s.k]=best}
+ PRP={key,R:out};try{localStorage.setItem('sb-plan',JSON.stringify(PRP))}catch(e){}prRender()}
+/* your real results on a shot, the latest 30 throws or so, and the chance that puts them together with the simulator's */
+function prReal(k){let m=0,n=0;for(let i=PR.s.length-1;i>=0&&n<30;i--)if(PR.s[i].k==k){m+=PR.s[i].m;n+=PR.s[i].n}return{m,n}}
+const prRate=k=>{const r=prReal(k);return(r.m+PRW*PRP.R[k].p)/(r.n+PRW)};
+function prGroups(){const A=PSH.map(s=>({s,r:prRate(s.k),gain:PRP.R[s.k].up-PRP.R[s.k].p})),train=A.filter(a=>a.r<.8).sort((a,b)=>b.gain-a.gain).slice(0,2);
+ const rest=A.filter(a=>!train.includes(a)).sort((a,b)=>b.r-a.r);return{train,suit:rest.filter(a=>a.r>=.6),later:rest.filter(a=>a.r<.6)}}
+const prIn10=p=>p>=.95?'nearly always':p<.05?'under 1 in 10':`about ${Math.round(p*10)} in 10`,prGoal=k=>Math.min(PRN,Math.max(1,Math.round(prRate(k)*PRN)+1));
+function prAim(s){const q=PRP.R[s.k],v=q.o.v0,mu=params(0).mu,sp=`${v.toFixed(2)} m/s in the simulator`,free=X0()+v*v/(2*mu*G),v3=vFor(0,L-Z/2);
+ if(s.win)return`Aim to stop ${q.c<.0005?'right at the edge':lcm(q.c,0)+' from the end'}, to the puck's centre (${sp}).`;
+ const hard=free>L?`hard enough that it would slide ${lcm(free-L,0)} past the end on an open board`:`as if lagging your own puck to ${lcm(L-free,0)} from the end`;
+ if(s.k=='take')return`Hit it full, ${hard}: ${Math.round((v/v3-1)*100)}% faster than a 3-zone lag (${sp}).`;
+ if(s.k=='bump')return`Hit it full, ${hard} (${sp}).`;
+ return`Start 12 cm right of the centre line and angle it in, to stop ${lcm(L-q.o.xt,0)} from the end and ${lcm(-q.o.yt,0)} right of centre (${sp}).`}
+function prWhy(s){const q=PRP.R[s.k],d=q.sp-q.po,r=prReal(s.k);
+ return`${q.p>=.95?'':d<-.05?'Speed decides this one: keep the grip and the line the same and change only how hard you push. ':d>.05?'Line decides this one: let your hand follow through straight, along the rail if it helps. ':'Speed and line matter about equally here. '}${q.up-q.p>=.03?`A release a quarter steadier would take the simulator's chance from ${Math.round(q.p*100)}% to ${Math.round(q.up*100)}%.`:'A steadier release would change little.'}${r.n?` You have made ${r.m} of your latest ${r.n} at the table${r.n>=20&&Math.abs(r.m/r.n-q.p)>.2?r.m/r.n<q.p?', clearly fewer than the simulator expects. Measure your consistency again, or check the table\'s settings with the real shot log.':', clearly more than the simulator expects: you are steadier than the numbers it has':''}.`.replace(/\.\.$/,'.'):''}`}
+const prSess=k=>PR.s.filter(q=>q.k==k),prBars=(a,lab)=>`<svg class="prsp" preserveAspectRatio="xMinYMid" viewBox="0 0 ${a.length*9} 24" style="width:${a.length*13.5}px" role="img" aria-label="${lab}">${a.map((q,i)=>`<rect x="${i*9}" y="0" width="7" height="24" rx="1.5" fill="currentColor" opacity=".13"/><rect x="${i*9}" y="${(24-24*q.m/q.n).toFixed(1)}" width="7" height="${(24*q.m/q.n).toFixed(1)}" rx="1.5" fill="#3d9a5b"/>`).join('')}</svg>`;
+function prRow(a,open){const{s,r}=a,S=prSess(s.k).slice(-12);
+ return`<details class="prr" data-k="${s.k}"${open?' open':''}><summary><b>${s.name}</b><span class="prb"><i style="width:${(r*100).toFixed(0)}%"></i></span><span class="prn">${prIn10(r)}</span></summary>
+ <p>${s.goal} <b>${prAim(s)}</b></p><p>${prWhy(s)}</p>${S.length?`<p class="cap">Your drills, oldest first: ${S.map(q=>`${q.m}/${q.n}`).join(', ')}</p>`:''}
+ <div class="btns"><button data-go="${s.k}" class="primary">Practise: 10 throws</button><button data-show="${s.k}">Show it on the table</button><button data-ls="${s.ls}">Lesson</button></div></details>`}
+function prNow(){const c=PR.cur;if(!c)return'';const s=PSH.find(q=>q.k==c.k),n=c.t.length,m=c.t.reduce((a,b)=>a+b,0),R=PRP&&PRP.key==prKey();
+ return`<div class="card light prc" id="prC"><h3>${s.name}: throw ${n+1} of ${PRN}</h3><p>${s.goal}${R?` <b>${prAim(s)}</b> Goal: ${prGoal(s.k)} of ${PRN}.`:''}</p>
+ <div class="prt" role="group" aria-label="Did it work?"><button data-hit="1" class="yes">✓ Made it</button><button data-hit="0">✕ Missed</button></div>
+ <p class="prd" aria-live="polite">${c.t.map(v=>v?'<i class="y">✓</i>':'<i>✕</i>').join('')}${'<i class="o"></i>'.repeat(PRN-n)} <span>${n?`${m} of ${n} made`:'Count a throw that goes wrong too'}</span></p>
+ <div class="btns"><button id="prUn"${n?'':' disabled'}>Undo</button><button id="prEnd">${n?'Finish early':'Cancel'}</button></div></div>`}
+let prMsg='';
+function prHist(){const K=PSH.filter(s=>prSess(s.k).length),H=PR.h;if(!K.length&&H.length<2)return'<p class="cap">Your drills show up here, shot by shot, and so does your consistency each time you measure it again.</p>';
+ return`${K.map(s=>{const S=prSess(s.k).slice(-12),f=S[0],l=S[S.length-1];return`<div class="prh"><span>${s.name}</span>${prBars(S,`${s.name}: ${S.map(q=>`${q.m} of ${q.n}`).join(', ')}`)}<span class="prn">${S.length>1?`${f.m}/${f.n} on ${lgDate(f.d)}, now ${l.m}/${l.n}`:`${l.m}/${l.n} on ${lgDate(l.d)}`}</span></div>`}).join('')}${H.length?`<p>Your release: ${H.length>1?`speed ±${H[0].v.toFixed(1)}% and push ±${H[0].p.toFixed(1)} cm/s ${H[0].d?'on '+lgDate(H[0].d):'at first'}, now `:''}speed ±${H[H.length-1].v.toFixed(1)}% and push ±${H[H.length-1].p.toFixed(1)} cm/s.${H.length>1?'':' Measure it again after some practice to see it change.'}</p>`:''}<p class="cap">Ten throws is a small sample: two or three more or fewer can be luck. Look at the trend over several drills.</p>`}
+function prRender(){const key=prKey(),E=relErr(),rdy=PRP&&PRP.key==key,op=[...$('prBody').querySelectorAll('.prr')].reduce((m,d)=>(m[d.dataset.k]=d.open,m),{}),had=Object.keys(op).length>0;
+ const src=`<p class="cap" id="prSrc">${rcOn()?`Worked out from your own ${RC.n} lags: ${relTxt()} ${relTag()}.`:`For now this uses a guess at a steady hand, ${relTxt()} ${TE}. <a href="#consistency">Measure your own with ten lags</a> and the plan becomes yours.`} The chances are the simulator's, at your table settings, until you add real drills.</p>`;
+ let list='<p id="prWait">Working out your plan…</p>';
+ if(rdy){const g=prGroups(),sec=(t,A,o)=>A.length?`<h3>${t}</h3>${A.map((a,i)=>prRow(a,had?op[a.s.k]:o&&!i&&!PR.cur)).join('')}`:'';list=sec('Train these first',g.train,1)+sec('Already suit you',g.suit)+sec('Leave for later',g.later)}
+ $('prBody').innerHTML=src+prNow()+(prMsg?`<p class="prm" aria-live="polite">${prMsg}</p>`:'')+list+`<h3>Your progress</h3><div id="prHist">${prHist()}</div>`;
+ if(!rdy&&prRender.key!=key){prRender.key=key;prCalc(key).finally(()=>{prRender.key=null})}}
+function prFinish(){const c=PR.cur;if(!c)return;PR.cur=null;prMsg='';if(c.t.length){const m=c.t.reduce((a,b)=>a+b,0),n=c.t.length,s=PSH.find(q=>q.k==c.k),g=PRP&&PRP.R[c.k]?prGoal(c.k):null,ok=g&&m/n>=g/PRN;
+  PR.s.push({k:c.k,d:Date.now(),m,n});PR.s=PR.s.slice(-300);prMsg=`<b>${s.name}: ${m} of ${n}.</b> ${g?ok?'Goal reached. Do it once more, then move on to the next shot.':`The goal was ${g} of ${PRN}. Same drill again next time.`:''}`}prSave();prRender()}
+function prShow(k){const s=PSH.find(q=>q.k==k),q=PRP&&PRP.R[k];if(!q)return;if(GM.on){prMsg='End the match in Play first to set up a shot.';prRender();return}
+ if(LS)lsEnd();chEnd();lSlowSet(false);const o=q.o;lApply({board:s.board||[],y0:-o.y0*IN,push:-o.push*IN,shot:0});lSetV(o.v0);setCloud(true);slowCalc();one();save();pageShow('play');$('tbl').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})}
+$('prBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go){PR.cur={k:d.go,t:[]};prMsg='';prSave();prRender();$('prC').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
+ else if(d.show)prShow(d.show);else if(d.ls){if(GM.on){prMsg='End the match in Play first to start a lesson.';prRender()}else lsStart(d.ls)}
+ else if(d.hit!=null&&PR.cur){PR.cur.t.push(+d.hit);if(PR.cur.t.length>=PRN)prFinish();else{prSave();prRender()}}
+ else if(b.id=='prUn'&&PR.cur){PR.cur.t.pop();prSave();prRender()}else if(b.id=='prEnd')prFinish()});
+prNote();
+/* the plan and the log are worked out when their section is opened, with the settings of that moment */
+const SECD={practice:prRender,shotlog:lgRender};
+function secDraw(){const s=document.querySelector(`[data-page="${PAGE}"]>section.acc.open`);if(s&&SECD[s.id])SECD[s.id]()}
 /* ---------- shot challenges: predict first, then throw and see why ---------- */
 /* Each challenge sets up the table, offers a question with a few answers, and waits for a prediction. Then it throws the shots the
    question is about, side by side, says which answers were right in the simulator at your settings, and explains why each shot did what it did.
@@ -3506,21 +3738,22 @@ function pageShow(p,top=false){const P=[...document.querySelectorAll('[data-page
  P.forEach(e=>e.hidden=e.dataset.page!=p);document.querySelectorAll('nav [data-sub]').forEach(e=>e.hidden=e.dataset.sub!=p);
  [...$('vtabs').children].forEach(b=>b.dataset.pv==p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.documentElement.dataset.view=p;
  try{sessionStorage.setItem(PAGEK,p)}catch(e){}
- if(accOn)accFirst();if(ch&&p=='play')drawT();if(top)scrollTo(0,0)}
+ if(accOn){accFirst();secDraw()}if(ch&&p=='play')drawT();if(top)scrollTo(0,0)}
 $('vtabs').onclick=e=>{const b=e.target.closest('button');if(b)pageShow(b.dataset.pv,true)};
 /* the part of the page an element is on */
 const pageOf=el=>{const p=el.closest('[data-page]');return p&&p.dataset.page};
 {let p='play';try{p=sessionStorage.getItem(PAGEK)||p}catch(e){}let t=null;try{t=/^#[a-z]+$/i.test(location.hash)&&document.querySelector(location.hash)}catch(e){}
  if(/^#setup/i.test(location.hash))p='play';else if(t&&pageOf(t))p=pageOf(t);pageShow(p);if(t)setTimeout(()=>{reveal(t);t.scrollIntoView()},0)}
 /* Learn, Calibrate and the install steps are sections shown one at a time. On a phone each folds to a row with its title; on a wider screen the menu picks one, and only the install steps have a row */
-const ACCT={phone:'On a phone or computer, and tips for playing at the table',techniques:'Six guided lessons on the table',challenges:'Five puzzles to solve on the table',situations:'Was there a better shot? Set up a moment from a game',distance:'Why a little harder goes a lot further',curve:'Why shots drift late, and what dish and bow do',spins:'What a twist does to distance and line, and when to use it',hits:'Where both pucks go after a spinning hit',guide:'About 10 minutes with a tape measure',consistency:'Ten lags show how steady your throw is',cards:'Smaller effects, one card each'};
-function accShow(sec,on){document.querySelectorAll('section.acc').forEach(s=>{if(s!=sec&&s.closest('[data-page]')!=sec.closest('[data-page]'))return;const o=s==sec&&on;s.classList.toggle('open',o);s.querySelector('.acch button').setAttribute('aria-expanded',o);const l=document.querySelector(`nav .sub a[href="#${s.id}"]`);if(l)o?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')})}
+const ACCT={phone:'On a phone or computer, and tips for playing at the table',techniques:'Six guided lessons on the table',practice:'What to train, what to aim for, and your progress',challenges:'Five puzzles to solve on the table',situations:'Was there a better shot? Set up a moment from a game',distance:'Why a little harder goes a lot further',curve:'Why shots drift late, and what dish and bow do',spins:'What a twist does to distance and line, and when to use it',hits:'Where both pucks go after a spinning hit',guide:'About 10 minutes with a tape measure',consistency:'Ten lags show how steady your throw is',shotlog:'Enter a real shot and see which estimate is off',cards:'Smaller effects, one card each'};
+function accShow(sec,on){document.querySelectorAll('section.acc').forEach(s=>{if(s!=sec&&s.closest('[data-page]')!=sec.closest('[data-page]'))return;const o=s==sec&&on;s.classList.toggle('open',o);s.querySelector('.acch button').setAttribute('aria-expanded',o);const l=document.querySelector(`nav .sub a[href="#${s.id}"]`);if(l)o?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')});if(accOn){try{on?sessionStorage.setItem('sb-sec',sec.id):sessionStorage.removeItem('sb-sec')}catch(e){}if(on)secDraw()}}
 const WIDE=matchMedia('(min-width:601px)');
 /* a wider screen always shows one section: the first until another is picked */
 function accFirst(){if(WIDE.matches&&PAGE!='play'){const S=[...document.querySelectorAll(`[data-page="${PAGE}"]>section.acc`)];if(S.length&&!S.some(s=>s.classList.contains('open')))accShow(S[0],true)}}
 document.querySelectorAll('[data-page]>section.band').forEach(sec=>{const h=sec.querySelector('h2');if(!h||!sec.id)return;const a=document.createElement('h2');a.className='acch';const nl=document.querySelector(`nav .sub a[href="#${sec.id}"]`);a.innerHTML=`<button aria-expanded="false"><span>${nl?nl.innerHTML:h.innerHTML}${ACCT[sec.id]?`<small>${ACCT[sec.id]}</small>`:''}</span></button>`;sec.prepend(a);sec.classList.add('acc');
  a.firstChild.onclick=()=>{const on=!sec.classList.contains('open');accShow(sec,on);if(on)scrollTo({top:sec.getBoundingClientRect().top+scrollY-$('nav').offsetHeight})}});
-WIDE.addEventListener('change',accFirst);accOn=true;accFirst();
+WIDE.addEventListener('change',accFirst);{/* a reload keeps the open section, such as a drill or a shot being typed in */let e=null;try{e=$(sessionStorage.getItem('sb-sec'))}catch(x){}if(e&&pageOf(e)==PAGE&&PAGE!='play'&&e.matches('section.acc'))accShow(e,true)}
+accOn=true;accFirst();secDraw();
 /* bring a control into view: show its part of the page, open the tab and any folded card it sits in (used by links in the text, and by the tests) */
 function reveal(sel){const el=typeof sel=='string'?document.querySelector(sel):sel;if(!el)return false;if(el.id=='calSand')cgGo(1);if(el.id=='calBounce')cgGo(2);const pg=pageOf(el);if(pg&&pg!=PAGE)pageShow(pg);const ac=el.closest('section.acc');if(ac&&!ac.classList.contains('open'))accShow(ac,true);if(el.closest('#viewRow'))vwMore(true);
  for(let p=el;p;p=p.parentElement){if(p.tagName=='DETAILS')p.open=true;if(p.dataset&&p.dataset.tab!=null&&p.parentElement&&p.parentElement.dataset.tabset){const P=[...p.parentElement.querySelectorAll(':scope>[data-tab]')];if(p.hidden)tabShow(p.parentElement.dataset.tabset,P.indexOf(p))}}return true}
@@ -3600,7 +3833,7 @@ if(AP.host||APPURL){
  const upd=()=>{const t=short();if(res.textContent!=t)res.textContent=t;$('legend').classList.toggle('one',$('legend').children.length==1)};
  new MutationObserver(upd).observe($('out'),{childList:true,characterData:true,subtree:true});new MutationObserver(upd).observe($('legend'),{childList:true});upd()}
 /* read-only hook for tests/run.js */
-window.SB={st:{get:()=>JSON.parse(JSON.stringify(ST)),set:d=>{stSel=-1;stSet(stClean({...ST,...d}))},plan:()=>stPlan(),run:()=>{stRun();stShow='both';stUI();const S=STR;return S&&{m:S.A.C.indexOf(S.m),gap:S.gap,se:S.se,C:S.A.C.map(c=>({k:c.k,j:c.j,name:c.name,mine:!!c.mine,aim:c.aim,mean:c.mc.mean,end:c.la.mean,parts:stParts(c),o:c.o,s:c.s,n:c.mc.S.length}))}},open:()=>!!STR,at:(x,y)=>{stDraw();const b=$('stc').getBoundingClientRect(),{g,PORT:P}=stG,X=g.px(x),Y=g.py(y);return P?{x:b.left+Y,y:b.top+b.height-X}:{x:b.left+X,y:b.top+Y}}},gl:{ready:()=>!!W3&&$('glMsg').hidden,lose:()=>g3Ren.forceContextLoss(),now:g3N,goal:g3G,follow:()=>g3Follow,lvl:()=>g3Lvl,pucks:()=>W3.pucks.filter(p=>p.g.visible).map(p=>({x:p.g.position.x,y:-p.g.position.z,h:p.g.position.y,ring:p.mark.visible})),T:()=>T,shot:c=>{if(c)g3Go(c,1);g3Paint();return glC.toDataURL('image/jpeg',.92)},view:k=>{g3View(k,1);g3Paint()}},reveal,flick:{on:()=>flick,map:flMap,n:()=>FLH.length,at:(x,y)=>{drawT();const b=altC.getBoundingClientRect(),q=ALTCM.pj(x,y,0),u=ALTCM.un(q[0],q[1]);return{x:b.left+q[0],y:b.top+q[1],u}}},beads:beadN,setScore:(r,b)=>{GM.sc={r,b};gameUI();drawT()},page:{show:pageShow,now:()=>PAGE},mc:{adv:()=>MC.adv&&JSON.parse(JSON.stringify(MC.adv)),log:()=>JSON.parse(JSON.stringify(GM.log||[])),rounds:()=>JSON.parse(JSON.stringify(GM.rounds||[])),txt:()=>$('mc').hidden?null:{ad:$('mcAd').textContent,rev:$('mcRev').textContent,sc:$('mcSc').textContent},opts:()=>({...MO})},wy:()=>WY&&!$('wy').hidden?{rows:WY.st.map(q=>({k:q.k,dF:q.dF,dS:q.dS})),fin:{x:WY.fin.x,y:WY.fin.y},res:{x:WY.res.x,y:WY.res.y,end:WY.res.end},x0:WY.P.x0,y0:WY.P.y0,txt:$('wyBody').textContent}:null,tips:Object.keys(TIPS),ph:()=>PH,ap:()=>({host:AP.host,app:AP.app,ask:!!AP.ask,wait:!!AP.wait,ready:AP.ready}),tab:tabShow,ls:{start:lsStart,go:lsGo,end:lsEnd,keys:LESSONS.map(l=>l.k),state:()=>LS&&{k:LS.l.k,i:LS.i,n:LS.l.steps.length,d:LS.d,t:$('lsT').textContent,b:$('lsB').textContent},act:j=>LS.l.steps[LS.i].a[j][1](LS.d),runs:()=>runs.map(r=>({name:r.name,end:r.res.end,x:r.res.x,y:r.res.y,hit0:r.res.hit0,others:r.res.others}))},aimAt,aimSolve,ah:{solve:ahSolve,run:ahRun,shot:()=>shot,last:()=>AH&&{ok:AH.ok,err:AH.err,miss:AH.miss,ctl:AH.ctl,first:AH.first}},sim,params,zone,L,R,Z,FOUL,G,SAND,WH,view:()=>{drawT();return{...lastG,PORT}},vw:{set:setView,get:()=>VIEW,at:(x,y)=>ALTCM.pj(x,y,0),info:()=>{drawT();return altInfo},names:Object.keys(VIEWS)},zoom:()=>{drawT();return zoomWin&&{sx:zoomWin[1],from:zoomWin[0]}},state:()=>JSON.parse(JSON.stringify({BOARD,GM})),grip:()=>MUC,bounce:()=>EC,setBoard:b=>{BOARD=b.map(q=>({x:q.x,y:q.y,c:q.c||'a'}));bdChanged(false)},share:{encode:shEncode,decode:shDecode},ad:{run:me=>{const A=adRun(me);$('adOut').innerHTML=adText(A);return{me:A.me,now:A.now,C:A.C.map(c=>({k:c.k,j:c.j,name:c.name,s:c.s,o:c.o,aim:c.aim,mean:c.mc.mean,sd:c.mc.sd,win:c.mc.win,worse:c.mc.worse,S:c.mc.S,la:c.la})),seq:A.seq,ham:A.ham}},left:n=>{adLeft=n;$('adL').value=n},quick:(B,q,c)=>qThrow(B,q,c,adQ()),plan:(B,me,last)=>adPlan(B,me,last,adQ()),set:i=>adSet(i),score:(list,me)=>adScore(list,me),txt:()=>$('adOut').textContent,cands:me=>adCands(me).map(c=>c.name)},ch:{keys:CHS.map(c=>c.k),start:chStart,pick:i=>{if(CH&&!CH.done){CH.pick=i;chRender()}},run:()=>chRun(),own:()=>{const o=chOwn();return o&&{ok:o.ok}},state:()=>CH&&{k:CH.c.k,pick:CH.pick,done:CH.done,right:CH.right||null,n:CH.d.ch.length,T:CH.d.T.map(t=>({s:t.s,...t.o})),out:$('chOut').textContent,runs:runs.map(r=>({end:r.res.end,x:r.res.x,y:r.res.y,hit0:r.res.hit0,others:r.res.others}))}},rp:{state:()=>RP&&!$('rp').hidden?{n:RP.fr.length,i:RP.cur,hi:RP.hi,hits:RP.res.hits.length,contact:RP.i,kind:RP.fr[RP.cur].kind,t:RP.fr[RP.cur].t,txt:$('rpTxt').textContent,e:$('rpE').textContent,h:RP.h,p:RP.fr[RP.cur].p}:null,go:i=>rpGo(i),hit:k=>RP&&rpLoad(RP.run,k)},rc:{fit:rows=>{const F=rcFit(rows);return{n:F.n,off:F.off,ok:F.ok,v:F.v,p:F.p,d:F.d}},err:()=>relErr(),on:rcOn,lag:rcLag,best:rcBest,set:r=>{RL.r=r;rcSave();rcRender()}},cg:{sw:()=>({run:!!CGW.t0,last:CGW.last,msg:CGW.msg}),prog:()=>$('cgProg').textContent,go:cgGo,set:(a,b)=>{if(a)CG.s=a;if(b)CG.b=b;cgSave();cgRender()},sand:()=>cgFitSand(),bnc:()=>cgFitBnc(),apply:cgApply,defaults:cgDefaults,result:()=>{const X=cgResult();return{mu0:X.mu0,mu1:X.mu1,e0:X.e0,e1:X.e1,v0:X.v0,v1:X.v1,x0:X.r0.x,x1:X.r1.x,s0:X.h0.s,s1:X.h1.s}}},hb:()=>{const r=pv.a>0&&pv.res?pv.res:runs.length==1?runs[0].res:null,d=r&&hbData(r,BOARD);return d&&{send:d.send,edge:d.edge,full:d.full,cut:d.cut,vT:d.h.vT,j:d.h.j}},nrg:()=>runs.length==1?(({E0,slide,spin,others,sand,hits,gutter,slope})=>({E0,slide,spin,others,sand,hits,gutter,slope}))(nrgAt(runs[0].res,T)):null,wi:(k,i)=>{const w=wiRun(k,i);return w&&{k:w.k,lab:w.lab,a:{x:w.ra.x,y:w.ra.y,end:w.ra.end,x0:w.A.x0},b:{x:w.rb.x,y:w.rb.y,end:w.rb.end,x0:w.B.x0},txt:$('wiOut').textContent}},wiOpts:k=>wiOpts(k).map(o=>o[0]),snd:{on:()=>sndOn,ready:()=>!!SBUF,log:()=>({...SLOG,hits:[...SLOG.hits],live:SV.length}),clear:()=>{SLOG={hits:[],voices:0,peak:0}},clips:Object.keys(SNDS)},ghost:()=>ghostOn()?runs[0].ghost.map(d=>({n:d.n,eff:d.eff,who:d.who,cal:!!d.cal})):null};
+window.SB={st:{get:()=>JSON.parse(JSON.stringify(ST)),set:d=>{stSel=-1;stSet(stClean({...ST,...d}))},plan:()=>stPlan(),run:()=>{stRun();stShow='both';stUI();const S=STR;return S&&{m:S.A.C.indexOf(S.m),gap:S.gap,se:S.se,C:S.A.C.map(c=>({k:c.k,j:c.j,name:c.name,mine:!!c.mine,aim:c.aim,mean:c.mc.mean,end:c.la.mean,parts:stParts(c),o:c.o,s:c.s,n:c.mc.S.length}))}},open:()=>!!STR,at:(x,y)=>{stDraw();const b=$('stc').getBoundingClientRect(),{g,PORT:P}=stG,X=g.px(x),Y=g.py(y);return P?{x:b.left+Y,y:b.top+b.height-X}:{x:b.left+X,y:b.top+Y}}},gl:{ready:()=>!!W3&&$('glMsg').hidden,lose:()=>g3Ren.forceContextLoss(),now:g3N,goal:g3G,follow:()=>g3Follow,lvl:()=>g3Lvl,pucks:()=>W3.pucks.filter(p=>p.g.visible).map(p=>({x:p.g.position.x,y:-p.g.position.z,h:p.g.position.y,ring:p.mark.visible})),T:()=>T,shot:c=>{if(c)g3Go(c,1);g3Paint();return glC.toDataURL('image/jpeg',.92)},view:k=>{g3View(k,1);g3Paint()}},reveal,flick:{on:()=>flick,map:flMap,n:()=>FLH.length,at:(x,y)=>{drawT();const b=altC.getBoundingClientRect(),q=ALTCM.pj(x,y,0),u=ALTCM.un(q[0],q[1]);return{x:b.left+q[0],y:b.top+q[1],u}}},beads:beadN,setScore:(r,b)=>{GM.sc={r,b};gameUI();drawT()},page:{show:pageShow,now:()=>PAGE},mc:{adv:()=>MC.adv&&JSON.parse(JSON.stringify(MC.adv)),log:()=>JSON.parse(JSON.stringify(GM.log||[])),rounds:()=>JSON.parse(JSON.stringify(GM.rounds||[])),txt:()=>$('mc').hidden?null:{ad:$('mcAd').textContent,rev:$('mcRev').textContent,sc:$('mcSc').textContent},opts:()=>({...MO})},wy:()=>WY&&!$('wy').hidden?{rows:WY.st.map(q=>({k:q.k,dF:q.dF,dS:q.dS})),fin:{x:WY.fin.x,y:WY.fin.y},res:{x:WY.res.x,y:WY.res.y,end:WY.res.end},x0:WY.P.x0,y0:WY.P.y0,txt:$('wyBody').textContent}:null,tips:Object.keys(TIPS),ph:()=>PH,ap:()=>({host:AP.host,app:AP.app,ask:!!AP.ask,wait:!!AP.wait,ready:AP.ready}),tab:tabShow,ls:{start:lsStart,go:lsGo,end:lsEnd,keys:LESSONS.map(l=>l.k),state:()=>LS&&{k:LS.l.k,i:LS.i,n:LS.l.steps.length,d:LS.d,t:$('lsT').textContent,b:$('lsB').textContent},act:j=>LS.l.steps[LS.i].a[j][1](LS.d),runs:()=>runs.map(r=>({name:r.name,end:r.res.end,x:r.res.x,y:r.res.y,hit0:r.res.hit0,others:r.res.others}))},aimAt,aimSolve,ah:{solve:ahSolve,run:ahRun,shot:()=>shot,last:()=>AH&&{ok:AH.ok,err:AH.err,miss:AH.miss,ctl:AH.ctl,first:AH.first}},sim,params,zone,L,R,Z,FOUL,G,SAND,WH,view:()=>{drawT();return{...lastG,PORT}},vw:{set:setView,get:()=>VIEW,at:(x,y)=>ALTCM.pj(x,y,0),info:()=>{drawT();return altInfo},names:Object.keys(VIEWS)},zoom:()=>{drawT();return zoomWin&&{sx:zoomWin[1],from:zoomWin[0]}},state:()=>JSON.parse(JSON.stringify({BOARD,GM})),grip:()=>MUC,bounce:()=>EC,setBoard:b=>{BOARD=b.map(q=>({x:q.x,y:q.y,c:q.c||'a'}));bdChanged(false)},share:{encode:shEncode,decode:shDecode},ad:{run:me=>{const A=adRun(me);$('adOut').innerHTML=adText(A);return{me:A.me,now:A.now,C:A.C.map(c=>({k:c.k,j:c.j,name:c.name,s:c.s,o:c.o,aim:c.aim,mean:c.mc.mean,sd:c.mc.sd,win:c.mc.win,worse:c.mc.worse,S:c.mc.S,la:c.la})),seq:A.seq,ham:A.ham}},left:n=>{adLeft=n;$('adL').value=n},quick:(B,q,c)=>qThrow(B,q,c,adQ()),plan:(B,me,last)=>adPlan(B,me,last,adQ()),set:i=>adSet(i),score:(list,me)=>adScore(list,me),txt:()=>$('adOut').textContent,cands:me=>adCands(me).map(c=>c.name)},ch:{keys:CHS.map(c=>c.k),start:chStart,pick:i=>{if(CH&&!CH.done){CH.pick=i;chRender()}},run:()=>chRun(),own:()=>{const o=chOwn();return o&&{ok:o.ok}},state:()=>CH&&{k:CH.c.k,pick:CH.pick,done:CH.done,right:CH.right||null,n:CH.d.ch.length,T:CH.d.T.map(t=>({s:t.s,...t.o})),out:$('chOut').textContent,runs:runs.map(r=>({end:r.res.end,x:r.res.x,y:r.res.y,hit0:r.res.hit0,others:r.res.others}))}},rp:{state:()=>RP&&!$('rp').hidden?{n:RP.fr.length,i:RP.cur,hi:RP.hi,hits:RP.res.hits.length,contact:RP.i,kind:RP.fr[RP.cur].kind,t:RP.fr[RP.cur].t,txt:$('rpTxt').textContent,e:$('rpE').textContent,h:RP.h,p:RP.fr[RP.cur].p}:null,go:i=>rpGo(i),hit:k=>RP&&rpLoad(RP.run,k)},rc:{fit:rows=>{const F=rcFit(rows);return{n:F.n,off:F.off,ok:F.ok,v:F.v,p:F.p,d:F.d}},err:()=>relErr(),on:rcOn,lag:rcLag,best:rcBest,set:r=>{RL.r=r;rcSave();rcRender()}},lg:{set:(r,f)=>{LG.r=r.map(q=>({s:0,y:'19',rel:'30',t:'',x:'',w:'',an:false,sp:1.5,d:0,m:null,...q}));if(f)Object.assign(LG.f,f);lgSave();lgRender()},n:()=>LG.r.length,fit:()=>{const F=lgFit();return{V:Object.fromEntries(F.V.map(v=>[v.k,{...v}])),x:F.x,sd:F.sd,mu:F.S.mu,muSe:F.muSe,mx:F.mx,mx1:F.mx1,my:F.my,my1:F.my1}},use:lgUse,back:lgBack,row:lgRow,pred:q=>{const o=lgPred(lgRow(q));return{...o}}},pr:{shots:PSH.map(s=>s.k),plan:()=>PRP&&PRP.key==prKey()?JSON.parse(JSON.stringify(PRP.R)):null,lag:(k,c,E)=>prLag(PSH.find(s=>s.k==k),c,E),groups:()=>{const g=prGroups();return Object.fromEntries(Object.entries(g).map(([k,a])=>[k,a.map(q=>q.s.k)]))},rate:prRate,state:()=>JSON.parse(JSON.stringify(PR))},cg:{sw:()=>({run:!!CGW.t0,last:CGW.last,msg:CGW.msg}),prog:()=>$('cgProg').textContent,go:cgGo,set:(a,b)=>{if(a)CG.s=a;if(b)CG.b=b;cgSave();cgRender()},sand:()=>cgFitSand(),bnc:()=>cgFitBnc(),apply:cgApply,defaults:cgDefaults,result:()=>{const X=cgResult();return{mu0:X.mu0,mu1:X.mu1,e0:X.e0,e1:X.e1,v0:X.v0,v1:X.v1,x0:X.r0.x,x1:X.r1.x,s0:X.h0.s,s1:X.h1.s}}},hb:()=>{const r=pv.a>0&&pv.res?pv.res:runs.length==1?runs[0].res:null,d=r&&hbData(r,BOARD);return d&&{send:d.send,edge:d.edge,full:d.full,cut:d.cut,vT:d.h.vT,j:d.h.j}},nrg:()=>runs.length==1?(({E0,slide,spin,others,sand,hits,gutter,slope})=>({E0,slide,spin,others,sand,hits,gutter,slope}))(nrgAt(runs[0].res,T)):null,wi:(k,i)=>{const w=wiRun(k,i);return w&&{k:w.k,lab:w.lab,a:{x:w.ra.x,y:w.ra.y,end:w.ra.end,x0:w.A.x0},b:{x:w.rb.x,y:w.rb.y,end:w.rb.end,x0:w.B.x0},txt:$('wiOut').textContent}},wiOpts:k=>wiOpts(k).map(o=>o[0]),snd:{on:()=>sndOn,ready:()=>!!SBUF,log:()=>({...SLOG,hits:[...SLOG.hits],live:SV.length}),clear:()=>{SLOG={hits:[],voices:0,peak:0}},clips:Object.keys(SNDS)},ghost:()=>ghostOn()?runs[0].ghost.map(d=>({n:d.n,eff:d.eff,who:d.who,cal:!!d.cal})):null};
 }
 </script>
 </body></html>
