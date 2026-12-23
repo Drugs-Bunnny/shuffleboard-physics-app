@@ -199,6 +199,12 @@ details[open].cal summary{margin-bottom:8px}
 .acch{margin:0 calc(-1*max(5vw,16px));letter-spacing:0}.acch button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;min-height:68px;padding:10px max(5vw,16px);border:0;border-radius:0;background:none;color:var(--ink);text-align:left;font:600 20px/1.15 Oswald,Impact,sans-serif}
 .acch small{display:block;margin-top:4px;font:400 15px/1.3 "Source Sans 3",sans-serif;color:var(--muted)}.acch button::after{content:"▾";font:400 18px/1 sans-serif;color:var(--muted)}.acc.open .acch button::after{content:"▴"}.acch button:focus-visible{outline-offset:-3px}
 .fold{padding-block:0}.fold.open{padding-bottom:24px}.fold:not(.open)>.wrap,.fold h2:not(.acch){display:none}.fold .acch{display:block}
+/* recreate a real situation: its own board beside the choices, and the outcome below */
+.stg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px 28px;align-items:start;margin-top:14px}.stfig{min-height:0;aspect-ratio:2;border-radius:6px;overflow:hidden;margin:10px 0 6px}.stfig canvas{outline-offset:-3px}#stc{cursor:pointer}.stl .btns{margin-top:10px}#situations [hidden]{display:none}
+.stg .cal{margin:0;display:grid;gap:12px}.stg .cal p{margin:0}.stg .cal .seg+label{margin-top:10px}.stg .cal label+.seg{margin-top:4px}#stWarn:empty,#stMsg:empty{display:none}#stGo{background:var(--red);border-color:var(--red);color:#fff;width:100%}
+#stOut{margin-top:28px;padding-top:20px;border-top:1px solid var(--rule);scroll-margin-top:110px}#stOut .big{margin-bottom:.2em}#stOut .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}#stRows td{vertical-align:middle;padding:8px 8px 8px 0}#stRows th{padding:6px 8px 6px 0;font-size:15px}#stRows td:first-child{white-space:normal}#stRows button{width:100%;text-align:left;line-height:1.25;padding:6px 12px}#stRows .me td{background:light-dark(#fbeee0,#2f2117)}#stRows .me td:first-child{padding-left:13px}#stRows small{display:block;font-weight:400;color:var(--muted)}
+#stWhy{margin-top:18px}.stp{max-width:680px;margin:0 0 14px}.stp td:first-child{font-weight:400;white-space:normal}.stp .tot td{font-weight:700!important;border-bottom:0}.stsv{max-width:560px;margin:8px 0}#stList{list-style:none;padding:0;margin:12px 0 0}#stList li{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--rule);font-size:16px;color:var(--ink)}#stList span{flex:1}.stsv button{color:var(--ink)}
+@media(max-width:900px){.stg{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.stfig:not(.st2){aspect-ratio:1/2;width:min(100%,270px,31svh);min-width:220px;margin-inline:auto}#stRows .x{display:none}#stMode button{flex:1;padding:8px 6px}.stg .cal .seg button{flex:1 1 auto;padding:8px 10px}.stp th{font-size:14px}}
 /* phones: one row of views with the rest under More, whole tab names, switches beside their labels, and the last result in the bar at the bottom */
 @media(max-width:600px){
 .hero{padding-top:10px}.hero h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0)}
@@ -219,7 +225,7 @@ nav .sub{display:none}html[data-view=learn],html[data-view=calibrate]{scroll-pad
 </style></head><body>
 
 <nav class="top" id="nav" aria-label="Parts of the page"><div class="vtabs" id="vtabs"><button data-pv="play" aria-current="page">Play</button><button data-pv="learn">Learn</button><button data-pv="calibrate">Calibrate</button></div>
-<div class="sub" data-sub="learn" hidden><a href="#techniques">Shot techniques</a><a href="#challenges">Challenges</a><a href="#distance">Speed and distance</a><a href="#curve">Board curve</a><a href="#spins">Spin and friction</a><a href="#hits">Spin in hits</a></div>
+<div class="sub" data-sub="learn" hidden><a href="#techniques">Shot techniques</a><a href="#challenges">Challenges</a><a href="#situations">Real situations</a><a href="#distance">Speed and distance</a><a href="#curve">Board curve</a><a href="#spins">Spin and friction</a><a href="#hits">Spin in hits</a></div>
 <div class="sub" data-sub="calibrate" hidden><a href="#guide">Sand and bounce</a><a href="#consistency">Your consistency</a><a href="#cards">Bend, grip and board curve</a></div></nav>
 
 <div data-page="play">
@@ -394,6 +400,35 @@ nav .sub{display:none}html[data-view=learn],html[data-view=calibrate]{scroll-pad
  <div class="lgrid" id="chGrid"></div>
 </div></section>
 
+<section class="band" id="situations"><div class="wrap">
+ <h2>Recreate a real situation</h2>
+ <p>Put the pucks where they were in a game you played and mark the shot you chose. It is compared with the other shots you had, and you see why one is better.</p>
+ <div class="light stg">
+ <div class="stl"><div class="seg" id="stMode" role="group" aria-label="What a tap on the board does"><button data-v="r">Add red</button><button data-v="b">Add blue</button><button data-v="aim">Mark my shot</button></div>
+ <div class="fig stfig"><canvas id="stc" tabindex="0" aria-label="The scoring end of the board, to place pucks on. With the keyboard: Enter adds a puck, 1 to 7 picks one, arrows move it, Delete removes it."></canvas></div>
+ <p class="cap" id="stHint" role="status"></p>
+ <div class="btns"><button id="stRm" hidden>Remove</button><button id="stEx">See an example</button><button id="stFrPlay">Use the board in Play</button><button id="stClr">Clear</button></div></div>
+ <div class="card cal">
+ <div class="sw"><label id="stMeL">You were</label><div class="seg" id="stMe" role="group" aria-labelledby="stMeL"><button data-v="r">Red</button><button data-v="b">Blue</button></div></div>
+ <label for="stLeft">Throws left after yours<select id="stLeft"></select></label>
+ <p id="stShot" aria-live="polite"></p>
+ <div id="stHit" hidden><label id="stCutL">Where you hit it</label><div class="seg" id="stCut" role="group" aria-labelledby="stCutL"><button data-v="-1">Left half</button><button data-v="0">Full</button><button data-v="1">Right half</button></div>
+ <label id="stPwL">How hard</label><div class="seg" id="stPw" role="group" aria-labelledby="stPwL"><button data-v="soft">Soft nudge</button><button data-v="firm">Firm</button><button data-v="hard">Hard</button></div></div>
+ <details class="more lm"><summary>Spin and starting side</summary><label id="stSL">Spin</label><div class="seg" id="stS" role="group" aria-labelledby="stSL"><button data-v="0">Straight</button><button data-v="1">Twist ↺</button><button data-v="-1">Twist ↻</button></div>
+ <label id="stFL">You threw from</label><div class="seg" id="stFrom" role="group" aria-labelledby="stFL"><button data-v="a">Best side</button><button data-v="l">Left</button><button data-v="m">Middle</button><button data-v="r">Right</button></div></details>
+ <p class="cap" id="stWarn" role="status"></p>
+ <button id="stGo" class="primary">Compare with the alternatives</button>
+ </div></div>
+ <div id="stOut" class="light" hidden><p class="big" id="stV" role="status"></p><p id="stV2"></p>
+ <div class="stg"><div class="stl"><div class="seg" id="stSeg" role="group" aria-label="Which shot to show"><button data-w="both">Both</button><button data-w="mine">Your shot</button><button data-w="other">The other</button></div>
+ <div class="fig stfig st2"><canvas id="stc2" aria-label="The scoring end after the shots, with their paths"></canvas></div><div class="key" id="stKeyL"></div>
+ <div class="btns"><button id="stThrow">Throw it in Play</button></div><p class="cap" id="stMsg" role="status"></p></div>
+ <div><table id="stRows"></table><p class="cap">Points for you, on average. Tap a shot to set it against yours.</p></div></div>
+ <div id="stWhy"></div></div>
+ <details class="more lm"><summary>Saved situations<span id="stSaveN"></span></summary><div class="light cal stsv"><label for="stName">Name<input id="stName" type="text" maxlength="60" autocomplete="off" placeholder="For example: last puck on Friday"></label><div class="btns"><button id="stKeep">Save this one</button><button id="stBack" hidden>Undo delete</button></div><ul id="stList"></ul></div></details>
+ <details class="more lm"><summary>How it works, and what is an estimate</summary><p class="cap">Each shot is thrown once perfectly, then 60 times with a small release error: your own if you have <a href="#consistency">measured it</a>, otherwise an estimate. After every throw, the throws still to come are played out 16 times. Sand, board curve and calibrations are the ones set in Play.</p><p class="cap">Firm means 10% more speed than it takes to knock the puck off on a full hit, a soft nudge moves it about 10 cm, and a half hit meets it half a puck to one side. These are assumptions about your throw, not measurements.</p><p class="cap">The throws to come use a quicker model and one plain plan for both sides: knock off the best opposing puck when there is a line to it, otherwise lag into the 3 zone. Take the numbers as a guide. A gap of a quarter of a point or less counts as level.</p></details>
+</div></section>
+
 <section class="band" id="distance"><div class="wrap two">
  <div><h2>Release speed sets distance, squared</h2>
  <p>Your shuffleboard sand is a mix of <b>microscopic silicone beads</b> and <b>crushed nutshell</b>. The round beads roll like tiny ball bearings and let the puck glide. The jagged nutshell grit drags. Together they slow the puck at a roughly constant rate of μg. Stopping distance is <b>v² ÷ 2μg</b>, so distance grows with the square of your release speed.</p>
@@ -529,7 +564,7 @@ nav .sub{display:none}html[data-view=learn],html[data-view=calibrate]{scroll-pad
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="153" data-d="2026-12-23">Build 153 · 23 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="155" data-d="2026-12-23">Build 155 · 23 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -1661,11 +1696,11 @@ const adNow=me=>adScore(BOARD.map(b=>({...b,end:'stop'})),me);
 const adAfter=(r,me)=>adScore([...r.others.map((o,j)=>({x:o.x,y:o.y,c:BOARD[j].c,end:o.end})),{x:r.x,y:r.y,c:me,end:r.end}],me);
 const adRound=o=>({v0:Math.round(o.v0*1000)/1000,y0:Math.round(o.y0*1000)/1000,push:Math.round(o.push*1000)/1000});
 /* 24 throws with release errors, seeded so the same board gives the same answer */
-function adMC(c,me){const b={...params(c.s),others:BOARD,...c.o},E=relErr(),kv=E.v/100,kp=E.p/100;let z=777;
- const rnd=()=>(z=z*16807%2147483647)/2147483647,gs=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd()),S=[],ends=[];
- for(let i=0;i<ADN;i++){const r=sim({...b,v0:b.v0*(1+kv*gs()),push:b.push+kp*gs()});S.push(adAfter(r,me));ends.push([...r.others.map((o,j)=>({x:o.x,y:o.y,c:BOARD[j].c,end:o.end})),{x:r.x,y:r.y,c:me,end:r.end}].filter(p=>p.end=='stop'&&inPlay(p.x)))}
- const m=S.reduce((a,x)=>a+x,0)/ADN,sd=Math.sqrt(S.reduce((a,x)=>a+(x-m)**2,0)/ADN),now=adNow(me);
- return{S,ends,mean:m,sd,win:S.filter(x=>x>0).length/ADN,worse:S.filter(x=>x<now).length/ADN,lose:S.filter(x=>x<0).length/ADN,best:Math.max(...S),worst:Math.min(...S)}}
+function adMC(c,me,n=ADN){const b={...params(c.s),others:BOARD,...c.o},E=relErr(),kv=E.v/100,kp=E.p/100;let z=777;
+ const rnd=()=>(z=z*16807%2147483647)/2147483647,gs=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd()),S=[],ends=[],at=[];
+ for(let i=0;i<n;i++){const r=sim({...b,v0:b.v0*(1+kv*gs()),push:b.push+kp*gs()});S.push(adAfter(r,me));at.push(r.end=='stop'?{x:r.x,y:r.y}:{x:r.ex.x,y:r.ex.y,out:1});ends.push([...r.others.map((o,j)=>({x:o.x,y:o.y,c:BOARD[j].c,end:o.end})),{x:r.x,y:r.y,c:me,end:r.end}].filter(p=>p.end=='stop'&&inPlay(p.x)))}
+ const m=S.reduce((a,x)=>a+x,0)/n,sd=Math.sqrt(S.reduce((a,x)=>a+(x-m)**2,0)/n),now=adNow(me);
+ return{S,ends,at,mean:m,sd,win:S.filter(x=>x>0).length/n,worse:S.filter(x=>x<now).length/n,lose:S.filter(x=>x<0).length/n,best:Math.max(...S),worst:Math.min(...S)}}
 /* ---------- looking ahead: the rest of the round, played out many times ----------
    After each of a shot's 24 throws (full simulator) the throws still to come are played out ADK times with a quick stand-in for the simulator:
    a flat, even board, straight paths slowing at μg, no spin before a hit, the same bounce and rub between pucks. Both sides play by one simple plan
@@ -1711,11 +1746,11 @@ let adLeft=1;
 function adSeq(me){if(!GM.on)return Array.from({length:adLeft},(_,i)=>i%2?me:other(me));
  const l={...GM.left},S=[];l[me]--;let t=me;while(l.r+l.b>0){t=l[other(t)]?other(t):t;l[t]--;S.push(t)}return S}
 /* ends: the board after each of the 24 throws. Gives the average score at the end of the round and right after the other side's next throw */
-function adAhead(ends,me,seq){const M=adQ(),E=relErr(),kv=E.v/100,kp=E.p/100;let sum=0,sq=0,win=0,rep=0,tk=0,n=0;const sc=B=>adScore(B.map(p=>({x:p.x,c:p.c,end:'stop'})),me);
+function adAhead(ends,me,seq){const M=adQ(),E=relErr(),kv=E.v/100,kp=E.p/100;let sum=0,sq=0,win=0,rep=0,tk=0,n=0;const by=ends.map(()=>0),sc=B=>adScore(B.map(p=>({x:p.x,c:p.c,end:'stop'})),me);
  ends.forEach((B0,i)=>{for(let k=0;k<ADK;k++){let z=(1+i*ADK+k)*48271%2147483647;const rnd=()=>(z=z*16807%2147483647)/2147483647;for(let q=0;q<4;q++)rnd();const gs=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd());
   let B=B0;seq.forEach((c,h)=>{const q=adPlan(B,c,h==seq.length-1,M);if(!h&&q.line)tk++;q.v0*=1+kv*gs();q.push+=kp*gs();B=qThrow(B,q,c,M);if(!h)rep+=sc(B)});
-  const v=sc(B);sum+=v;sq+=v*v;if(v>0)win++;n++}});
- const m=sum/n;return{mean:m,sd:Math.sqrt(Math.max(0,sq/n-m*m)),win:win/n,rep:rep/n,tk:tk/n,n}}
+  const v=sc(B);sum+=v;sq+=v*v;by[i]+=v/ADK;if(v>0)win++;n++}});
+ const m=sum/n;return{mean:m,sd:Math.sqrt(Math.max(0,sq/n-m*m)),win:win/n,rep:rep/n,tk:tk/n,n,by}}
 function adCands(me){const s=shot,C=[],them=other(me),pn=j=>`the ${PNAME[BOARD[j].c].toLowerCase()} puck ${pts(BOARD[j].x)?'in the '+zl(pts(BOARD[j].x)):'short of the 1 line'}, ${side(BOARD[j].y)}`;
  const open=(xt,yt)=>{const a=aimSolve(xt,yt);return a.ok?adRound({v0:a.v,y0:-a.y0/IN,push:-a.push/IN}):null};
  /* lag and hanger: try five lanes across the board and keep the one that scores best as aimed */
@@ -1738,8 +1773,9 @@ function adCands(me){const s=shot,C=[],them=other(me),pn=j=>`the ${PNAME[BOARD[j
  /* guard: if you are scoring now, put a puck in the 1 zone in front of your best one */
  if(adNow(me)>0){const mine=BOARD.filter(b=>b.c==me&&inPlay(b.x)).sort((a,b)=>b.x-a.x)[0];if(mine&&mine.x>L-2*Z){const o=open(L-2.5*Z,mine.y);if(o)C.push({k:'guard',name:`Guard your ${zl(pts(mine.x))} puck`,desc:'Stop in the 1 zone straight in front of your best puck, so the next throws have to get past it.',s,o})}}
  return C}
-function adRun(me=adMe){if(GM.on)me=GM.turn;const C=adCands(me),now=adNow(me),seq=adSeq(me);
- C.forEach(c=>{c.r=sim({...params(c.s),others:BOARD,...c.o});c.aim=adAfter(c.r,me);c.mc=adMC(c,me);c.la=seq.length?adAhead(c.mc.ends,me,seq):{mean:c.mc.mean,sd:c.mc.sd,win:c.mc.win,rep:null,tk:0,n:ADN}});
+/* X (from Learn's real situations): add puts another shot among the candidates, n sets how many practice throws */
+function adRun(me=adMe,X=null){if(GM.on)me=GM.turn;const C=X?X.add(adCands(me)):adCands(me),N=X?X.n:ADN,now=adNow(me),seq=adSeq(me);
+ C.forEach(c=>{c.r=sim({...params(c.s),others:BOARD,...c.o});c.aim=adAfter(c.r,me);c.mc=adMC(c,me,N);c.la=seq.length?adAhead(c.mc.ends,me,seq):{mean:c.mc.mean,sd:c.mc.sd,win:c.mc.win,rep:null,tk:0,n:N,by:c.mc.S}});
  /* best: the highest average once the round is over; within 0.25 of a point, the one less likely to leave you worse off than now */
  C.sort((a,b)=>Math.abs(b.la.mean-a.la.mean)>.25?b.la.mean-a.la.mean:a.mc.worse-b.mc.worse);
  /* what the last puck is worth here: the same pick with one throw more, or without the last one */
@@ -3239,6 +3275,151 @@ $('chA').onclick=e=>{const id=e.target.id;if(!CH)return;
 $('chEnd').onclick=chEnd;
 $('gmGo').addEventListener('click',()=>{if(GM.on)chEnd()});
 $('lsGrid').addEventListener('click',e=>{if(e.target.closest('button[data-k]'))chEnd()});
+/* ---------- recreate a real situation: place the pucks from a game, mark the shot that was played, compare it with the alternatives ---------- */
+/* The section has its own board, apart from the one in Play. The shot is worked out as a release (stSolve), then joins the strategy advisor's own
+   candidates in adRun, so every shot gets the same simulator, the same release errors and the same throws to come. The gap between two shots is split
+   into three parts that add up: the score when thrown perfectly, what the release error costs, and what the throws to come change. */
+const STK='sb-sits',STN=60,STX=L-.7,STPW={soft:'softly',firm:'firmly',hard:'hard'};
+let ST={board:[],me:'r',left:1,aim:null,s:0,from:'a'},STL=[],stMode='r',stSel=-1,stD=null,stG=null,STP=null,STR=null,stShow='both',stGone=null,stBusy=0;
+const stNum=v=>typeof v=='number'&&isFinite(v);
+/* anything read back from storage is checked field by field */
+function stClean(d){if(!d||typeof d!='object')return null;const board=(Array.isArray(d.board)?d.board:[]).filter(b=>b&&stNum(b.x)&&stNum(b.y)&&b.x>=STX&&b.x<L&&Math.abs(b.y)<=WH&&(b.c=='r'||b.c=='b')).slice(0,BMAX-1).map(b=>({x:b.x,y:b.y,c:b.c}));
+ const a=d.aim,aim=a&&a.k=='spot'&&stNum(a.x)&&stNum(a.y)&&a.x>=STX&&a.x<L&&Math.abs(a.y)<=WH?{k:'spot',x:a.x,y:a.y}:a&&a.k=='hit'&&board[a.j]?{k:'hit',j:a.j,cut:[0,1,-1].includes(a.cut)?a.cut:0,pw:STPW[a.pw]?a.pw:'firm'}:null;
+ return{board,me:d.me=='b'?'b':'r',left:Math.max(0,Math.min(7,d.left|0)),aim,s:[0,1,-1].includes(d.s)?d.s:0,from:['a','l','m','r'].includes(d.from)?d.from:'a'}}
+try{const d=JSON.parse(localStorage.getItem(STK));if(d){ST=stClean(d.cur)||ST;STL=(Array.isArray(d.list)?d.list:[]).map(q=>{const c=stClean(q&&q.st);return c&&{n:String(q.n||'Situation').slice(0,60),st:c}}).filter(Boolean).slice(0,40)}}catch(e){}
+const stSave=()=>{try{localStorage.setItem(STK,JSON.stringify({cur:ST,list:STL}))}catch(e){}};
+/* run something as if this situation were the board in Play, then put everything back (all of it happens in one go, so Play never sees it) */
+function stWith(f){const k=[BOARD,GM,adLeft,shot,AD,runs,T,drag,PORT,lastG,LBL],p={...pv};
+ BOARD=ST.board;GM={on:false};adLeft=ST.left;shot=ST.s;runs=[];T=0;drag=null;pv.a=0;pv.res=null;pv.tgt=null;
+ try{return f()}finally{[BOARD,GM,adLeft,shot,AD,runs,T,drag,PORT,lastG,LBL]=k;Object.assign(pv,p)}}
+/* everything a result depends on: the situation, the table settings and calibrations, and the release error */
+const stKey=()=>JSON.stringify([ST,{...params(ST.s),v0:0,y0:0,push:0},EC,MUC,relErr()]);
+const stPn=j=>`puck ${j+1}`;
+/* the release for the shot as marked: where the puck should pass or stop, how fast, and from which side it was thrown */
+function stSolve(){const a=ST.aim;if(!a)return null;
+ const base={...params(ST.s),others:ST.board},open={...base,others:[],free:1},x0=base.x0,acc=base.mu*G,lim=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+ const starts=c=>{const y=lim(c,-.15,.15);return ST.from=='a'?[y,...AD_DY.slice(1).map(d=>lim(y+d,-.15,.15))]:[{l:.12,m:0,r:-.12}[ST.from]]};
+ let best=null,b=null,Cx,Cy,vh,ph=0;
+ if(a.k=='hit'){b=ST.board[a.j];ph=a.cut*Math.PI/6;Cx=b.x-2*R*Math.cos(ph);Cy=b.y-2*R*Math.sin(ph);
+  /* arriving speed from how far the struck puck should slide: 10 cm, or just over the end with 10% to spare; hard is a good third more than that */
+  const pass=(1+EC)/2*Math.cos(ph),sp=D=>Math.sqrt((Math.sqrt(2*acc*D)/pass)**2+2*acc*(Cx-x0)),firm=1.1*sp(L-b.x+.005);vh=lim(a.pw=='soft'?sp(.1):a.pw=='firm'?firm:Math.max(2.3,firm*1.35),1,2.6)}
+ else{Cx=a.x;Cy=a.y;vh=Math.sqrt(2*acc*Math.max(.05,Cx-x0))}
+ for(const s0 of starts(Cy)){let v=vh,c=Cy,y0=s0,o,r;
+  /* the board's dish and the spin bend the path: shift the line (and for a slide the speed) until, with no other pucks, it goes through the spot */
+  for(let i=0;i<14;i++){let pu=(c-y0)*v/(Cx-x0);if(Math.abs(pu)>.1){pu=Math.sign(pu)*.1;y0=lim(c-pu*(Cx-x0)/v,-.15,.15)}o={v0:v,y0,push:pu};r=sim({...open,...o});
+   if(b){const P=r.P,k=P.findIndex(q=>q[0]>=Cx);if(k<1)break;const y=P[k-1][1]+(Cx-P[k-1][0])/(P[k][0]-P[k-1][0])*(P[k][1]-P[k-1][1]);if(Math.abs(y-Cy)<1e-4)break;c+=Cy-y}
+   else{if(Math.abs(r.x-Cx)<3e-4&&Math.abs(r.y-Cy)<3e-4)break;v*=Math.sqrt((Cx-x0)/Math.max(.01,r.x-x0));c+=Cy-r.y}}
+  o=adRound(o);r=sim({...base,...o});const h=r.hit0?r.hit0.j-1:-1,ok=b?h==a.j:h<0,cd={o,r,h,ok,y0:s0};
+  if(!best)best=cd;if(ok){best=cd;break}}
+ const spd=best.o.v0<1||best.o.v0>2.6,z=b?'':pts(a.x),nm=b?`hit ${stPn(a.j)} ${a.cut?`on its ${a.cut>0?'right':'left'} half`:'full'}, ${STPW[a.pw]}`:`slide to ${z?'the '+zl(z).replace('hanger','edge, hanging over'):'a spot short of the 1 line'}, ${side(a.y)}`;
+ return{k:b?'hit':'spot',mine:true,j:a.j,cut:a.cut,pw:a.pw,xt:b?undefined:a.x,yt:a.y,s:ST.s,o:best.o,r:best.r,block:best.ok?-1:best.h,missed:!!b&&best.h<0,spd,name:nm,desc:''}}
+/* the plan is worked out again only when something it depends on has changed; results that no longer match are dropped */
+function stPlan(){const k=stKey();if(!STP||STP.key!=k)STP={key:k,c:stWith(stSolve)};if(STR&&STR.key!=k)STR=null;return STP.c}
+/* the advisor's shots with the one that was played among them; a candidate that is the same shot steps aside for it */
+function stRun(){const m=stPlan();if(!m)return null;const key=STP.key;return stWith(()=>{
+ const A=adRun(ST.me,{n:STN,add:C=>[m,...C.filter(c=>!(c.s==m.s&&(m.k=='hit'?c.k=='take'&&c.j==m.j&&m.cut==0&&m.pw=='firm':c.xt!=null&&c.k!='guard'&&Math.hypot(c.xt-m.xt,c.yt-m.yt)<.02)))]}),best=A.C.sort((a,b)=>b.la.mean-a.la.mean),alt=best.find(c=>!c.mine)||null;
+ /* the pucks are numbered on this board, so the names can be short */
+ A.C.forEach(c=>{if(c.k=='take')c.name=`Take out ${stPn(c.j)}`;if(c.k=='bump')c.name=`Bump ${stPn(c.j)} into the 3 zone`});
+ const gap=alt?m.la.mean-alt.la.mean:0;let se=0;if(alt){const d=m.la.by.map((v,i)=>v-alt.la.by[i]),u=d.reduce((a,v)=>a+v,0)/d.length;se=Math.sqrt(d.reduce((a,v)=>a+(v-u)**2,0)/d.length/d.length)}
+ return STR={key,A,m,alt,gap,se,board:ST.board.map(b=>({...b}))}})}
+/* parts of a shot's end-of-round average, rounded so that they add up as shown */
+const stR=v=>Math.round(v*10)/10+0,stParts=c=>{const a=c.aim,b=stR(c.mc.mean),e=stR(c.la.mean);return[a,stR(b-a),stR(e-b),e]};
+const stCap=t=>t[0].toUpperCase()+t.slice(1),stNm=c=>c.mine?'your shot':c.k=='take'?`taking out ${stPn(c.j)}`:c.k=='bump'?`bumping ${stPn(c.j)}`:c.k=='hang'?'the hanger':c.k=='guard'?'the guard':'the lag';
+/* what a shot does when thrown exactly as planned */
+function stEnds(c){const r=c.r,h=r.others.map((o,j)=>o.moved>.002?`${stPn(j)} (${PNAME[ST.board[j].c].toLowerCase()}) ${o.end=='stop'?'ends '+lEnd(o):zone(o)}`:'').filter(Boolean);return`your puck ${r.end=='stop'?'stops '+lEnd(r):zone(r)}${h.length?', and '+h.join(', '):''}`}
+/* why the shot that was played is easy or hard, in physics terms */
+function stWhy(c){if(!c.mine)return adWhy(c);const p=params(c.s),E=relErr(),run=(c.k=='hit'?ST.board[c.j].x-2*R:c.xt)-p.x0;
+ if(c.block>=0)return`${stCap(stPn(c.block))} is in the way, so your puck runs into that first.`;
+ if(c.k=='spot')return`Slide goes with speed squared, so a release 1% too hard runs ${lcm(run*.02)} further. An error of ±${E.v.toFixed(1)}% moves the stop by about ±${lcm(run*.02*E.v)}, and a zone is 15 cm deep.`;
+ const w=E.p/100/c.o.v0*run,at=c.cut*.5,q=x=>Math.asin(Math.max(-1,Math.min(1,x)))*180/Math.PI,t=Math.abs(q(at+w/(2*R))-q(at));
+ return`${c.cut?`A half hit passes on only cos 30° = 87% of what a full one would, sends ${stPn(c.j)} off about 30° to the ${c.cut>0?'left':'right'}, and leaves your puck with half its speed across the line, so it rolls on`:`A full hit passes on (1 + e) ÷ 2 = ${lpc((1+EC)/2,0)} of your speed, so your puck stays near the contact point`}. The line is what matters: a wrist error of ±${E.p.toFixed(1)} cm/s puts you ±${lcm(w)} off at the hit, which turns the push by about ${t.toFixed(0)}°.${c.pw=='soft'?' Thrown this softly, the speed matters too: a little less and it hardly moves.':''}`}
+function stVerdict(S){const{m,alt,gap,se,A}=S;if(!alt)return['The advisor found no other shot to compare it with here.',''];
+ const g=Math.abs(gap),n=stNm(alt),sure=g>=2*se;
+ if(g<=.25)return['Your choice was about as good as any.',`The other shot to consider, ${n}, ends the round within ${g<.05?'a tenth':g.toFixed(1)} of a point of it on average.`];
+ if(gap>0)return[sure?'Your choice was the best one here.':'Your choice looks best, but it is close.',`It ends the round ${g.toFixed(1)} points better on average than the next best, ${n}.`];
+ return[`${sure?'There was a better shot':'Another shot looks better, but it is close'}: ${n}.`,`It ends the round ${g.toFixed(1)} points better on average than your shot${A.C.indexOf(m)>1?`, which ranks ${A.C.indexOf(m)+1} of ${A.C.length}`:''}.`]}
+/* the part that makes most of the difference, in words */
+function stReason(S,o){const m=S.m,w=o.la.mean>m.la.mean?o:m,l=w==m?o:m,W=stParts(w),B=stParts(l),d=[0,1,2].map(i=>W[i]-B[i]),i=d.indexOf(Math.max(...d)),th=PNAME[other(ST.me)],W0=stCap(stNm(w)),L0=stNm(l);
+ if(Math.abs(w.la.mean-l.la.mean)<=.05||d[i]<.05)return'The two come out level.';
+ if(i==0)return`Most of the difference is in the shot itself. Thrown perfectly, ${stNm(w)} leaves the board at ${adPts(w.aim)} and ${L0} at ${adPts(l.aim)}.`;
+ const mod=v=>v<-.04?`costs it ${Math.abs(v).toFixed(1)}`:v>.04?`even helps it by ${v.toFixed(1)}`:'costs it nothing';
+ if(i==1)return`Most of the difference is how hard each is to throw. ${W0} would make ${adPts(w.aim)} thrown perfectly, and a normal release error ${mod(W[1])}. For ${L0} it is ${adPts(l.aim)}, and the same error ${mod(B[1])}.`;
+ return`Most of the difference comes from the throws after it. They change ${stNm(w)} by ${adPtsF(W[2])} and ${L0} by ${adPtsF(B[2])}.${Math.abs(w.la.tk-l.la.tk)>.05?` ${th} then has a line to knock your best puck off ${Math.round(w.la.tk*100)}% of the time after ${stNm(w)}, against ${Math.round(l.la.tk*100)}% after ${L0}.`:''}`}
+/* which other shot is set against yours: the best one until another row is picked */
+const stOther=()=>STR&&(stShow=='both'||stShow=='mine'||!STR.A.C[stShow]||STR.A.C[stShow].mine?STR.alt:STR.A.C[stShow]);
+function stResult(){const el=$('stOut');if(!STR){el.hidden=true;return}el.hidden=false;const S=STR,{A,m}=S,o=stOther(),la=A.seq.length>0,v=stVerdict(S);
+ $('stV').textContent=v[0];$('stV2').textContent=v[1];
+ $('stRows').innerHTML=`<thead><tr><th>Shot</th><th class="n">${la?'End of round':'Average'}</th><th class="n">You score</th><th class="n x">Worse than before</th></tr></thead><tbody>${A.C.map((c,i)=>`<tr${c.mine?' class="me"':''}><td>${c.mine?`<b>Your shot</b><small>${esc(stCap(c.name))}</small>`:`<button data-i="${i}" aria-pressed="${c==o}">${esc(c.name)}</button>`}</td><td class="n"><b>${adPtsF(c.la.mean)}</b></td><td class="n">${Math.round(c.la.win*100)}%</td><td class="n x">${Math.round(c.mc.worse*100)}%</td></tr>`).join('')}</tbody>`;
+ [...$('stSeg').children].forEach(b=>{b.hidden=!o&&b.dataset.w!='mine';b.setAttribute('aria-pressed',b.dataset.w==(stShow=='both'&&o?'both':stShow=='mine'||!o?'mine':'other'))});
+ $('stSeg').children[2].textContent=o?o==S.alt&&S.gap<=0?'The best':'The other':'';
+ $('stThrow').textContent=stShow=='both'&&o?'Throw both in Play':'Throw it in Play';
+ $('stKeyL').innerHTML=(stShow=='both'&&o?[[m,0],[o,1]]:stShow=='mine'||!o?[[m,0]]:[[o,1]]).map(([c,i])=>`<span><i style="background:${LVC[i]}"></i>${c.mine?'Your shot':esc(c.name)}</span>`).join('')+(stShow=='both'&&o?'':`<span>Dots: ${STN} throws with a release error</span>`);
+ if(o){const P=stParts(m),Q=stParts(o),row=(n,i)=>`<tr${i==3?' class="tot"':''}><td>${n}</td><td class="n">${adPtsF(P[i])}</td><td class="n">${adPtsF(Q[i])}</td></tr>`;
+  $('stWhy').innerHTML=`<h3>Why</h3><p>${stReason(S,o)}</p><table class="stp"><thead><tr><th>Points for you</th><th class="n">Your shot</th><th class="n">${esc(o.name)}</th></tr></thead><tbody>${row('Thrown perfectly',0)}${row('What the release error changes',1)}${la?row('What the throws to come change',2):''}${row(la?'End of round':'Average',3)}</tbody></table>
+  <p><b>Your shot.</b> Thrown perfectly, ${stEnds(m)}. ${stWhy(m)}</p><p><b>${esc(o.name)}.</b> Thrown perfectly, ${stEnds(o)}. ${stWhy(o)}</p>`}
+ else $('stWhy').innerHTML=`<p><b>Your shot.</b> Thrown perfectly, ${stEnds(m)}. ${stWhy(m)}</p>`;
+ stPic()}
+const stPick=()=>{const o=stOther();return stShow=='both'&&o?[[STR.m,0],[o,1]]:stShow=='mine'||!o?[[STR.m,0]]:[[o,1]]};
+function stPic(){const c=$('stc2');if(!STR||!c.clientWidth)return;stWith(()=>{const P=stPick();runs=P.map(([q,i])=>({s:q.s,c:LVC[i],name:q.name,res:q.r,cloud:P.length==1?q.mc.at:null,ghost:null}));T=1e3;paint(c,1)})}
+function stDraw(){const c=$('stc');if(!c.clientWidth)return;const m=stD?null:stPlan();stWith(()=>{if(m){pv.a=1;pv.res=m.r;if(m.k=='spot')pv.tgt=[ST.aim.x,ST.aim.y]}paint(c,1);stG={...lastG,PORT};
+  const s=ST.board[stSel];if(s){const x=c.getContext('2d'),{g,pr}=lastG;[['#fff',5],['#143c8c',2.5]].forEach(([q,w])=>{x.strokeStyle=q;x.lineWidth=w;x.beginPath();x.arc(g.px(s.x),g.py(s.y),pr*1.25,0,7);x.stroke()})}})}
+/* the text and buttons round the board */
+function stUI(){if(!$('stc').clientWidth)return;const m=stPlan(),a=ST.aim,seg=(id,v)=>[...$(id).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));
+ seg('stMode',stMode);seg('stMe',ST.me);seg('stCut',a&&a.k=='hit'?a.cut:0);seg('stPw',a&&a.k=='hit'?a.pw:'firm');seg('stS',ST.s);seg('stFrom',ST.from);$('stLeft').value=ST.left;
+ $('stHit').hidden=!a||a.k!='hit';$('stRm').hidden=!ST.board[stSel];if(ST.board[stSel])$('stRm').textContent=`Remove ${stPn(stSel)}`;$('stClr').disabled=!ST.board.length&&!a;$('stEx').hidden=!!ST.board.length;$('stFrPlay').disabled=!BOARD.some(b=>b.c!='a'&&b.x>=STX);
+ $('stHint').textContent=stMode=='aim'?(ST.board.length?'Tap where you tried to stop your puck, or tap the puck you tried to hit.':'Tap where you tried to stop your puck.'):`Tap the board to add a ${stMode=='r'?'red':'blue'} puck as it was before your throw. Drag a puck to move it, or off the side to remove it.`;
+ $('stShot').innerHTML=!m?'Press <b>Mark my shot</b> above the board, then tap where you aimed.':`<b>${esc(stCap(m.name))}.</b> ${m.spd?'That needs a release speed outside the 1 to 2.6 m/s the simulator covers, so try another spot.':m.block>=0?`${stCap(stPn(m.block))} is in the way on this line, so your puck hits it first. If you came in from one side, set that under Spin and starting side.`:m.missed?'From that side your puck passes it by. Try another starting side.':`Thrown perfectly, ${stWith(()=>stEnds(m))}.`}`;
+ /* four pucks each: how many are on the board, in hand and still to come has to fit */
+ const own=ST.left>>1,opp=ST.left-own,n=c=>ST.board.filter(b=>b.c==c).length,over=n(ST.me)+1+own>4?PNAME[ST.me]:n(other(ST.me))+opp>4?PNAME[other(ST.me)]:'';
+ $('stWarn').textContent=over?`With ${ST.left==1?'1 throw':ST.left+' throws'} to come, ${over} would have more than 4 pucks. Check the pucks or the throws left.`:'';
+ $('stGo').disabled=!m||m.spd||!!stBusy;$('stGo').textContent=stBusy?'Working it out…':'Compare with the alternatives';
+ $('stList').innerHTML=STL.map((q,i)=>`<li><span>${esc(q.n)}</span><button data-o="${i}" aria-label="Open ${esc(q.n).replace(/"/g,'&quot;')}">Open</button><button data-d="${i}" aria-label="Delete ${esc(q.n).replace(/"/g,'&quot;')}">Delete</button></li>`).join('');$('stBack').hidden=!stGone;$('stSaveN').textContent=STL.length?` (${STL.length})`:'';$('stKeep').disabled=!ST.board.length&&!a;
+ stResult();stDraw()}
+function stSet(ch){Object.assign(ST,ch);stSave();stUI()}
+function stRemove(i){ST.board.splice(i,1);const a=ST.aim;if(a&&a.k=='hit'){if(a.j==i)ST.aim=null;else if(a.j>i)a.j--}stSel=-1;stSet({})}
+/* keep a puck on the board and clear of the others: it slides out to the nearest side of any puck it was dropped on */
+function stFree(x,y,skip){for(let k=0;k<30;k++){x=Math.max(STX,Math.min(L-.002,x));y=Math.max(-WH+.002,Math.min(WH-.002,y));const b=ST.board.find((q,i)=>i!=skip&&Math.hypot(q.x-x,q.y-y)<2*R+.0005);if(!b)return[x,y];const d=Math.hypot(x-b.x,y-b.y),u=d>1e-6?[(x-b.x)/d,(y-b.y)/d]:[-1,0],t=k>10?k:0;x=b.x+u[0]*(2*R+.001)-t*.002;y=b.y+u[1]*(2*R+.001)}return null}
+function stTap(x,y,i){if(stMode=='aim'){if(i>=0){const a=ST.aim;stSet({aim:{k:'hit',j:i,cut:a&&a.k=='hit'?a.cut:0,pw:a&&a.k=='hit'?a.pw:'firm'}})}else if(x>=STX&&x<L&&Math.abs(y)<=WH)stSet({aim:{k:'spot',x,y}});return}
+ if(i>=0){stSel=stSel==i?-1:i;stUI();return}if(x<STX||x>L||Math.abs(y)>WH)return;
+ const own=stMode==ST.me,n=ST.board.filter(b=>b.c==stMode).length;if(n>=(own?3:4)){$('stHint').textContent=own?`You throw four a round and one is in your hand, so at most 3 ${stMode=='r'?'red':'blue'} pucks can be on the board.`:`At most 4 ${stMode=='r'?'red':'blue'} pucks can be on the board.`;return}
+ const p=stFree(x,y,-1);if(!p)return;ST.board.push({x:p[0],y:p[1],c:stMode});stSel=ST.board.length-1;stSet({})}
+{const c=$('stc'),pos=e=>{const b=c.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top,{g,PORT:P}=stG,[X,Y,h]=P?[b.height-my,mx,b.width]:[mx,my,b.height];return[(X-g.ox-g.rail)/g.sx-.13,(h/2-Y)/g.sy]},
+ near=e=>{if(!stG)return-1;const[x,y]=pos(e),lim=Math.max(stG.pr*1.5,20)/stG.g.sx;let k=-1,d=lim;ST.board.forEach((b,i)=>{const q=Math.hypot(b.x-x,b.y-y);if(q<d){d=q;k=i}});return k};
+ /* a touch on a puck drags it; anywhere else the page still scrolls */
+ c.addEventListener('touchstart',e=>{if(e.touches.length==1&&near(e.touches[0])>=0)e.preventDefault()},{passive:false});
+ c.addEventListener('pointerdown',e=>{if(e.button||!stG)return;const i=near(e);stD={i,x:e.clientX,y:e.clientY,mv:false,from:i>=0?{...ST.board[i]}:null};if(i>=0)try{c.setPointerCapture(e.pointerId)}catch(q){}});
+ c.addEventListener('pointermove',e=>{if(!stD)return;if(!stD.mv&&Math.hypot(e.clientX-stD.x,e.clientY-stD.y)<8)return;stD.mv=true;if(stD.i<0)return;const[x,y]=pos(e);Object.assign(ST.board[stD.i],{x:Math.max(STX,Math.min(L+.06,x)),y});stDraw()});
+ c.addEventListener('pointerup',e=>{const d=stD;stD=null;if(!d)return;const[x,y]=pos(e);if(!d.mv){stTap(x,y,d.i);return}if(d.i<0)return;
+  if(Math.abs(y)>WH||x>L){stRemove(d.i);return}const p=stFree(x,y,d.i);Object.assign(ST.board[d.i],p?{x:p[0],y:p[1]}:d.from);stSel=d.i;stSet({})});
+ c.addEventListener('pointercancel',()=>{const d=stD;stD=null;if(d&&d.i>=0){Object.assign(ST.board[d.i],d.from);stDraw()}});
+ /* keyboard: Enter adds a puck (or marks the shot) in the middle of the 2 zone, 1 to 7 picks one, arrows move it 5 mm along the picture, Delete removes it */
+ c.addEventListener('keydown',e=>{const s=ST.board[stSel],k=e.key;if(k=='Enter'){stTap(L-1.5*Z,0,stMode=='aim'?stSel:-1)}else if(/^[1-7]$/.test(k)&&ST.board[k-1]){stSel=k-1;stUI()}
+  else if(s&&(k=='Delete'||k=='Backspace'))stRemove(stSel);else if(s&&/^Arrow/.test(k)){const P=stG.PORT,d={ArrowUp:P?[1,0]:[0,1],ArrowDown:P?[-1,0]:[0,-1],ArrowLeft:P?[0,1]:[-1,0],ArrowRight:P?[0,-1]:[1,0]}[k],x=s.x+d[0]*.005,y=s.y+d[1]*.005;
+   if(x>=STX&&x<L&&Math.abs(y)<=WH&&!ST.board.some((q,i)=>i!=stSel&&Math.hypot(q.x-x,q.y-y)<2*R))Object.assign(s,{x,y});stSet({})}else return;e.preventDefault()})}
+{const seg=(id,f)=>$(id).onclick=e=>{const b=e.target.closest('button[data-v]');if(b)f(b.dataset.v)};
+ seg('stMode',v=>{stMode=v;stSel=-1;stUI()});seg('stMe',v=>stSet({me:v}));seg('stCut',v=>stSet({aim:{...ST.aim,cut:+v}}));seg('stPw',v=>stSet({aim:{...ST.aim,pw:v}}));seg('stS',v=>stSet({s:+v}));seg('stFrom',v=>stSet({from:v}))}
+$('stLeft').innerHTML=[...$('adL').options].map((o,i)=>`<option value="${i}">${['None: it was the last puck of the round','1: they had the last','2: one each, you had the last','3: they had the last','4: two each, you had the last','5: they had the last','6: three each, you had the last','7: it was the first throw'][i]}</option>`).join('');
+$('stLeft').onchange=()=>stSet({left:+$('stLeft').value});
+$('stRm').onclick=()=>{if(ST.board[stSel])stRemove(stSel)};
+$('stClr').onclick=()=>{stSel=-1;stMode='r';stSet({board:[],aim:null})};
+$('stEx').onclick=()=>{stSel=-1;stSet({board:[{x:L-.09,y:.05,c:'b'},{x:L-.22,y:-.02,c:'r'},{x:L-.37,y:.12,c:'b'}],me:'r',left:1,aim:{k:'spot',x:L-.075,y:-.09},s:0,from:'a'})};
+$('stFrPlay').onclick=()=>{const b=BOARD.filter(q=>q.c!='a'&&q.x>=STX);stSel=-1;let left=ST.left,me=ST.me;if(GM.on&&!GM.roundOver){me=GM.turn;left=GM.left.r+GM.left.b-1}
+ const n={r:0,b:0};stSet({board:b.filter(q=>++n[q.c]<=(q.c==me?3:4)).map(q=>({x:q.x,y:q.y,c:q.c})),aim:null,me,left})};
+$('stGo').onclick=()=>{if(stBusy)return;stBusy=setTimeout(()=>{try{stRun();stShow='both'}finally{stBusy=0;stUI()}if(STR)$('stOut').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})},40);$('stGo').disabled=true;$('stGo').textContent='Working it out…'};
+$('stRows').onclick=e=>{const b=e.target.closest('button[data-i]');if(b){stShow=+b.dataset.i;stResult();document.querySelector('#stRows button[aria-pressed=true]').focus()}};
+$('stSeg').onclick=e=>{const b=e.target.closest('button[data-w]');if(!b||!STR)return;const o=stOther();stShow=b.dataset.w=='other'?STR.A.C.indexOf(o):b.dataset.w;stResult()};
+/* the same board and throws on the table in Play, with everything Play can show about a shot; Undo there puts the old board back */
+function stThrow(){if(!STR)return false;if(GM.on){$('stMsg').textContent='End the match in Play first, then throw it there.';return false}$('stMsg').textContent='';
+ const P=stPick(),[c]=P[0];if(LS)lsEnd();chEnd();if(aimMode)$('aimOn').click();snap();BOARD=STR.board.map(b=>({...b}));
+ $('v').value=c.o.v0;$('y0').value=(-c.o.y0*IN).toFixed(1);$('push').value=(-c.o.push*IN).toFixed(1);shot=c.s;[...$('shot').children].forEach(k=>k.setAttribute('aria-pressed',+k.dataset.s==shot));
+ bdChanged(false);refresh();slowCalc();pageShow('play');if(P.length>1){lastMode='one';play(P.map(([q,i])=>({s:q.s,c:LVC[i],name:q.mine?'Your shot':q.name,res:sim({...params(q.s),others:BOARD,...q.o})})))}else one();
+ $('tbl').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});save();return true}
+$('stThrow').onclick=stThrow;
+$('stKeep').onclick=()=>{const n=$('stName').value.trim()||`Situation ${STL.length+1}`;STL.unshift({n:n.slice(0,60),st:JSON.parse(JSON.stringify(ST))});STL.length=Math.min(STL.length,40);$('stName').value='';stGone=null;stSave();stUI()};
+$('stList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o){stSel=-1;stSet(JSON.parse(JSON.stringify(STL[b.dataset.o].st)));$('stMode').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}else{stGone=[+b.dataset.d,STL.splice(b.dataset.d,1)[0]];stSave();stUI()}};
+$('stBack').onclick=()=>{if(stGone)STL.splice(stGone[0],0,stGone[1]);stGone=null;stSave();stUI()};
+/* drawn when the section opens or changes size, and again once the zone-number font is there */
+new ResizeObserver(()=>stUI()).observe($('stc'));new ResizeObserver(()=>stPic()).observe($('stc2'));if(document.fonts)document.fonts.ready.then(()=>stUI());
 /* ---------- share a setup: the board and the throw, packed into a link ---------- */
 /* The setup is a list of whole numbers (zigzag, base 36) joined by hyphens after "#setup-", because only letters, digits and hyphens
    survive in the address of the published page. Your own calibrations of bounce and grip are not part of it and stay as they are. */
@@ -3332,7 +3513,7 @@ const pageOf=el=>{const p=el.closest('[data-page]');return p&&p.dataset.page};
 {let p='play';try{p=sessionStorage.getItem(PAGEK)||p}catch(e){}let t=null;try{t=/^#[a-z]+$/i.test(location.hash)&&document.querySelector(location.hash)}catch(e){}
  if(/^#setup/i.test(location.hash))p='play';else if(t&&pageOf(t))p=pageOf(t);pageShow(p);if(t)setTimeout(()=>{reveal(t);t.scrollIntoView()},0)}
 /* Learn, Calibrate and the install steps are sections shown one at a time. On a phone each folds to a row with its title; on a wider screen the menu picks one, and only the install steps have a row */
-const ACCT={phone:'On a phone or computer, and tips for playing at the table',techniques:'Six guided lessons on the table',challenges:'Five puzzles to solve on the table',distance:'Why a little harder goes a lot further',curve:'Why shots drift late, and what dish and bow do',spins:'What a twist does to distance and line, and when to use it',hits:'Where both pucks go after a spinning hit',guide:'About 10 minutes with a tape measure',consistency:'Ten lags show how steady your throw is',cards:'Smaller effects, one card each'};
+const ACCT={phone:'On a phone or computer, and tips for playing at the table',techniques:'Six guided lessons on the table',challenges:'Five puzzles to solve on the table',situations:'Was there a better shot? Set up a moment from a game',distance:'Why a little harder goes a lot further',curve:'Why shots drift late, and what dish and bow do',spins:'What a twist does to distance and line, and when to use it',hits:'Where both pucks go after a spinning hit',guide:'About 10 minutes with a tape measure',consistency:'Ten lags show how steady your throw is',cards:'Smaller effects, one card each'};
 function accShow(sec,on){document.querySelectorAll('section.acc').forEach(s=>{if(s!=sec&&s.closest('[data-page]')!=sec.closest('[data-page]'))return;const o=s==sec&&on;s.classList.toggle('open',o);s.querySelector('.acch button').setAttribute('aria-expanded',o);const l=document.querySelector(`nav .sub a[href="#${s.id}"]`);if(l)o?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')})}
 const WIDE=matchMedia('(min-width:601px)');
 /* a wider screen always shows one section: the first until another is picked */
@@ -3419,7 +3600,7 @@ if(AP.host||APPURL){
  const upd=()=>{const t=short();if(res.textContent!=t)res.textContent=t;$('legend').classList.toggle('one',$('legend').children.length==1)};
  new MutationObserver(upd).observe($('out'),{childList:true,characterData:true,subtree:true});new MutationObserver(upd).observe($('legend'),{childList:true});upd()}
 /* read-only hook for tests/run.js */
-window.SB={gl:{ready:()=>!!W3&&$('glMsg').hidden,lose:()=>g3Ren.forceContextLoss(),now:g3N,goal:g3G,follow:()=>g3Follow,lvl:()=>g3Lvl,pucks:()=>W3.pucks.filter(p=>p.g.visible).map(p=>({x:p.g.position.x,y:-p.g.position.z,h:p.g.position.y,ring:p.mark.visible})),T:()=>T,shot:c=>{if(c)g3Go(c,1);g3Paint();return glC.toDataURL('image/jpeg',.92)},view:k=>{g3View(k,1);g3Paint()}},reveal,flick:{on:()=>flick,map:flMap,n:()=>FLH.length,at:(x,y)=>{drawT();const b=altC.getBoundingClientRect(),q=ALTCM.pj(x,y,0),u=ALTCM.un(q[0],q[1]);return{x:b.left+q[0],y:b.top+q[1],u}}},beads:beadN,setScore:(r,b)=>{GM.sc={r,b};gameUI();drawT()},page:{show:pageShow,now:()=>PAGE},mc:{adv:()=>MC.adv&&JSON.parse(JSON.stringify(MC.adv)),log:()=>JSON.parse(JSON.stringify(GM.log||[])),rounds:()=>JSON.parse(JSON.stringify(GM.rounds||[])),txt:()=>$('mc').hidden?null:{ad:$('mcAd').textContent,rev:$('mcRev').textContent,sc:$('mcSc').textContent},opts:()=>({...MO})},wy:()=>WY&&!$('wy').hidden?{rows:WY.st.map(q=>({k:q.k,dF:q.dF,dS:q.dS})),fin:{x:WY.fin.x,y:WY.fin.y},res:{x:WY.res.x,y:WY.res.y,end:WY.res.end},x0:WY.P.x0,y0:WY.P.y0,txt:$('wyBody').textContent}:null,tips:Object.keys(TIPS),ph:()=>PH,ap:()=>({host:AP.host,app:AP.app,ask:!!AP.ask,wait:!!AP.wait,ready:AP.ready}),tab:tabShow,ls:{start:lsStart,go:lsGo,end:lsEnd,keys:LESSONS.map(l=>l.k),state:()=>LS&&{k:LS.l.k,i:LS.i,n:LS.l.steps.length,d:LS.d,t:$('lsT').textContent,b:$('lsB').textContent},act:j=>LS.l.steps[LS.i].a[j][1](LS.d),runs:()=>runs.map(r=>({name:r.name,end:r.res.end,x:r.res.x,y:r.res.y,hit0:r.res.hit0,others:r.res.others}))},aimAt,aimSolve,ah:{solve:ahSolve,run:ahRun,shot:()=>shot,last:()=>AH&&{ok:AH.ok,err:AH.err,miss:AH.miss,ctl:AH.ctl,first:AH.first}},sim,params,zone,L,R,Z,FOUL,G,SAND,WH,view:()=>{drawT();return{...lastG,PORT}},vw:{set:setView,get:()=>VIEW,at:(x,y)=>ALTCM.pj(x,y,0),info:()=>{drawT();return altInfo},names:Object.keys(VIEWS)},zoom:()=>{drawT();return zoomWin&&{sx:zoomWin[1],from:zoomWin[0]}},state:()=>JSON.parse(JSON.stringify({BOARD,GM})),grip:()=>MUC,bounce:()=>EC,setBoard:b=>{BOARD=b.map(q=>({x:q.x,y:q.y,c:q.c||'a'}));bdChanged(false)},share:{encode:shEncode,decode:shDecode},ad:{run:me=>{const A=adRun(me);$('adOut').innerHTML=adText(A);return{me:A.me,now:A.now,C:A.C.map(c=>({k:c.k,j:c.j,name:c.name,s:c.s,o:c.o,aim:c.aim,mean:c.mc.mean,sd:c.mc.sd,win:c.mc.win,worse:c.mc.worse,S:c.mc.S,la:c.la})),seq:A.seq,ham:A.ham}},left:n=>{adLeft=n;$('adL').value=n},quick:(B,q,c)=>qThrow(B,q,c,adQ()),plan:(B,me,last)=>adPlan(B,me,last,adQ()),set:i=>adSet(i),score:(list,me)=>adScore(list,me),txt:()=>$('adOut').textContent,cands:me=>adCands(me).map(c=>c.name)},ch:{keys:CHS.map(c=>c.k),start:chStart,pick:i=>{if(CH&&!CH.done){CH.pick=i;chRender()}},run:()=>chRun(),own:()=>{const o=chOwn();return o&&{ok:o.ok}},state:()=>CH&&{k:CH.c.k,pick:CH.pick,done:CH.done,right:CH.right||null,n:CH.d.ch.length,T:CH.d.T.map(t=>({s:t.s,...t.o})),out:$('chOut').textContent,runs:runs.map(r=>({end:r.res.end,x:r.res.x,y:r.res.y,hit0:r.res.hit0,others:r.res.others}))}},rp:{state:()=>RP&&!$('rp').hidden?{n:RP.fr.length,i:RP.cur,hi:RP.hi,hits:RP.res.hits.length,contact:RP.i,kind:RP.fr[RP.cur].kind,t:RP.fr[RP.cur].t,txt:$('rpTxt').textContent,e:$('rpE').textContent,h:RP.h,p:RP.fr[RP.cur].p}:null,go:i=>rpGo(i),hit:k=>RP&&rpLoad(RP.run,k)},rc:{fit:rows=>{const F=rcFit(rows);return{n:F.n,off:F.off,ok:F.ok,v:F.v,p:F.p,d:F.d}},err:()=>relErr(),on:rcOn,lag:rcLag,best:rcBest,set:r=>{RL.r=r;rcSave();rcRender()}},cg:{sw:()=>({run:!!CGW.t0,last:CGW.last,msg:CGW.msg}),prog:()=>$('cgProg').textContent,go:cgGo,set:(a,b)=>{if(a)CG.s=a;if(b)CG.b=b;cgSave();cgRender()},sand:()=>cgFitSand(),bnc:()=>cgFitBnc(),apply:cgApply,defaults:cgDefaults,result:()=>{const X=cgResult();return{mu0:X.mu0,mu1:X.mu1,e0:X.e0,e1:X.e1,v0:X.v0,v1:X.v1,x0:X.r0.x,x1:X.r1.x,s0:X.h0.s,s1:X.h1.s}}},hb:()=>{const r=pv.a>0&&pv.res?pv.res:runs.length==1?runs[0].res:null,d=r&&hbData(r,BOARD);return d&&{send:d.send,edge:d.edge,full:d.full,cut:d.cut,vT:d.h.vT,j:d.h.j}},nrg:()=>runs.length==1?(({E0,slide,spin,others,sand,hits,gutter,slope})=>({E0,slide,spin,others,sand,hits,gutter,slope}))(nrgAt(runs[0].res,T)):null,wi:(k,i)=>{const w=wiRun(k,i);return w&&{k:w.k,lab:w.lab,a:{x:w.ra.x,y:w.ra.y,end:w.ra.end,x0:w.A.x0},b:{x:w.rb.x,y:w.rb.y,end:w.rb.end,x0:w.B.x0},txt:$('wiOut').textContent}},wiOpts:k=>wiOpts(k).map(o=>o[0]),snd:{on:()=>sndOn,ready:()=>!!SBUF,log:()=>({...SLOG,hits:[...SLOG.hits],live:SV.length}),clear:()=>{SLOG={hits:[],voices:0,peak:0}},clips:Object.keys(SNDS)},ghost:()=>ghostOn()?runs[0].ghost.map(d=>({n:d.n,eff:d.eff,who:d.who,cal:!!d.cal})):null};
+window.SB={st:{get:()=>JSON.parse(JSON.stringify(ST)),set:d=>{stSel=-1;stSet(stClean({...ST,...d}))},plan:()=>stPlan(),run:()=>{stRun();stShow='both';stUI();const S=STR;return S&&{m:S.A.C.indexOf(S.m),gap:S.gap,se:S.se,C:S.A.C.map(c=>({k:c.k,j:c.j,name:c.name,mine:!!c.mine,aim:c.aim,mean:c.mc.mean,end:c.la.mean,parts:stParts(c),o:c.o,s:c.s,n:c.mc.S.length}))}},open:()=>!!STR,at:(x,y)=>{stDraw();const b=$('stc').getBoundingClientRect(),{g,PORT:P}=stG,X=g.px(x),Y=g.py(y);return P?{x:b.left+Y,y:b.top+b.height-X}:{x:b.left+X,y:b.top+Y}}},gl:{ready:()=>!!W3&&$('glMsg').hidden,lose:()=>g3Ren.forceContextLoss(),now:g3N,goal:g3G,follow:()=>g3Follow,lvl:()=>g3Lvl,pucks:()=>W3.pucks.filter(p=>p.g.visible).map(p=>({x:p.g.position.x,y:-p.g.position.z,h:p.g.position.y,ring:p.mark.visible})),T:()=>T,shot:c=>{if(c)g3Go(c,1);g3Paint();return glC.toDataURL('image/jpeg',.92)},view:k=>{g3View(k,1);g3Paint()}},reveal,flick:{on:()=>flick,map:flMap,n:()=>FLH.length,at:(x,y)=>{drawT();const b=altC.getBoundingClientRect(),q=ALTCM.pj(x,y,0),u=ALTCM.un(q[0],q[1]);return{x:b.left+q[0],y:b.top+q[1],u}}},beads:beadN,setScore:(r,b)=>{GM.sc={r,b};gameUI();drawT()},page:{show:pageShow,now:()=>PAGE},mc:{adv:()=>MC.adv&&JSON.parse(JSON.stringify(MC.adv)),log:()=>JSON.parse(JSON.stringify(GM.log||[])),rounds:()=>JSON.parse(JSON.stringify(GM.rounds||[])),txt:()=>$('mc').hidden?null:{ad:$('mcAd').textContent,rev:$('mcRev').textContent,sc:$('mcSc').textContent},opts:()=>({...MO})},wy:()=>WY&&!$('wy').hidden?{rows:WY.st.map(q=>({k:q.k,dF:q.dF,dS:q.dS})),fin:{x:WY.fin.x,y:WY.fin.y},res:{x:WY.res.x,y:WY.res.y,end:WY.res.end},x0:WY.P.x0,y0:WY.P.y0,txt:$('wyBody').textContent}:null,tips:Object.keys(TIPS),ph:()=>PH,ap:()=>({host:AP.host,app:AP.app,ask:!!AP.ask,wait:!!AP.wait,ready:AP.ready}),tab:tabShow,ls:{start:lsStart,go:lsGo,end:lsEnd,keys:LESSONS.map(l=>l.k),state:()=>LS&&{k:LS.l.k,i:LS.i,n:LS.l.steps.length,d:LS.d,t:$('lsT').textContent,b:$('lsB').textContent},act:j=>LS.l.steps[LS.i].a[j][1](LS.d),runs:()=>runs.map(r=>({name:r.name,end:r.res.end,x:r.res.x,y:r.res.y,hit0:r.res.hit0,others:r.res.others}))},aimAt,aimSolve,ah:{solve:ahSolve,run:ahRun,shot:()=>shot,last:()=>AH&&{ok:AH.ok,err:AH.err,miss:AH.miss,ctl:AH.ctl,first:AH.first}},sim,params,zone,L,R,Z,FOUL,G,SAND,WH,view:()=>{drawT();return{...lastG,PORT}},vw:{set:setView,get:()=>VIEW,at:(x,y)=>ALTCM.pj(x,y,0),info:()=>{drawT();return altInfo},names:Object.keys(VIEWS)},zoom:()=>{drawT();return zoomWin&&{sx:zoomWin[1],from:zoomWin[0]}},state:()=>JSON.parse(JSON.stringify({BOARD,GM})),grip:()=>MUC,bounce:()=>EC,setBoard:b=>{BOARD=b.map(q=>({x:q.x,y:q.y,c:q.c||'a'}));bdChanged(false)},share:{encode:shEncode,decode:shDecode},ad:{run:me=>{const A=adRun(me);$('adOut').innerHTML=adText(A);return{me:A.me,now:A.now,C:A.C.map(c=>({k:c.k,j:c.j,name:c.name,s:c.s,o:c.o,aim:c.aim,mean:c.mc.mean,sd:c.mc.sd,win:c.mc.win,worse:c.mc.worse,S:c.mc.S,la:c.la})),seq:A.seq,ham:A.ham}},left:n=>{adLeft=n;$('adL').value=n},quick:(B,q,c)=>qThrow(B,q,c,adQ()),plan:(B,me,last)=>adPlan(B,me,last,adQ()),set:i=>adSet(i),score:(list,me)=>adScore(list,me),txt:()=>$('adOut').textContent,cands:me=>adCands(me).map(c=>c.name)},ch:{keys:CHS.map(c=>c.k),start:chStart,pick:i=>{if(CH&&!CH.done){CH.pick=i;chRender()}},run:()=>chRun(),own:()=>{const o=chOwn();return o&&{ok:o.ok}},state:()=>CH&&{k:CH.c.k,pick:CH.pick,done:CH.done,right:CH.right||null,n:CH.d.ch.length,T:CH.d.T.map(t=>({s:t.s,...t.o})),out:$('chOut').textContent,runs:runs.map(r=>({end:r.res.end,x:r.res.x,y:r.res.y,hit0:r.res.hit0,others:r.res.others}))}},rp:{state:()=>RP&&!$('rp').hidden?{n:RP.fr.length,i:RP.cur,hi:RP.hi,hits:RP.res.hits.length,contact:RP.i,kind:RP.fr[RP.cur].kind,t:RP.fr[RP.cur].t,txt:$('rpTxt').textContent,e:$('rpE').textContent,h:RP.h,p:RP.fr[RP.cur].p}:null,go:i=>rpGo(i),hit:k=>RP&&rpLoad(RP.run,k)},rc:{fit:rows=>{const F=rcFit(rows);return{n:F.n,off:F.off,ok:F.ok,v:F.v,p:F.p,d:F.d}},err:()=>relErr(),on:rcOn,lag:rcLag,best:rcBest,set:r=>{RL.r=r;rcSave();rcRender()}},cg:{sw:()=>({run:!!CGW.t0,last:CGW.last,msg:CGW.msg}),prog:()=>$('cgProg').textContent,go:cgGo,set:(a,b)=>{if(a)CG.s=a;if(b)CG.b=b;cgSave();cgRender()},sand:()=>cgFitSand(),bnc:()=>cgFitBnc(),apply:cgApply,defaults:cgDefaults,result:()=>{const X=cgResult();return{mu0:X.mu0,mu1:X.mu1,e0:X.e0,e1:X.e1,v0:X.v0,v1:X.v1,x0:X.r0.x,x1:X.r1.x,s0:X.h0.s,s1:X.h1.s}}},hb:()=>{const r=pv.a>0&&pv.res?pv.res:runs.length==1?runs[0].res:null,d=r&&hbData(r,BOARD);return d&&{send:d.send,edge:d.edge,full:d.full,cut:d.cut,vT:d.h.vT,j:d.h.j}},nrg:()=>runs.length==1?(({E0,slide,spin,others,sand,hits,gutter,slope})=>({E0,slide,spin,others,sand,hits,gutter,slope}))(nrgAt(runs[0].res,T)):null,wi:(k,i)=>{const w=wiRun(k,i);return w&&{k:w.k,lab:w.lab,a:{x:w.ra.x,y:w.ra.y,end:w.ra.end,x0:w.A.x0},b:{x:w.rb.x,y:w.rb.y,end:w.rb.end,x0:w.B.x0},txt:$('wiOut').textContent}},wiOpts:k=>wiOpts(k).map(o=>o[0]),snd:{on:()=>sndOn,ready:()=>!!SBUF,log:()=>({...SLOG,hits:[...SLOG.hits],live:SV.length}),clear:()=>{SLOG={hits:[],voices:0,peak:0}},clips:Object.keys(SNDS)},ghost:()=>ghostOn()?runs[0].ghost.map(d=>({n:d.n,eff:d.eff,who:d.who,cal:!!d.cal})):null};
 }
 </script>
 </body></html>
