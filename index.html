@@ -35,7 +35,7 @@ p{margin:0 0 .8em;max-width:68ch}
 .vseg{margin-top:10px;gap:6px}.vseg button{min-height:38px;padding:4px 12px;font-size:15px}
 .tablefig.off{position:absolute;left:0;top:0;width:100%;visibility:hidden;pointer-events:none}
 .altfig{min-height:0;height:clamp(230px,min(38vw,52vh),480px);margin:12px 0 8px;border-radius:6px;box-shadow:0 10px 24px #0007;overflow:hidden;background:#160d08}.altfig[hidden]{display:none}#altCap{margin-bottom:8px}.glfig{height:clamp(300px,min(50vw,64vh),660px)}.glfig canvas{touch-action:none;cursor:grab;outline-offset:-3px}.glfig canvas:active{cursor:grabbing}#glMsg{position:absolute;inset:0;display:grid;place-content:center;color:#f4e6cf;background:#160d08}#glMsg[hidden],#camSeg[hidden],#glNote[hidden]{display:none}#camSeg{margin:0 0 8px}#glMore{margin:0 0 8px;font-size:14px;color:#c9b498}#glMore summary{cursor:pointer;min-height:32px;padding:4px 0;color:var(--maple)}
-@media(max-width:600px){.altfig{height:clamp(260px,105vw,560px)}.glfig{height:clamp(240px,125vw,max(240px,100svh - 408px))}#camSeg.vseg{display:grid;grid-template-columns:repeat(5,minmax(0,auto));gap:6px;margin:0 0 8px;padding:0;overflow:visible}#camSeg.vseg[hidden]{display:none}#camSeg.vseg button{padding:4px 2px}#camSeg #camFol{grid-column:1/-1}.on3d #flSlot{display:none}.hero .lede{display:none}}
+@media(max-width:600px){.altfig{height:clamp(240px,min(105vw,100svh - 392px),560px)}.glfig{height:clamp(240px,125vw,max(240px,100svh - 408px))}#camSeg.vseg{display:grid;grid-template-columns:repeat(5,minmax(0,auto));gap:6px;margin:0 0 8px;padding:0;overflow:visible}#camSeg.vseg[hidden]{display:none}#camSeg.vseg button{padding:4px 2px}#camSeg #camFol{grid-column:1/-1}.on3d #flSlot{display:none}.hero .lede{display:none}}
 .tablefig{min-height:0;height:clamp(110px,16vw,210px);margin:12px 0 8px;border-radius:6px;box-shadow:0 10px 24px #0007}
 #flTxt{margin:2px 0 8px;max-width:110ch}#flSlot label{display:none}#flSlot{display:flex;gap:6px}#flSlot>div{flex:1}#flSlot button{width:100%;margin:2px 0 8px;padding:6px 4px}.stage:not(.ontop) #flSlot #aimBox{display:none}
 /* flicking on a phone: the whole table fits between the tabs and the bar, and the speed slider steps aside */
@@ -179,6 +179,10 @@ details.cal summary{list-style:none;cursor:pointer;display:flex;justify-content:
 @media(min-width:900px){.stage.up{position:relative;padding-left:264px}.stage.up .tablecol{position:absolute;left:0;top:0;bottom:0;width:240px}.stage.up .tablefig{position:sticky;top:60px;margin:12px 0 8px}.stage.up .legend{padding-top:12px}
 .stage.up .zoomwrap:not([hidden]){display:grid;grid-template-columns:360px minmax(0,1fr);gap:20px;align-items:start}.stage.up #zoomCap{margin-top:14px}}
 details.cal summary::-webkit-details-marker{display:none}details.cal summary h3{margin:0}
+#ySlot:empty,#score[hidden],.lgh{display:none}.lpic{display:block;width:100%;max-width:300px;margin-bottom:12px;border-radius:6px}.ngr{flex:none;align-self:center;font:600 13px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.ngr+a{margin-left:-8px}*+.ngr{margin-left:14px;padding-left:18px;border-left:1px solid var(--rule)}
+@media(min-width:601px){#score{display:none!important}}
+.mc .mcb{font-size:18px;margin-bottom:.3em}.mc .more{margin:10px 0 0;font-size:inherit}.mc .more summary{margin-top:0;font-weight:600}.mcrev .more{margin:0 0 6px}
+#lgWhere{margin:14px 0 8px}.lgfig{aspect-ratio:2;max-width:560px}#lgc{cursor:pointer}@media(max-width:600px){.stfig.lgfig:not(.st2){aspect-ratio:3/5}}
 .sumh{font:600 14px "Source Sans 3",sans-serif;color:var(--muted);white-space:nowrap}.sumh::after{content:" ▾"}
 details[open].cal .sumh{font-size:0}details[open].cal .sumh::after{content:"▴";font-size:14px}
 details[open].cal summary{margin-bottom:8px}
@@ -227,12 +231,23 @@ details[open].cal summary{margin-bottom:8px}
 nav .sub{display:none}html[data-view=learn],html[data-view=calibrate]{scroll-padding-top:46px}
 .acc{padding-block:0}.acc.open{padding-bottom:24px}.acc:not(.open)>.wrap,[data-page=calibrate] h2:not(.acch){display:none}.acc h2:not(.acch){font-size:22px;margin-top:4px}
 .acch{display:block}
+/* Top down on a phone: the table stands on the left, and the close-up, the score and the start position use the room beside it */
+.stage.side .tablecol{--th:max(330px,min(200vw,100svh - 268px));display:flex;gap:10px;height:var(--th);margin:8px 0}
+.stage.side .tablefig{flex:none;width:calc(var(--th)*.19 + 4px);height:100%;margin:0}
+.stage.side .sidecol{--used:66px;flex:1;display:flex;flex-direction:column;gap:8px;container-type:size}.stage.side .sidecol:has(#score:not([hidden])){--used:156px}.stage.side .sidecol:has(#scN:not([hidden])){--used:134px}.stage.side .sidecol:has(#scN:not([hidden])) #yBox{display:none}
+.sidecol .zoomwrap:not([hidden]){flex:1;min-height:0;display:flex}.stage.side .sidecol .zoomfig{width:min(100%,(100cqh - var(--used))*.72);height:100%;margin:0 auto}.sidecol #zoomCap{display:none}
+.sidecol #yBox{margin-top:auto}.sidecol .tipbox{top:auto;bottom:calc(100% + 6px)}#yBox input{display:block;height:32px}#ySlot #yBox{margin:4px 0 8px}
+#score:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:6px}.sc{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:2px 6px;border-radius:8px;border:2px solid transparent;color:#fff;font-size:14px}.sc b{font:600 26px/1 Oswald,sans-serif}.sc.r{background:#a81f2d}.sc.b{background:#2347a8}.sc.on{border-color:var(--maple)}
+#scT{grid-column:1/-1;margin:0;text-align:center;font-size:14px;line-height:20px;color:var(--maple)}#scN{grid-column:1/-1}
+/* Learn in two groups, and no second title under a row that already has one */
+[data-page=learn] h2:not(.acch){display:none}.lgh{display:block;margin:0;padding:18px max(5vw,16px) 6px;font:600 14px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--redT);border-bottom:1px solid var(--rule);max-width:none}
+.lgrid .card .lpic{grid-column:1;grid-row:1;width:92px}.lgrid .card.pic{grid-template-columns:92px minmax(0,1fr) auto}.lgrid .card.pic>h3{grid-column:2}.lgrid .card.pic>.btns{grid-column:3}
 .lgrid{gap:10px}.lgrid .card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px}.lgrid .card>*{grid-column:1/-1;margin:0}.lgrid .card>h3{grid-column:1}.lgrid .card>.btns{grid-column:2;grid-row:1}
 }
 </style></head><body>
 
 <nav class="top" id="nav" aria-label="Parts of the page"><div class="vtabs" id="vtabs"><button data-pv="play" aria-current="page">Play</button><button data-pv="learn">Learn</button><button data-pv="calibrate">Calibrate</button></div>
-<div class="sub" data-sub="learn" hidden><a href="#techniques">Shot techniques</a><a href="#practice">Practice plan</a><a href="#challenges">Challenges</a><a href="#situations">Real situations</a><a href="#distance">Speed and distance</a><a href="#curve">Board curve</a><a href="#spins">Spin and friction</a><a href="#hits">Spin in hits</a></div>
+<div class="sub" data-sub="learn" hidden><span class="ngr">Do</span><a href="#techniques">Shot techniques</a><a href="#practice">Practice plan</a><a href="#challenges">Challenges</a><a href="#situations">Real situations</a><span class="ngr">Understand</span><a href="#distance">Speed and distance</a><a href="#curve">Board curve</a><a href="#spins">Spin and friction</a><a href="#hits">Spin in hits</a></div>
 <div class="sub" data-sub="calibrate" hidden><a href="#guide">Sand and bounce</a><a href="#consistency">Your consistency</a><a href="#shotlog">Real shot log</a><a href="#cards">Bend, grip and board curve</a></div></nav>
 
 <div data-page="play">
@@ -243,12 +258,13 @@ nav .sub{display:none}html[data-view=learn],html[data-view=calibrate]{scroll-pad
 <button id="vwMore" aria-expanded="false" aria-controls="viewRow">More ▾</button>
 <div class="seg vseg" id="dirSeg" role="group" aria-label="Which way the table lies in Top down"><button data-d="h" aria-pressed="true">↔ Horizontal</button><button data-d="v" aria-pressed="false">↕ Vertical</button></div></div>
 <div class="stage" id="stage">
-<div class="tablecol"><div class="fig tablefig"><canvas id="tbl" aria-label="Top-down view of a shuffleboard table with simulated puck paths"></canvas></div></div>
+<div class="tablecol"><div class="fig tablefig"><canvas id="tbl" aria-label="Top-down view of a shuffleboard table with simulated puck paths"></canvas></div><div class="sidecol" id="sideCol"></div></div>
 <div class="fig altfig" id="altFig" hidden><canvas id="alt" aria-label="The table seen from another angle, with the same pucks and shot"></canvas></div>
 <div class="fig altfig glfig" id="glFig" hidden><canvas id="gl" tabindex="0" aria-label="The table in 3D. Drag to turn it, pinch to zoom, two fingers to move. With the keyboard: arrow keys turn, plus and minus zoom."></canvas><div id="glMsg">Setting up the 3D table…</div></div>
 <div class="seg vseg" id="camSeg" role="group" aria-label="Where to look from in 3D" hidden><button data-c="shoot">Shooter</button><button data-c="side">Side</button><button data-c="far">Far end</button><button data-c="top">Above</button><button data-c="close">Close</button><button id="camFol" aria-pressed="true" title="The camera goes with your puck during a shot">Follow puck</button></div>
 <p class="note" id="glNote" role="status" hidden></p>
 <div id="flSlot"></div>
+<div id="ySlot"><div id="score" hidden><div class="sc r"><b id="scR"></b><span id="scRl"></span></div><div class="sc b"><b id="scB"></b><span id="scBl"></span></div><p id="scT"></p><button id="scN" class="primary" hidden>Next round</button></div></div>
 <p class="note" id="flTxt" aria-live="polite" hidden></p>
 <p class="note" id="altCap" hidden></p>
 <details id="glMore" hidden><summary>More about the 3D view</summary><p class="note">The same pucks, shots, score and settings as Top down, your calibrations included. With Follow puck on, the camera goes with your puck, and you can still turn it. A double tap or double click looks closer at that spot. Drag pucks, tap to aim, and see the landing cloud, ghost stops and labels in Top down; flick to shoot in Top down or Shooter's eye. The room, the lamps, the height of the rails and how a puck drops into the gutter are chosen for the picture, not measured.</p></details>
@@ -264,7 +280,7 @@ nav .sub{display:none}html[data-view=learn],html[data-view=calibrate]{scroll-pad
 <div class="deck"><div class="bar" id="bar"><div class="seg" aria-label="Shot type" id="shot"><button data-s="0" aria-pressed="true">Straight</button><button data-s="1" aria-pressed="false">Twist ↺</button><button data-s="-1" aria-pressed="false">Twist ↻</button></div><div class="btns"><button id="go" class="primary">Shoot</button><button id="cmp">Compare all three</button></div><div class="btns quiet"><button id="sndBar" aria-pressed="false" title="Sand slide and hit sounds, recorded on a real table. Your choice is remembered">Sound</button><button id="reset" title="Put every setting back to its default">Reset</button></div></div>
 <div class="grp" id="throw"><div class="ctrls">
  <div><label for="v">Release speed <output id="vO"></output></label><input id="v" type="range" min="1" max="2.6" step="0.001" value="1.62"></div>
- <div><label for="y0">Start position <output id="y0O"></output></label><input id="y0" type="range" min="-15" max="15" step="0.1" value="6"></div>
+ <div id="yBox"><label for="y0">Start position <output id="y0O"></output></label><input id="y0" type="range" min="-15" max="15" step="0.1" value="6"></div>
  <div><label for="spin">Spin rate (twist shots) <output id="spinO"></output></label><input id="spin" type="range" min="0.2" max="6" step="0.1" value="1.5"></div>
  <div id="handRow">
  <div id="aimBox"><label>Aim</label><div class="btns"><button id="aimOn" aria-pressed="false" title="Tap a spot on the board and the release speed and line to stop there are worked out">Tap the board to aim</button></div></div>
@@ -394,6 +410,7 @@ nav .sub{display:none}html[data-view=learn],html[data-view=calibrate]{scroll-pad
 </div>
 
 <div data-page="learn" hidden>
+<p class="lgh">Do</p>
 <section class="band" id="techniques"><div class="wrap">
  <h2>Shot techniques, and the physics behind them</h2>
  <p>Pick a shot. It is set up and played on the table in Play, then explained one step at a time. Red pucks are yours, blue ones your opponent's, and your shot has the white ring.</p>
@@ -442,6 +459,7 @@ nav .sub{display:none}html[data-view=learn],html[data-view=calibrate]{scroll-pad
  <details class="more lm"><summary>How it works, and what is an estimate</summary><p class="cap">Each shot is thrown once perfectly, then 60 times with a small release error: your own if you have <a href="#consistency">measured it</a>, otherwise an estimate. After every throw, the throws still to come are played out 16 times. Sand, board curve and calibrations are the ones set in Play.</p><p class="cap">Firm means 10% more speed than it takes to knock the puck off on a full hit, a soft nudge moves it about 10 cm, and a half hit meets it half a puck to one side. These are assumptions about your throw, not measurements.</p><p class="cap">The throws to come use a quicker model and one plain plan for both sides: knock off the best opposing puck when there is a line to it, otherwise lag into the 3 zone. Take the numbers as a guide. A gap of a quarter of a point or less counts as level.</p></details>
 </div></section>
 
+<p class="lgh">Understand</p>
 <section class="band" id="distance"><div class="wrap two">
  <div><h2>Release speed sets distance, squared</h2>
  <p>Your shuffleboard sand is a mix of <b>microscopic silicone beads</b> and <b>crushed nutshell</b>. The round beads roll like tiny ball bearings and let the puck glide. The jagged nutshell grit drags. Together they slow the puck at a roughly constant rate of μg. Stopping distance is <b>v² ÷ 2μg</b>, so distance grows with the square of your release speed.</p>
@@ -582,7 +600,7 @@ nav .sub{display:none}html[data-view=learn],html[data-view=calibrate]{scroll-pad
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="158" data-d="2026-12-23">Build 158 · 23 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="160" data-d="2026-12-23">Build 160 · 23 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -1468,7 +1486,7 @@ const flLean=(x,y)=>{if(!flEye()||!ALTCM)return 0;const a=ALTCM.pj(x,y,0),b=ALTC
 const flFree=e=>{if(!flEye())return grab(e)<0;const[a,b]=flP(e);return!BOARD.some(p=>Math.hypot(p.x-a,p.y-b)<R*1.8)};
 const flZone=e=>{if(!flick||!flViews.includes(VIEW)||flEye()&&!ALTCM||!lastG||flBusy())return false;const[a,b]=flP(e);return a<X0()+FLZ&&Math.abs(b)<WH+GUT+.1&&(GM.on||flFree(e))};
 const FLHINT='Flick to shoot is on: put a finger (or the mouse) on the light patch at your end and flick up the table. The faster you flick, the harder the throw.';
-function flSet(v){flick=v;FL=null;FLH=[];$('flOn').setAttribute('aria-pressed',v);$('flTxt').hidden=!v;$('flTxt').textContent=v?FLHINT:'';$('flLine').textContent='Flick up the table from the light patch';
+function flSet(v){flick=v;sideUI();FL=null;FLH=[];$('flOn').setAttribute('aria-pressed',v);$('flTxt').hidden=!v;$('flTxt').textContent=v?FLHINT:'';$('flLine').textContent='Flick up the table from the light patch';
  document.body.classList.toggle('flick',v);if(v){if(aimMode)$('aimOn').click();ahPickSet(false);if(!flViews.includes(VIEW))setView('top')}drawT()}
 const flShow=()=>flick&&!flBusy()&&(FL||!runs.length||T>=Math.max(...runs.map(r=>r.res.t))),flHeld=()=>({x:Math.max(.03,Math.min(X0(),FL.x)),y:FL.y,c:GM.on?PCOL[GM.turn]:COL[shot]});
 /* the light patch and the arrows as they lie on the board in Shooter's eye */
@@ -1571,7 +1589,7 @@ function gameUI(){
  $('gmNext').hidden=!(on&&GM.roundOver);$('gmNext').textContent=GM.over?'New game':'Next round';
  undoUI();[...$('bdCol').children,...$('bdRnd').children,...$('bdFr').children].forEach(k=>k.disabled=on);[...$('gmTo').children,...$('gmCpu').children].forEach(k=>k.disabled=on);
  const cpuT=on&&!GM.roundOver&&isCpu(GM.turn);$('go').disabled=cpuT;if(typeof mcRender=='function')mcRender();['bdAdd','bdClr','cmp'].forEach(id=>$(id).disabled=on||(id=='bdClr'&&!BOARD.length)||(id=='bdAdd'&&BOARD.length>=BMAX));keepUI();
- if(!on)return;
+ scUI();if(!on)return;
  const sc=`Red ${GM.sc.r}, Blue ${GM.sc.b} (to ${GM.to||15})`,st=GM.roundOver?'':` · ${PNAME[GM.turn]}${cpuT?' (the computer)':''} to throw: ${GM.left[GM.turn]} puck${GM.left[GM.turn]==1?'':'s'} left, ${PNAME[other(GM.turn)]} ${GM.left[other(GM.turn)]}. ${cpuT?'The computer is choosing its shot.':'Choose a shot and press Shoot.'}`;
  $('gameTxt').textContent=`Round ${GM.round} · ${sc}${st}${GM.msg?' '+GM.msg:''}`;
  $('legend').innerHTML=`<span><i style="background:${PCOL.r}"></i>Red</span><span><i style="background:${PCOL.b}"></i>Blue</span>`;
@@ -1837,7 +1855,9 @@ adUI();
    throws. The computer, when it plays Blue, sets up the advisor's pick and throws it with the same release error (an estimate). */
 let MO={to:15,cpu:false,co:true};try{const d=JSON.parse(localStorage.getItem('sb-match'));if(d){MO.to=d.to==21?21:15;MO.cpu=d.cpu===true;MO.co=d.co!==false}}catch(e){}
 const moSave=()=>{try{localStorage.setItem('sb-match',JSON.stringify(MO))}catch(e){}};
-const MC={tok:0,adv:null,cpuGo:false};
+const MC={tok:0,adv:null,cpuGo:false,open:{}};/* open: which folded notes are open, kept from throw to throw */
+/* the pick's reason in one line; adWhy has the physics and the numbers */
+const MCWHY={lag:'The line is easy here. The speed decides whether it scores.',hang:'Worth 4 if it stays on, but it needs the finest speed control in the game.',take:'It takes their puck off and usually leaves yours in play. The line matters more than the speed.',bump:'It moves your own puck up and leaves the new one behind it.',guard:'It scores little by itself, but it makes your best puck harder to hit.'};
 const isCpu=c=>!!(GM.on&&GM.cpu&&c=='b');
 const mcKey=()=>JSON.stringify([GM.round,GM.left,GM.turn,BOARD.map(b=>[b.x.toFixed(4),b.y.toFixed(4),b.c])]);
 const mcSc=(v,c)=>v>0?`${PNAME[c]} +${v}`:v<0?`${PNAME[other(c)]} +${-v}`:'nobody scoring';
@@ -1849,7 +1869,7 @@ function mcBefore(){if(!GM.on||GM.roundOver||GM.over){mcRender();return}
  if(MC.adv&&MC.adv.key==key&&!MC.adv.wait){mcRender();if(isCpu(turn))mcCpu();return}
  MC.adv={key,turn,wait:true};mcRender();
  setTimeout(()=>{if(tok!=MC.tok||!GM.on||mcKey()!=key)return;const A=adRun(turn);
-  MC.adv={key,turn,now:A.now,n:A.seq.length,path:A.C.length?adPath(A,A.C[0],true):'',ham:adHam(A),C:A.C.slice(0,3).map(c=>({name:c.name,desc:c.desc,la:c.la.mean,mean:c.mc.mean,sd:c.mc.sd,aim:c.aim,win:c.mc.win,worse:c.mc.worse,why:adWhy(c)}))};
+  MC.adv={key,turn,now:A.now,n:A.seq.length,path:A.C.length?adPath(A,A.C[0],true):'',ham:adHam(A),C:A.C.slice(0,3).map(c=>({k:c.k,name:c.name,desc:c.desc,la:c.la.mean,mean:c.mc.mean,sd:c.mc.sd,aim:c.aim,win:c.mc.win,worse:c.mc.worse,why:adWhy(c)}))};
   mcRender();if(isCpu(turn))mcCpu()},40)}
 /* the computer: the advisor's pick, with a random release error like a steady player's */
 function mcCpu(){const tok=MC.tok;setTimeout(()=>{if(tok!=MC.tok||!isCpu(GM.turn)||GM.busy||GM.roundOver)return;
@@ -1863,12 +1883,12 @@ function mcAfter(run,t){if(!GM.log)GM.log=[];const a=MC.adv&&!MC.adv.wait&&MC.ad
  const e={rd:GM.round,who:t,cpu:isCpu(t)||!!(GM.cpu&&t=='b'),res,knocked,now0:a?a.now:null,now1,pick:a&&a.C[0]?{name:a.C[0].name,mean:a.C[0].mean,aim:a.C[0].aim,why:a.C[0].why}:null};
  GM.log.push(e);MC.adv=null}
 function mcRevHtml(e){if(!e)return'';const nm=e.cpu?`The computer's throw for ${PNAME[e.who]}`:`${PNAME[e.who]}'s throw`,p=e.pick;
- let s=`<p><b>${nm}:</b> the puck ${e.res}${e.knocked?`, and moved ${e.knocked} puck${e.knocked>1?'s':''} on the board`:''}. As the board stands: ${mcSc(e.now1,e.who)}${e.now0!=null?` (before the throw: ${mcSc(e.now0,e.who)})`:''}.`;
- if(p){const d=e.now1-p.mean;s+=e.cpu?` It played the coach's pick, ${esc(p.name.toLowerCase())}, which averages ${adPtsF(p.mean)} for it; this one came out ${adPts(e.now1)}${e.now1<p.aim?`, short of the ${adPts(p.aim)} it makes as aimed: that is the release error at work`:''}.`
-  :e.now1>=p.aim?` That is as good as the coach's pick, ${esc(p.name.toLowerCase())}, thrown perfectly (${adPts(p.aim)}).`
-  :d>=0?` That beats the ${adPtsF(p.mean)} the coach's pick, ${esc(p.name.toLowerCase())}, averages over its 24 practice throws.`
-  :` The coach's pick was ${esc(p.name.toLowerCase())}, averaging ${adPtsF(p.mean)} over 24 practice throws (${Math.abs(d).toFixed(1)} more than this throw got). Why: ${p.why}`}
- return s+'</p>'}
+ const s=`<p><b>${nm}:</b> the puck ${e.res}${e.knocked?`, and moved ${e.knocked} puck${e.knocked>1?'s':''} on the board`:''}. As the board stands: ${mcSc(e.now1,e.who)}${e.now0!=null?` (before: ${mcSc(e.now0,e.who)})`:''}.</p>`;
+ if(!p)return s;const d=e.now1-p.mean,m=e.cpu?`It played the coach's pick, ${esc(p.name.toLowerCase())}, which averages ${adPtsF(p.mean)} for it; this one came out ${adPts(e.now1)}${e.now1<p.aim?`, short of the ${adPts(p.aim)} it makes as aimed: that is the release error at work`:''}.`
+  :e.now1>=p.aim?`That is as good as the coach's pick, ${esc(p.name.toLowerCase())}, thrown perfectly (${adPts(p.aim)}).`
+  :d>=0?`That beats the ${adPtsF(p.mean)} the coach's pick, ${esc(p.name.toLowerCase())}, averages over its 24 practice throws.`
+  :`The coach's pick was ${esc(p.name.toLowerCase())}, averaging ${adPtsF(p.mean)} over 24 practice throws (${Math.abs(d).toFixed(1)} more than this throw got). Why: ${p.why}`;
+ return s+`<details class="more" data-mc="${e.who}"${MC.open[e.who]?' open':''}><summary>Against the coach's pick</summary><p>${m}</p></details>`}
 function mcRender(){const el=$('mc');if(!el)return;el.hidden=!GM.on;if(!GM.on)return;
  const a=MC.adv,turn=GM.turn,cpu=isCpu(turn),ham=other(GM.first),log=GM.log||[];
  let ad='';
@@ -1876,15 +1896,17 @@ function mcRender(){const el=$('mc');if(!el)return;el.hidden=!GM.on;if(!GM.on)re
  else if(GM.roundOver)ad=`<p><b>End of round ${GM.round}.</b> ${esc(GM.msg||'')} ${GM.last?`${PNAME[GM.last]} scored, so ${PNAME[GM.last]} throws first next round and ${PNAME[other(GM.last)]} gets the hammer, the last throw.`:`Nobody scored, so the other player throws first and the hammer changes hands.`} The hammer matters because the last puck of a round can't be answered: it can knock out the best opposing puck or slip in behind everything, which is why the player who just scored has to give it up.</p>`;
  else if(a&&a.wait)ad=`<p>${cpu?'The computer is weighing its options for Blue…':`Coach: weighing the options for ${PNAME[turn]}…`}</p>`;
  else if(a&&a.C){const b=a.C[0];
-  ad=!b?`<p>Coach: no shot in the sliders' range scores here; a plain lag into the 3 zone is the fallback.</p>`:`<p><b>${cpu?'The computer, for Blue':`Coach, for ${PNAME[turn]}`}:</b> ${GM.left[turn]==1&&turn==ham?'last puck of the round, with the hammer. ':turn==ham?'you have the hammer this round. ':`${PNAME[ham]} has the hammer this round. `}As the board stands: ${mcSc(a.now,turn)}. ${cpu?'It plays':'Best here'}: <b>${esc(b.name)}</b>, averaging ${adPtsF(b.mean)} ±${b.sd.toFixed(1)} right after the throw over 24 practice throws (as aimed ${adPts(b.aim)}; scores for ${PNAME[turn]} ${Math.round(b.win*100)}% of the time, worse than now ${Math.round(b.worse*100)}%).${a.n?` ${a.path}`:''}</p>
-  ${a.C.length>1?`<ol>${a.C.map((c,i)=>`<li>${esc(c.name)}: ${adPtsF(c.la??c.mean)} on average${a.n?' by the end of the round':''}${i==0?' ★':''}</li>`).join('')}</ol>`:''}<p class="cap">${b.why}${a.ham?' '+a.ham:''}</p>
-  ${cpu?'':`<div class="btns"><button id="mcSet">Set up the coach's pick</button></div>`}`}
+  ad=!b?`<p>Coach: no shot in the sliders' range scores here; a plain lag into the 3 zone is the fallback.</p>`:`<p class="mcb"><b>${cpu?'The computer, for Blue':`Coach, for ${PNAME[turn]}`}.</b> ${cpu?'It plays':'Best here'}: <b>${esc(b.name)}</b>.</p><p>${MCWHY[b.k]||''}</p>
+  ${cpu?'':`<div class="btns"><button id="mcSet">Set up the coach's pick</button></div>`}
+  <details class="more" data-mc="ad"${MC.open.ad?' open':''}><summary>The numbers${a.C.length>1?' and the other shots':''}</summary><p>${GM.left[turn]==1&&turn==ham?'Last puck of the round, with the hammer. ':turn==ham?`${PNAME[turn]} has the hammer this round. `:`${PNAME[ham]} has the hammer this round. `}As the board stands: ${mcSc(a.now,turn)}. Over 24 practice throws, ${esc(b.name.toLowerCase())} leaves the board averaging ${adPtsF(b.mean)} ±${b.sd.toFixed(1)}, against ${adPts(b.aim)} thrown perfectly. ${PNAME[turn]} then scores ${Math.round(b.win*100)}% of the time, and is worse off than now ${Math.round(b.worse*100)}%.${a.n?` ${a.path}`:''}</p>
+  ${a.C.length>1?`<ol>${a.C.map((c,i)=>`<li>${esc(c.name)}: ${adPtsF(c.la??c.mean)} on average${a.n?' by the end of the round':''}${i==0?' ★':''}</li>`).join('')}</ol>`:''}<p class="cap">${b.why}${a.ham?' '+a.ham:''}</p></details>`}
  else ad=`<p>${PNAME[turn]} to throw. Coach notes are off.</p>`;
  $('mcAd').innerHTML=ad;/* the last throw's review, and the one before it when that was the other player's in this round (so a person sees their own review after the computer replies) */
  const L1=log[log.length-1],L0=log[log.length-2];$('mcRev').innerHTML=(L0&&L1&&L0.rd==L1.rd&&L0.who!=L1.who?mcRevHtml(L0):'')+mcRevHtml(L1);
  const R=GM.rounds||[],cur=log.filter(e=>e.rd==GM.round);
  $('mcSc').innerHTML=`<div class="scroll"><table><thead><tr><th>Round</th><th>First to throw</th><th class="n">Red</th><th class="n">Blue</th><th class="n">Score</th></tr></thead><tbody>${R.map(r=>`<tr><td>${r.n}</td><td>${PNAME[r.first]}</td><td class="n">${r.got.r||'–'}</td><td class="n">${r.got.b||'–'}</td><td class="n">${r.sc.r} – ${r.sc.b}</td></tr>`).join('')||'<tr><td colspan="5">No rounds finished yet.</td></tr>'}</tbody></table></div>
  ${cur.length?`<p><b>This round's throws</b></p><ol>${cur.map(e=>`<li>${PNAME[e.who]}${e.cpu?' (computer)':''}: ${esc(e.res)}; then ${mcSc(e.now1,e.who)}${e.pick?`. Coach's pick: ${esc(e.pick.name.toLowerCase())} (${adPtsF(e.pick.mean)})`:''}</li>`).join('')}</ol>`:''}`}
+$('mc').addEventListener('toggle',e=>{const k=e.target.dataset.mc;if(k)MC.open[k]=e.target.open},true);
 $('mcAd').onclick=e=>{if(e.target.id=='mcSet'&&AD&&AD.C.length&&GM.on&&AD.me==GM.turn)adSet(0)};
 $('gmTo').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b||GM.on)return;MO.to=+b.dataset.t;moSave();moUI()};
 $('gmCpu').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b||GM.on)return;MO.cpu=b.dataset.c=='1';moSave();moUI()};
@@ -2152,7 +2174,8 @@ function shapeOverlay(x,g,top,bot,l,r){
  const name=isC?'Side-to-side curve':'Lengthwise bow',val=$(isC?'crownO':'sagO').textContent;
  const txt=v==0?`${name}: flat, no push`:`${name}: ${val} · orange = high, blue = low · arrows = downhill push (exaggerated)`;
  x.save();x.font='600 13px "Source Sans 3",sans-serif';x.textBaseline='middle';x.textAlign='left';
- if(PORT){/* upright table: two short lines across the top rail, in screen space */
+ if(PORT&&tc.clientWidth<180){/* beside the close-up there is no room for the text; the close-up carries it */}
+ else if(PORT){/* upright table: two short lines across the top rail, in screen space */
   const d=devicePixelRatio||1,cw=tc.clientWidth;x.setTransform(d,0,0,d,0,0);
   const t1=v==0?`${name}: flat, no push`:`${name}: ${val}`,t2=v==0?'':'orange high · blue low · arrows downhill',h=t2?36:22;
   x.fillStyle=`rgba(255,250,240,${.92*pv.a})`;x.beginPath();x.roundRect(6,4,cw-12,h,6);x.fill();
@@ -2259,6 +2282,16 @@ function sndFrame(list,T){if(!sndOn||!ac()||!SBUF)return;const n=Math.sqrt(list.
   if(v<=.02&&!r.sv[i])return;r.sv[i]=r.sv[i]||sndVoice();sndSet(r.sv[i],v,n)})})}
 $('sndBar').onclick=()=>{setSnd(!sndOn);if(sndOn&&ac())sndP&&sndP.then(()=>clack(.9))};
 setSnd(sndOn);
+/* Top down on a phone, with the table standing: the close-up, the score and the start position go beside it. In the other views, and while flicking (which wants the whole width), they go under the picture */
+var sideOK=false,sideOn=null;
+function sideUI(){if(!sideOK)return;/* in 3D the picture's own buttons and text come first */(VIEW=='3d'?$('glMore'):$('flSlot')).after($('ySlot'));const ph=DIRQ.matches,on=ph&&VIEW=='top'&&DIR!='h'&&!flick;if(on===sideOn)return;sideOn=on;$('stage').classList.toggle('side',on);if(!ph){$('ySlot').append($('score'));return}
+ const zw=$('zoomWrap');if(on){$('sideCol').append(zw,$('score'),$('yBox'))}else{$('lesson').before(zw);$('ySlot').append($('score'),$('yBox'))}}
+/* the score on a phone, where the sentence with it is below the first screen */
+function scUI(){$('score').hidden=!GM.on;if(!GM.on)return;const live=!GM.roundOver&&!GM.over;
+ [['r','scR'],['b','scB']].forEach(([c,id])=>{$(id).textContent=GM.sc[c];$(id+'l').textContent=live?`${PNAME[c]} · ${GM.left[c]} left`:PNAME[c];$(id).parentElement.classList.toggle('on',live&&GM.turn==c)});
+ $('scT').textContent=GM.over?`${PNAME[GM.sc.r>GM.sc.b?'r':'b']} wins the match`:GM.roundOver?`Round ${GM.round} is over`:`${PNAME[GM.turn]}${isCpu(GM.turn)?' (computer)':''} to throw · round ${GM.round}, to ${GM.to||15}`;
+ $('scN').hidden=live;$('scN').textContent=GM.over?'New game':'Next round'}
+$('scN').onclick=()=>$('gmNext').click();
 function setZoom(on){zoomOn=on;$('zoomWrap').hidden=!on;$('zoomSeg').setAttribute('aria-pressed',on)}
 $('zoomSeg').onclick=()=>{setZoom(!zoomOn);drawT()};
 $('bend').onclick=e=>{const b=e.target.closest('button');if(!b)return;rev=b.dataset.r=='1';[...$('bend').children].forEach(k=>k.setAttribute('aria-pressed',k==b));refresh();slowCalc();if(reduce)drawS(performance.now());reshoot()};
@@ -2594,7 +2627,7 @@ try{const v=localStorage.getItem('sb-view');if(VIEWS[v])VIEW=v;if(localStorage.g
 const DIRQ=matchMedia('(max-width:600px)'),dirAuto=()=>DIRQ.matches?'v':'h';let DIR=null;
 try{const v=localStorage.getItem('sb-dir');if(v=='h'||v=='v')DIR=v}catch(e){}
 function dirUI(){const top=VIEW=='top',now=DIR||dirAuto(),st=$('stage');$('dirSeg').hidden=!top;[...$('dirSeg').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==now));
- st.classList.toggle('up',top&&DIR=='v');st.classList.toggle('flat',top&&DIR=='h');tc.parentElement.style.height=''/* paint() measures it afresh */}
+ st.classList.toggle('up',top&&DIR=='v');st.classList.toggle('flat',top&&DIR=='h');tc.parentElement.style.height=''/* paint() measures it afresh */;sideUI()}
 /* picking what the screen would choose anyway hands the choice back to it, so turning a phone still turns the table */
 function setDir(v){DIR=v==dirAuto()?null:v;FL=null;try{DIR?localStorage.setItem('sb-dir',DIR):localStorage.removeItem('sb-dir')}catch(e){}dirUI();vwMore(false);drawT()}
 $('dirSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b)setDir(b.dataset.d)});
@@ -2988,7 +3021,16 @@ function lsStart(k,i=0){if(GM.on){$('out').textContent='End the game first to st
  pageShow('play');$('tbl').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})}
 function lsGo(i){if(!LS)return;LS.i=Math.max(0,Math.min(LS.l.steps.length-1,i));lsRender();const a=LS.l.steps[LS.i].a;if(a&&LS.i>0)a[0][1](LS.d)}
 function lsEnd(){LS=null;$('lesson').hidden=true}
-$('lsGrid').innerHTML=LESSONS.map((l,i)=>`<div class="card light"><h3>${i+1}. ${l.name}</h3><p>${l.blurb}</p><p class="phys">The physics: ${l.phys}</p><div class="btns"><button data-k="${l.k}">Start lesson</button></div></div>`).join('');
+/* a small picture of each shot at the scoring end, pucks drawn larger than true. Faded: where a puck was; ringed: the puck you throw */
+const LPIC=(()=>{const p=(x,y,c,o=1)=>`<circle cx="${x}" cy="${y}" r="4.2" fill="${c=='r'?'#c8202e':'#2a5bd7'}" stroke="#1a120c" stroke-width=".6" opacity="${o}"/><circle cx="${x}" cy="${y}" r="1.7" fill="#cfd4d8" opacity="${o}"/>`,me=(x,y)=>p(x,y,'r')+`<circle cx="${x}" cy="${y}" r="5.4" fill="none" stroke="#fff" stroke-width="1.5"/>`,
+ w=(d,c='#1a120c')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="3 2"/>`,h=(x,y,a,c)=>`<path d="M-4 -3L1 0L-4 3" transform="translate(${x} ${y}) rotate(${a})" fill="none" stroke="${c}" stroke-width="1.7"/>`,B='#2a5bd7',D='#1a120c',Q='#c8202e';
+ const S={lag:w('M0 19H61')+me(67.5,19),hanger:w('M0 19H68')+me(75,19),
+  stick:w('M0 19H60')+p(68,19,'b',.35)+w('M73 19H84',B)+h(87,19,0,B)+me(65,19),
+  cut:w('M0 21H45')+p(52,17,'b',.35)+w('M55 14L65 4',B)+h(67,2.5,-45,B)+w('M48 23L60 31')+me(63,33),
+  bump:w('M0 19H41')+p(53,19,'r',.35)+w('M57 19H62',Q)+p(68,19,'r')+me(46,19),
+  around:p(36,17,'b')+w('M0 34C24 32 46 28 61 20')+me(67,18)};
+ return k=>`<svg class="lpic" viewBox="0 0 90 38" aria-hidden="true"><rect width="90" height="38" fill="#8d7a63"/><rect width="75" height="38" fill="#efd3a4"/><path d="M30 0V38M45 0V38M60 0V38" stroke="#1a120c" stroke-width=".7"/><g font-size="13" font-weight="900" text-anchor="middle" opacity=".3">${[1,2,3].map(n=>`<text x="${22.5+15*n}" y="35.5" style="fill:#1a120c">${n}</text>`).join('')}</g>${S[k]||''}</svg>`})();
+$('lsGrid').innerHTML=LESSONS.map((l,i)=>`<div class="card light pic">${LPIC(l.k)}<h3>${i+1}. ${l.name}</h3><p>${l.blurb}</p><p class="phys">The physics: ${l.phys}</p><div class="btns"><button data-k="${l.k}">Start lesson</button></div></div>`).join('');
 $('lsGrid').onclick=e=>{const b=e.target.closest('button[data-k]');if(b)lsStart(b.dataset.k)};
 $('lsA').onclick=e=>{const b=e.target.closest('button[data-j]');if(b&&LS)LS.l.steps[LS.i].a[+b.dataset.j][1](LS.d)};
 $('lsPrev').onclick=()=>lsGo(LS.i-1);
@@ -3111,16 +3153,16 @@ function cgDefaults(){$('sand').value='mf';try{localStorage.removeItem('sb-mu')}
  refresh();slowCalc();reshoot();save();cgRender();$('cgOut').textContent='Back to the estimates: medium-fast sand (μ 0.045) and a bounce of 0.90. Your entries are kept, so "Use my numbers" brings yours back.'}
 function cgRender(){const k=CGS[CG.i][0];$('cgProg').innerHTML=cgProg();
  $('cgNav').innerHTML=CGS.map(([id,n],j)=>`<button data-i="${j}" role="tab" aria-pressed="${j==CG.i}" aria-selected="${j==CG.i}">${n}</button>`).join('');
- $('cgBody').innerHTML=k=='start'?`<h3>What you need, and why these two</h3>
- <p>Two pucks, a tape measure, this page on your phone (it has its own stopwatch) and a pencil or a strip of tape for marks. Sand the board the way you play on it.</p>
- <p><b>The quick version, about 10 minutes:</b></p>
- <ol><li><b>Sand:</b> three straight, spinless lags down the middle at different speeds. Tap Start as each leaves your hand and Stop when it stops, then measure how far it slid.</li>
- <li><b>Bounce:</b> three full, spinless hits on a puck sitting on the centre line. Measure how far the target slid and how far your puck crept past the mark, to the millimetre.</li>
+ $('cgBody').innerHTML=k=='start'?`<h3>What you need</h3>
+ <ul><li>Two pucks and a tape measure</li><li>Tape or a pencil for marks</li><li>This page on your phone: it has a stopwatch</li></ul>
+ <h3>What you do</h3>
+ <ol><li><b>Sand:</b> three straight lags, no spin. Time each one and measure how far it slid.</li>
+ <li><b>Bounce:</b> three full hits, no spin. Measure how far each puck went.</li>
  <li><b>Results:</b> press Use my numbers.</li></ol>
- <p>The ticks above the steps follow your progress. Five of each is better: the guide averages them and leaves out a fumbled one.</p>
+ <details class="more lm"><summary>Why these two, and how exact it gets</summary><p>Sand the board the way you play on it. Five throws of each is better than three: the guide averages them and leaves out a fumbled one.</p>
  <p><b>Sand friction</b> sets how far every shot slides: a lag stops at v² ÷ 2μg, so 8% off on μ is 8% off on the slide, about 25 cm on a lag. It is the estimate that moves a shot most, and the ghost stops under the table rank it first on almost every lag. You measure it by timing a few straight throws.</p>
  <p><b>Bounce</b> (restitution) sets how a hit shares speed: how hard the target goes and how far your puck creeps on. Hit-and-stick shots live on that creep. You measure it from a few full hits, with no stopwatch: the ratio of the two distances is enough.</p>
- <p class="cap">The table, pucks and zones are already measured ${TC}: a 335 × 38 cm playfield, 53 mm pucks of 280 g, 23 mm tall, and 15 cm zones. Grip between pucks and spin bend have their own calibrations further down; the results step links them.</p>`
+ <p class="cap">The table, pucks and zones are already measured ${TC}: a 335 × 38 cm playfield, 53 mm pucks of 280 g, 23 mm tall, and 15 cm zones. Grip between pucks and spin bend have their own calibrations further down; the results step links them.</p></details>`
  :k=='sand'?cgSandBody():k=='bounce'?cgBncBody():cgResBody();
  $('cgPrev').disabled=CG.i==0;$('cgNext').disabled=CG.i==CGS.length-1;$('cgNext').textContent=CG.i==CGS.length-2?'See the results ▸':'Next ▸'}
 function cgGo(i){CG.i=Math.max(0,Math.min(CGS.length-1,i));cgSave();cgRender()}
@@ -3295,24 +3337,46 @@ function lgBack(){const b=LG.b||{},c=lgCur();if(b.mu&&$('sand').value=='my'&&Mat
  if(b.crown&&Math.abs(b.crown.to-c.crown)<.026)lgSet('crown',b.crown.from);if(b.beta&&Math.abs(b.beta.to-c.beta)<.006)lgSet('beta',b.beta.from);LG.b=null;lgMsg='The settings from before are back. Your shots are kept.';lgDone()}
 const lgIn=(id,lab,step,ph='')=>`<label>${lab}<input data-f="${id}" type="number" inputmode="decimal" min="0" step="${step}" value="${esc(LG.f[id])}"${ph?` placeholder="${ph}"`:''}></label>`;
 const LGW={t0:0};
-function lgForm(){const f=LG.f;return`<h3>Log a shot</h3><p>Any straight or twist shot that hit nothing and stopped on the board. Measure to the <b>centre</b> of the puck. Left is as you see it from your end.</p>
+function lgForm(){const f=LG.f;return`<h3>Log a shot</h3><p>Any straight or twist shot that hit nothing and stopped on the board. Measure to the <b>centre</b> of the puck, with left as you see it from your end.</p>
  <div class="seg" id="lgS" role="group" aria-label="Shot type">${[0,1,-1].map(s=>`<button data-s="${s}" aria-pressed="${f.s==s}">${LGN[s]}</button>`).join('')}</div>
- <div class="lgf">${lgIn('y','Started from the left edge, cm (19 is the middle)',.5)}${lgIn('rel','Let go, cm from your end',1)}${lgIn('x','Stopped, cm from the far end',.5)}${lgIn('w','Stopped, cm from the left edge',.5)}${lgIn('t','Slide time, s (optional)',.01,'no time')}
+ <p id="lgWhere"><b>Where did it stop?</b> Tap the board, then drag the puck or correct the numbers.</p><div id="lgPic"></div>
+ <div class="lgf">${lgIn('x','From the far end, cm',.5)}${lgIn('w','From the left edge, cm',.5)}${lgIn('t','Slide time, s (optional)',.01,'no time')}
  <button id="lgSw" class="${LGW.t0?'run':''}">${LGW.t0?'■ Stop as it stops':'▶ Time it: tap as you let go'}</button></div>
- <label class="lgc"><input type="checkbox" data-f="an"${f.an?' checked':''}> I angled it across the board on purpose</label>
+ <details class="more lm" id="lgFrom"><summary>Thrown from: <span id="lgFromT"></span></summary><div class="lgf">${lgIn('y','From the left edge, cm (19 is the middle)',.5)}${lgIn('rel','Let go, cm from your end',1)}</div>
+ <label class="lgc"><input type="checkbox" data-f="an"${f.an?' checked':''}> I angled it across the board on purpose</label></details>
  <div class="btns"><button id="lgAdd" class="primary">Add this shot</button></div><p class="cap" id="lgOut" aria-live="polite">${lgMsg}</p>`}
 function lgList(F){if(!F.n)return lgOld?'<div class="btns"><button id="lgUndo">Put the shots back</button></div>':'';
  const row=i=>{const q=F.A[i],P=F.P[i];return`<tr><td>${i+1}. ${LGN[q.s]}<small>${lgDate(LG.r[i].d)}</small></td><td>${q.t?lgFS(q.x-P.tx):'not timed'}</td><td>${q.an?'angled':lgLR(q.y-P.y)}</td><td><button data-del="${i}" aria-label="Remove shot ${i+1}">✕</button></td></tr>`};
- return`<details class="more lm"><summary>All ${F.n} shot${F.n==1?'':'s'}</summary><table class="cgt"><thead><tr><th>Shot</th><th>Distance</th><th>Line</th><th></th></tr></thead><tbody>${F.A.map((_,i)=>row(F.n-1-i)).join('')}</tbody></table>
+ return`<details class="more lm" id="lgAll"><summary>All ${F.n} shot${F.n==1?'':'s'}</summary><table class="cgt"><thead><tr><th>Shot</th><th>Distance</th><th>Line</th><th></th></tr></thead><tbody>${F.A.map((_,i)=>row(F.n-1-i)).join('')}</tbody></table>
  <p class="cap">Measured against the simulator as it is set now. The newest ${LGMAX} shots are kept; the sand uses the latest ${LGT} timed ones, so it follows your sand as it changes.</p><div class="btns"><button id="lgClr">Clear the log</button>${lgOld?'<button id="lgUndo">Put the shots back</button>':''}</div></details>`}
-function lgRender(){const F=lgFit(),op=!!$('lgBody').querySelector('details[open]');
+/* the board to tap: the last 70 cm or so, with the puck where the numbers say. One canvas is kept and put back each time the form is written afresh */
+const lgBox=document.createElement('div');lgBox.className='fig stfig lgfig';lgBox.innerHTML='<canvas id="lgc" tabindex="0" aria-label="The scoring end of the board: tap where the puck stopped. With the keyboard: Enter puts a puck down, arrows move it half a centimetre."></canvas>';
+let lgG=null,lgD=null;
+const lgAt=()=>{const x=cgNum(LG.f.x),w=cgNum(LG.f.w),W=2*WH*IN;return x>=0&&w>=0&&w<=W?{x:L-x/IN,y:WH-w/IN}:null};
+function lgDraw(){const c=lgBox.firstChild;if(!c.clientWidth)return;const s=lgAt(),k=[BOARD,GM,runs,T,drag,PORT,lastG,LBL],p={...pv};
+ BOARD=s?[{...s,c:'r'}]:[];GM={on:false};runs=[];T=0;drag=null;pv.a=0;pv.res=null;pv.tgt=null;
+ try{paint(c,1);lgG={...lastG,PORT}}finally{[BOARD,GM,runs,T,drag,PORT,lastG,LBL]=k;Object.assign(pv,p)}}
+function lgFromUI(){const f=LG.f;$('lgFromT').textContent=`${f.y=='19'?'the middle':`${f.y||'?'} cm from the left`}, let go at ${f.rel||'?'} cm${f.an?', angled':''}`}
+/* a spot on the board, in the simulator's metres, into the two numbers, to the nearest half centimetre */
+function lgPut(x,y){const h=v=>String(Math.round(v*IN*2)/2),lim=(v,a,b)=>Math.max(a,Math.min(b,v));LG.f.x=h(lim(L-x,0,3));LG.f.w=h(lim(WH-y,0,2*WH));['x','w'].forEach(k=>$('lgBody').querySelector(`[data-f=${k}]`).value=LG.f[k]);lgDraw()}
+{const c=lgBox.firstChild,pos=e=>{const b=c.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top,{g,PORT:P}=lgG,[X,Y,h]=P?[b.height-my,mx,b.width]:[mx,my,b.height];return[(X-g.ox-g.rail)/g.sx-.13,(h/2-Y)/g.sy]},
+ near=e=>{const s=lgG&&lgAt();if(!s)return false;const[x,y]=pos(e);return Math.hypot(s.x-x,s.y-y)<Math.max(lgG.pr*1.5,24)/lgG.g.sx},on=([x,y])=>x<=L+.02&&Math.abs(y)<=WH+.01;
+ /* a touch on the puck drags it; anywhere else the page still scrolls, and a tap puts the puck there */
+ c.addEventListener('touchstart',e=>{if(e.touches.length==1&&near(e.touches[0]))e.preventDefault()},{passive:false});
+ c.addEventListener('pointerdown',e=>{if(e.button||!lgG)return;const s=lgAt(),p=pos(e);lgD={x:e.clientX,y:e.clientY,mv:false,o:near(e)?[s.x-p[0],s.y-p[1]]:null,f:{...LG.f}};if(lgD.o)try{c.setPointerCapture(e.pointerId)}catch(q){}});
+ c.addEventListener('pointermove',e=>{const d=lgD;if(!d||!d.mv&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return;d.mv=true;if(d.o){const p=pos(e);lgPut(p[0]+d.o[0],p[1]+d.o[1])}});
+ c.addEventListener('pointerup',e=>{const d=lgD;lgD=null;if(!d)return;if(!d.mv&&!d.o){const p=pos(e);if(on(p))lgPut(...p)}lgSave()});
+ c.addEventListener('pointercancel',()=>{const d=lgD;lgD=null;if(d&&d.o&&d.mv)lgPut(L-cgNum(d.f.x)/IN,WH-cgNum(d.f.w)/IN)});
+ c.addEventListener('keydown',e=>{const s=lgAt(),P=lgG&&lgG.PORT,k=e.key;if(k=='Enter'&&!s)lgPut(L-1.5*Z,0);else{const d=s&&{ArrowUp:P?[1,0]:[0,1],ArrowDown:P?[-1,0]:[0,-1],ArrowLeft:P?[0,1]:[-1,0],ArrowRight:P?[0,-1]:[1,0]}[k];if(!d)return;lgPut(s.x+d[0]*.005,s.y+d[1]*.005)}lgSave();e.preventDefault()});
+ new ResizeObserver(lgDraw).observe(c);if(document.fonts)document.fonts.ready.then(lgDraw)}
+function lgRender(){const F=lgFit(),op=['lgAll','lgFrom'].filter(i=>$(i)&&$(i).open);
  $('lgBody').innerHTML=`<div class="lg2"><div>${lgForm()}</div><div aria-live="polite">${F.n?`<h3>Your last shot</h3>${lgLast(F)}`:`<h3>What it does</h3><p>It replays each real shot in the simulator and shows how far apart they are. After a few shots it can say which estimate is behind the misses: the sand, the board's curve, the spin bend, or your own release.</p><p class="cap">Works before you calibrate anything. Time the slide when you can: that is what shows how hard you threw. For hits, use <a href="#calBounce">the bounce step</a> and <a href="#calGrip">the grip card</a>.</p>`}</div></div>${F.n?`<div class="lgw">${lgVerdict(F)}</div>`:''}${lgList(F)}`;
- if(op){const d=$('lgBody').querySelector('details');if(d)d.open=true}}
+ $('lgPic').append(lgBox);op.forEach(i=>{if($(i))$(i).open=true});lgFromUI();lgDraw()}
 function lgAdd(){const q={...LG.f,sp:+$('spin').value,d:Date.now()},r=lgRow(q);if(r.err){lgMsg='';$('lgOut').innerHTML=`<span class="cgbad">Check: ${r.err}.</span>`;return false}
  const P=lgPred(r);q.m={x:r.t?+(r.x-P.tx).toFixed(4):null,y:r.an?null:+(r.y-P.y).toFixed(4)};LG.r.push(q);LG.r=LG.r.slice(-LGMAX);lgOld=null;Object.assign(LG.f,{t:'',x:'',w:''});lgMsg=`Shot ${LG.r.length} added.`;lgSave();lgRender();return true}
 function lgPress(){if(!LGW.t0){LGW.t0=performance.now();$('lgSw').textContent='■ Stop as it stops';$('lgSw').classList.add('run')}
  else{const t=((performance.now()-LGW.t0)/1000).toFixed(2);LGW.t0=0;LG.f.t=t;lgSave();$('lgBody').querySelector('[data-f=t]').value=t;$('lgSw').textContent='▶ Time it: tap as you let go';$('lgSw').classList.remove('run')}}
-$('lgBody').addEventListener('input',e=>{const k=e.target.dataset.f;if(!k)return;LG.f[k]=k=='an'?e.target.checked:e.target.value;lgSave()});
+$('lgBody').addEventListener('input',e=>{const k=e.target.dataset.f;if(!k)return;LG.f[k]=k=='an'?e.target.checked:e.target.value;lgSave();lgFromUI();lgDraw()});
 /* like the guide's stopwatch, this one reacts as the finger lands; Enter or Space comes as a click with no pointer */
 $('lgBody').addEventListener('pointerdown',e=>{if(e.target.id=='lgSw'&&e.button==0){e.preventDefault();lgPress()}});
 $('lgBody').addEventListener('click',e=>{const t=e.target,b=t.closest('button');if(!b)return;
@@ -3820,14 +3884,14 @@ if(AP.host||APPURL){
   if(AP.app&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
  ui()}
 /* on a phone the release speed, shot type and Shoot move into the dock, and the close-up moves up under the result; on a wider screen they go back */
-{const mq=matchMedia('(max-width:600px)'),mv=[[$('v').parentElement,()=>$('dockV')],[$('shot'),()=>$('dockRow')],[$('go'),()=>$('dockRow')],[$('flBox'),()=>$('flSlot')],[$('aimBox'),()=>$('flSlot')]].map(([el,to])=>{const a=document.createComment('');el.before(a);return{el,to,a}}),
+{const mq=matchMedia('(max-width:600px)'),mv=[[$('v').parentElement,()=>$('dockV')],[$('shot'),()=>$('dockRow')],[$('go'),()=>$('dockRow')],[$('flBox'),()=>$('flSlot')],[$('aimBox'),()=>$('flSlot')],[$('yBox'),()=>$('ySlot')]].map(([el,to])=>{const a=document.createComment('');el.before(a);return{el,to,a}}),
   zw=$('zoomWrap'),za=document.createComment('');zw.before(za);
- const place=()=>{mv.forEach(({el,to,a})=>mq.matches?to().append(el):a.after(el));mq.matches?$('lesson').before(zw):za.after(zw)};
+ const place=()=>{mv.forEach(({el,to,a})=>mq.matches?to().append(el):a.after(el));mq.matches?$('lesson').before(zw):za.after(zw);sideOn=null;sideUI()};sideOK=true;
  mq.addEventListener('change',place);place()}
 /* the bar at the bottom of a phone repeats the last result in one short line, so it shows without scrolling; other messages show their first sentence */
 {const res=$('resLine'),short=()=>{const t=$('out').textContent;if(!t)return runs.length?'Sliding…':'Set the speed, then Shoot';
   if(!runs.length||!runs.every(r=>T>=r.res.t)||/^(Aim|That spot|Strategy|The computer|Tap a|End the)/.test(t))return t.split(/\.(?=\s|$)/)[0];
-  const NM={0:'Straight',1:'↺',[-1]:'↻'},z=r=>zone(r.res);
+  const NM={0:'Straight',1:'↺',[-1]:'↻'},z=r=>zone(r.res).replace('short of the 1 line (removed)','Short, removed');/* one line, so the bar keeps its height */
   if(runs.length>1)return runs.map(r=>`${r.name||NM[r.s]}: ${z(r)}`).join(' · ');
   const r=runs[0];if(r.res.end!='stop')return z(r);const y=Math.abs(r.res.y*IN);return`${z(r)} · ${((L-r.res.x)*IN).toFixed(1)} cm from the end · ${y<.05?'on centre':y.toFixed(1)+(r.res.y>0?' left':' right')}`};
  const upd=()=>{const t=short();if(res.textContent!=t)res.textContent=t;$('legend').classList.toggle('one',$('legend').children.length==1)};
