@@ -17,7 +17,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#16100b);--ink:light-dark(#1f150e,#f2e8db);--muted:light-dark(#6a5848,#bba995);--rule:light-dark(#e7ddd1,#3a2c21);--panel:light-dark(#faf5ef,#1f1710);--walnut:#4d1a10;--maple:#efd3a4;--red:#c8202e;--blue:#2a5bd7;--cream:#f4e6cf}
 :root{--redT:light-dark(#c8202e,#ff7b76);--blueT:light-dark(#2a5bd7,#8fb0ff)}/* red and blue for text and thin lines on the page background, light enough to read in dark mode */
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:60px}html[data-view=learn],html[data-view=calibrate]{scroll-padding-top:104px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .4em}
@@ -241,7 +241,7 @@ nav .sub{display:none}html[data-view=learn],html[data-view=calibrate]{scroll-pad
 #scT{grid-column:1/-1;margin:0;text-align:center;font-size:14px;line-height:20px;color:var(--maple)}#scN{grid-column:1/-1}
 /* Learn in two groups, and no second title under a row that already has one */
 [data-page=learn] h2:not(.acch){display:none}.lgh{display:block;margin:0;padding:18px max(5vw,16px) 6px;font:600 14px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--redT);border-bottom:1px solid var(--rule);max-width:none}
-.lgrid .card .lpic{grid-column:1;grid-row:1;width:92px}.lgrid .card.pic{grid-template-columns:92px minmax(0,1fr) auto}.lgrid .card.pic>h3{grid-column:2}.lgrid .card.pic>.btns{grid-column:3}
+.lgrid .card .lpic{grid-column:1;grid-row:1;width:92px}.lgrid .card.pic{grid-template-columns:92px minmax(0,1fr) auto}.lgrid .card.pic>h3{grid-column:2}.lgrid .card.pic>.btns{grid-column:3}@media(max-width:480px){.lgrid .btns .lw{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .lgrid{gap:10px}.lgrid .card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px}.lgrid .card>*{grid-column:1/-1;margin:0}.lgrid .card>h3{grid-column:1}.lgrid .card>.btns{grid-column:2;grid-row:1}
 }
 /* the Game tab: a menu, then the 3D table over the whole screen with only the score, one line of text and the way back */
@@ -253,14 +253,14 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 #gBack,#gSet{pointer-events:auto;position:absolute;left:12px;width:46px;height:46px;padding:0;border-radius:50%;border:0;background:#0009;color:#fff;font-size:22px;line-height:1}#gSet{left:auto;right:12px}:is(#gBack,#gSet):hover{background:#000c}@media(max-width:385px){#gTop #score:not([hidden]){gap:5px}#gTop .sc{padding:2px 8px!important;gap:5px!important;font-size:14px!important}}
 #gTop #score:not([hidden]){display:flex!important;gap:8px}#gTop .sc{display:flex;align-items:center;gap:7px;min-height:46px;padding:2px 14px;border-radius:23px;border:2px solid transparent;color:#fff;font-size:15px}#gTop .sc b{font:600 26px/1 Oswald,sans-serif;flex:none}#gTop .sc i{display:block;font:400 11px/1 "Source Sans 3",sans-serif;letter-spacing:2px;margin-top:3px}#gTop .sc span{line-height:1.15}#gTop .sc.r{background:#a81f2d}#gTop .sc.b{background:#2347a8}#gTop .sc.g0{background:#000a}#gTop .sc.on{border-color:#fff}
 #gTop #scT{position:absolute;left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));margin:0 auto;width:fit-content;max-width:min(92%,560px);padding:9px 16px;border-radius:14px;background:#000a;color:#fff;font-size:17px;line-height:1.35;text-align:center}#gTop #scT:empty{display:none}#gTop #scN:not([hidden]){pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));min-width:200px;min-height:52px;font-size:19px}#gTop #score:has(#scN:not([hidden])) #scT{bottom:calc(84px + env(safe-area-inset-bottom))}
-.gsp{pointer-events:auto;position:absolute;bottom:calc(104px + env(safe-area-inset-bottom));width:60px;height:60px;padding:0;border-radius:50%;border:2px solid transparent;background:#000a;color:#fff;font-size:26px;line-height:1;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.gsp:hover{background:#000c}#gSpL{left:max(12px,calc(50% - 330px))}#gSpR{right:max(12px,calc(50% - 330px))}.gsp small{display:block;font:600 12px/1 "Source Sans 3",sans-serif;margin-top:3px}.gsp.on{background:#a81f2a;border-color:#fff}
-@media(orientation:landscape){#gTop{justify-content:flex-start;padding-left:70px}}/* clear of the far end of the table */
+.gsp{pointer-events:auto;position:absolute;bottom:calc(104px + env(safe-area-inset-bottom));width:60px;height:60px;padding:0;border-radius:50%;border:2px solid transparent;background:#000a;color:#fff;font-size:26px;line-height:1;touch-action:manipulation}.gsp:hover{background:#000c}#gSpL{left:max(12px,calc(50% - 330px))}#gSpR{right:max(12px,calc(50% - 330px))}.gsp small{display:block;font:600 12px/1 "Source Sans 3",sans-serif;margin-top:3px}.gsp.on{background:#a81f2a;border-color:#fff}
+@media(orientation:landscape){#gTop{justify-content:flex-start;padding-left:70px}}@media(orientation:landscape) and (max-height:520px){#gTop #scT{right:auto;max-width:28%;text-align:left}.gsp{bottom:calc(50% - 40px)}}/* clear of the far end of the table */
 #gHome h2{color:#fff;margin:4px 0 14px}.gcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gc{background:#00000030;border:1px solid #ffffff24;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start}.gc h3{margin:0 0 4px;font-size:22px;color:#fff}.gc p{margin:0 0 12px;font-size:16px;line-height:1.35;color:#e3cfb2}.gc .gb{color:var(--maple);font-weight:600;margin:10px 0 0;font-size:15px}button.gc{text-align:left;font:inherit;color:inherit;cursor:pointer}button.gc:hover{background:#00000055;border-color:#ffffff55}button.gc h3::after{content:' ›';color:var(--maple)}button.gc p{margin:0}button.gc .gb{margin-top:4px}.gc .seg{margin-bottom:12px;gap:6px}.gc>.ghh{width:100%;margin:0 0 8px}.gc>.ghh h3{margin:0}.gc .seg.sm{margin:0;width:auto!important;gap:4px}.gc .seg.sm button{min-height:36px;padding:3px 10px;font-size:14px;flex:none}.gc .seg button{padding:6px 12px;min-height:42px}.gc>.primary{width:100%;margin-top:auto}
 .glv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}.glv button{padding:4px 2px;min-height:52px;font:600 20px/1.1 Oswald,sans-serif}.glv small{display:block;font:400 13px/1.2 "Source Sans 3",sans-serif;color:var(--maple)}.glv button.primary small{color:#fff}
 .ghh{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}.ghh button{min-height:40px;padding:4px 12px}#gHome .ghh h2{margin:0}
 #gOpt{width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;padding:16px 18px;border:1px solid #ffffff30;border-radius:16px;background:#3a150f;color:#fff}#gOpt::backdrop{background:#0008}#gOpt h3{margin:0 0 10px;font-size:24px;color:#fff}.go{margin-bottom:14px}.go b,.go label{display:block;margin-bottom:6px;font:600 16px/1.3 "Source Sans 3",sans-serif;color:#fff}.go output{color:#e3cfb2;font-weight:400}.go .seg{display:flex;flex-wrap:wrap;gap:6px}.go .seg button{flex:1 1 auto;padding:6px 4px;min-height:42px;font-size:15px}.go input{width:100%;margin:0}#gOpt p{margin:0 0 12px;font-size:15px;line-height:1.35;color:#e3cfb2}.gsw{display:flex;gap:6px;margin:4px 0 14px}.gsw button{flex:1 1 auto;padding:6px 4px;min-height:42px;font-size:15px}.gsw button::before{content:'○ '}.gsw button[aria-pressed=true]::before{content:'✓ '}.gob{display:flex;gap:10px}.gob button{flex:1;min-height:46px}
 #gCont{width:100%;margin-bottom:12px;font-size:18px}
-@media(max-width:600px){.gc{padding:12px}.gc.w{grid-column:1/-1}.gc .seg{width:100%;flex-wrap:nowrap}.gc .seg button{flex:1 1 auto;padding:6px 4px;font-size:15px}html[data-view=game] .hero{padding-bottom:16px}}
+@media(min-width:601px){.gcs{grid-template-columns:repeat(6,minmax(0,1fr))}.gc{grid-column:span 2}div.gc{grid-column:span 3}}@media(max-width:600px){.gc{padding:12px}.gc.w{grid-column:1/-1}.gc .seg{width:100%;flex-wrap:nowrap}.gc .seg button{flex:1 1 auto;padding:6px 4px;font-size:15px}html[data-view=game] .hero{padding-bottom:16px}}
 </style></head><body>
 
 <nav class="top" id="nav" aria-label="Parts of the page"><div class="vtabs" id="vtabs"><button data-pv="play" aria-current="page">Play</button><button data-pv="game">Game</button><button data-pv="learn">Learn</button><button data-pv="calibrate">Calibrate</button></div>
@@ -627,7 +627,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="176" data-d="2026-12-26">Build 176 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="178" data-d="2026-12-26">Build 178 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -2385,12 +2385,12 @@ function svgAxis(W,H,m,xs,ys,xt,yt,xl,yl){
 }
 const dc=$('dchart');
 function drawD(){
- const W=dc.clientWidth,H=dc.clientHeight;if(!W)return;const m={l:44,r:W<520?60:100,t:24,b:44};
+ const W=dc.clientWidth,H=dc.clientHeight;if(!W)return;const m={l:44,r:W<520?68:100,t:24,b:44};
  const xs=v=>m.l+(v-1)/1.6*(W-m.l-m.r),ys=d=>H-m.b-d/9*(H-m.t-m.b),cur=$('sand').value,v=+$('v').value;
  let h=svgAxis(W,H,m,xs,ys,[1,1.4,1.8,2.2,2.6],[0,3,6,9],'release speed, m/s','distance, m');
- const need=(L-X0())*FT;h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${ys(need)}" y2="${ys(need)}" style="stroke:var(--redT)" stroke-dasharray="5 4"/><text x="${m.l+6}" y="${ys(need)-6}" font-size="14">far end of the table</text>`;
+ const need=(L-X0())*FT;h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${ys(need)}" y2="${ys(need)}" style="stroke:var(--redT)" stroke-dasharray="5 4"/><text x="${W-m.r}" y="${ys(need)+17}" text-anchor="end" font-size="14">far end${W<520?'':' of the table'}</text>`;
  Object.entries(SAND).filter(([k,v])=>v&&(k!='my'||k==cur)).forEach(([k,[mu,n]])=>{const d=u=>(u/FT)**2/(2*mu*G)*FT;let p='';for(let u=1;u<=2.6001;u+=.02)p+=(p?'L':'M')+xs(u).toFixed(1)+' '+ys(d(u)).toFixed(1);
-  const on=k==cur;h+=`<path d="${p}" fill="none" style="stroke:${on?'var(--redT)':'currentColor'}" stroke-width="${on?3.5:1.5}" opacity="${on?1:.35}"/><text x="${W-m.r+6}" y="${ys(d(2.6))+5}" font-size="14" ${on?'font-weight="700"':'opacity=".7"'}>${k=='my'?'':W<520?n.split('-')[0]:n}</text>`});
+  const on=k==cur;h+=`<path d="${p}" fill="none" style="stroke:${on?'var(--redT)':'currentColor'}" stroke-width="${on?3.5:1.5}" opacity="${on?1:.35}"/><text x="${W-m.r+6}" y="${ys(d(2.6))+5}" font-size="14" ${on?'font-weight="700"':'opacity=".7"'}>${k=='my'?'':W<520?n.replace('Medium-','Med-'):n}</text>`});
  const mu=SAND[cur][0],d=u=>(u/FT)**2/(2*mu*G)*FT;
  [[v,'var(--blueT)'],[Math.min(2.6,v*1.1),'var(--redT)']].forEach(([u,c])=>{h+=`<line x1="${xs(u)}" x2="${xs(u)}" y1="${ys(0)}" y2="${ys(d(u))}" style="stroke:${c}" opacity=".5"/><circle cx="${xs(u)}" cy="${ys(d(u))}" r="6" style="fill:${c};stroke:var(--bg)" stroke-width="2"/>`});
  dc.innerHTML=h;
@@ -3079,7 +3079,7 @@ const LPIC=(()=>{const p=(x,y,c,o=1)=>`<circle cx="${x}" cy="${y}" r="4.2" fill=
   bump:w('M0 19H41')+p(53,19,'r',.35)+w('M57 19H62',Q)+p(68,19,'r')+me(46,19),
   around:p(36,17,'b')+w('M0 34C24 32 46 28 61 20')+me(67,18)};
  return k=>`<svg class="lpic" viewBox="0 0 90 38" aria-hidden="true"><rect width="90" height="38" fill="#8d7a63"/><rect width="75" height="38" fill="#efd3a4"/><path d="M30 0V38M45 0V38M60 0V38" stroke="#1a120c" stroke-width=".7"/><g font-size="13" font-weight="900" text-anchor="middle" opacity=".3">${[1,2,3].map(n=>`<text x="${22.5+15*n}" y="35.5" style="fill:#1a120c">${n}</text>`).join('')}</g>${S[k]||''}</svg>`})();
-$('lsGrid').innerHTML=LESSONS.map((l,i)=>`<div class="card light pic">${LPIC(l.k)}<h3>${i+1}. ${l.name}</h3><p>${l.blurb}</p><p class="phys">The physics: ${l.phys}</p><div class="btns"><button data-k="${l.k}">Start lesson</button></div></div>`).join('');
+$('lsGrid').innerHTML=LESSONS.map((l,i)=>`<div class="card light pic">${LPIC(l.k)}<h3>${i+1}. ${l.name}</h3><p>${l.blurb}</p><p class="phys">The physics: ${l.phys}</p><div class="btns"><button data-k="${l.k}">Start<span class="lw"> lesson</span></button></div></div>`).join('');
 $('lsGrid').onclick=e=>{const b=e.target.closest('button[data-k]');if(b)lsStart(b.dataset.k)};
 $('lsA').onclick=e=>{const b=e.target.closest('button[data-j]');if(b&&LS)LS.l.steps[LS.i].a[+b.dataset.j][1](LS.d)};
 $('lsPrev').onclick=()=>lsGo(LS.i-1);
@@ -3611,7 +3611,7 @@ function chOwn(){if(!CH||!CH.c.ok)return null;const{c,d}=CH,r=sim({...params(sho
  $('chOut').innerHTML=`<p class="chv ${ok?'yes':'no'}">${ok?'Your shot does it.':'Not quite.'}</p><p>Your puck ${chPos(r)}${r.others.length?`; ${r.others.map((o,j)=>`the ${PNAME[BOARD[j].c].toLowerCase()} puck ${o.moved<.002?'does not move':chPos(o)}`).join('; ')}`:''}. ${r.hit0?`You met the first puck ${ahFull(r.hit0.cut)} (a ${r.hit0.cut.toFixed(0)}° cut) at ${lms(r.hit0.vA)}.`:''} Change the sliders under the table (release speed, start position, wrist push, shot type) and press <b>Check my shot</b> again, or press Shoot to see the cloud and ghost stops for it.</p>`;
  $('chA').innerHTML=`<button id="chCheck" class="primary">Check my shot</button><button id="chAgain">Predict again</button>${CHS.indexOf(c)<CHS.length-1?'<button id="chNext">Next challenge ▸</button>':''}`;return{ok,r}}
 function chEnd(){CH=null;$('ch').hidden=true}
-$('chGrid').innerHTML=CHS.map((c,i)=>`<div class="card light"><h3>${i+1}. ${c.name}</h3><p>${c.blurb}</p><div class="btns"><button data-k="${c.k}">Start challenge</button></div></div>`).join('');
+$('chGrid').innerHTML=CHS.map((c,i)=>`<div class="card light"><h3>${i+1}. ${c.name}</h3><p>${c.blurb}</p><div class="btns"><button data-k="${c.k}">Start<span class="lw"> challenge</span></button></div></div>`).join('');
 $('chGrid').onclick=e=>{const b=e.target.closest('button[data-k]');if(b)chStart(b.dataset.k)};
 $('chB').onclick=e=>{const b=e.target.closest('button[data-p]');if(!b||!CH||CH.done)return;CH.pick=+b.dataset.p;chRender()};
 $('chA').onclick=e=>{const id=e.target.id;if(!CH)return;

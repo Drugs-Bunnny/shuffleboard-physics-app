@@ -1,6 +1,6 @@
 /* Keeps the whole app on the device, so it opens without a connection. tools/build-app.js fills in FILES and VERSION;
    VERSION comes from the files themselves, so a new build is picked up as an update and an unchanged one is not. */
-const FILES=["fonts/fonts.css","fonts/oswald-latin.woff2","fonts/source-sans-3-greek.woff2","fonts/source-sans-3-latin.woff2","icons/apple-180.png","icons/favicon-64.png","icons/maskable-192.png","icons/maskable-512.png","icons/round-192.png","icons/round-512.png","./","manifest.webmanifest"],VERSION='dc696656c5e2',PRE='shuffleboard-physics-',CACHE=PRE+VERSION;
+const FILES=["fonts/fonts.css","fonts/oswald-latin.woff2","fonts/source-sans-3-greek.woff2","fonts/source-sans-3-latin.woff2","icons/apple-180.png","icons/favicon-64.png","icons/maskable-192.png","icons/maskable-512.png","icons/round-192.png","icons/round-512.png","./","manifest.webmanifest"],VERSION='d4f3b2976808',PRE='shuffleboard-physics-',CACHE=PRE+VERSION;
 // all files or nothing: if one fails to load, the old version stays in charge
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'}))))));
 // other pages on the same address may keep caches of their own, so only this app's old ones go
