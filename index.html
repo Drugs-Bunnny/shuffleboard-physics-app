@@ -346,7 +346,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
  <div><label id="rndL">Random board: red and blue pucks</label><div class="btns" id="bdRnd" role="group" aria-labelledby="rndL"><button data-n="1">1 each</button><button data-n="2">2 each</button><button data-n="3">3 each</button><button data-n="4">4 each</button></div></div>
  <details class="more wide"><summary>Puck colour, and where random pucks go</summary><div class="ctrls">
  <div class="sw"><label>Colour of added pucks</label><div class="seg" id="bdCol"><button data-c="a" aria-pressed="true">Amber</button><button data-c="r" aria-pressed="false">Red</button><button data-c="b" aria-pressed="false">Blue</button></div></div>
- <div><label id="rndW">Random pucks go</label><div class="seg" id="bdFr" role="group" aria-labelledby="rndW" aria-describedby="rndFN"><button data-f="1" aria-pressed="true">Zones and in front</button><button data-f="0" aria-pressed="false">Zones only</button></div><p class="note" id="rndFN">In front is up to 30 cm short of the 1 zone, where a guard sits.</p></div>
+ <div><label id="rndW">Random pucks go</label><div class="seg" id="bdFr" role="group" aria-labelledby="rndW" aria-describedby="rndFN"><button data-f="1" aria-pressed="true">Last 75 cm</button><button data-f="0" aria-pressed="false">Last 45 cm</button></div><p class="note" id="rndFN">The last 75 cm also puts pucks further out, where a guard sits.</p></div>
  </div></details>
  <h4 class="sh">Match: red against blue, 4 pucks each a round</h4>
  <div><div class="btns"><button id="gmGo">Play a match</button><button id="gmNext" hidden>Next round</button></div></div>
@@ -627,7 +627,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="168" data-d="2026-12-26">Build 168 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="170" data-d="2026-12-26">Build 170 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -923,7 +923,7 @@ const rcOn=()=>!!(RC&&RC.on),relErr=()=>rcOn()?{v:RC.v,p:RC.p}:{v:+$('rerr').val
 const relTxt=()=>{const e=relErr();return`±${e.v.toFixed(1)}% speed and ±${e.p.toFixed(1)} cm/s wrist push`},relTag=()=>rcOn()?TC.replace('confirmed','your throws'):TE;
 let MUC=.15;/* grip between pucks: 0.15 is an estimate until calibrated */
 let EC=.9;/* bounce between pucks (restitution): 0.9 is an estimate until calibrated */
-const MASS=.28,DROP=.45,G=9.81,R=.0265,WH=.19,L=3.35,FT=1,IN=100,GUT=.075,Z=.15,FOUL=3*Z;
+const MASS=.28,DROP=.45,G=9.81,R=.0265,WH=.19,L=3.35,FT=1,IN=100,GUT=.075,Z=.15,FOUL=L/2;/* FOUL: how far from the end a puck still counts. the owner's table has no line in front of the 1 zone, so it runs from the halfway line */
 const SAND={fast:[.038,'Fast'],mf:[.045,'Medium-fast'],med:[.053,'Medium'],slow:[.062,'Slow']};
 const COL={0:'#7d858f',1:'#c8202e','-1':'#2a5bd7'};
 const BC='#d99a14',BMAX=8,PCOL={a:BC,r:'#c8202e',b:'#2a5bd7'},PNAME={r:'Red',b:'Blue'};
@@ -1005,7 +1005,7 @@ const X0=()=>+$('rel').value/IN;/* release point, measured from the shooter's en
 function params(s){return{x0:X0(),v0:+$('v').value/FT,y0:-$('y0').value/IN,spin:s*+$('spin').value,push:-$('push').value/IN,mu:SAND[$('sand').value][0],crown:+$('crown').value,sag:-$('sag').value,ed:+$('ed').value,edL:+$('edL').value/IN,beta:(rev?-1:1)*+$('beta').value,lump:lumpy?LUMP:null,ki:KI}}
 function zone(r){
  if(r.end=='gutter')return'dropped into the gutter';if(r.end=='off')return'fell off the end';
- const d=L-r.x;if(d<R)return'hanger, 4 points';if(d+R<Z)return'3 zone';if(d+R<2*Z)return'2 zone';if(d+R<FOUL)return'1 zone';return r.x-R>L/2?'short of the 1 line':'short of halfway (removed)';
+ const d=L-r.x;if(d<R)return'hanger, 4 points';if(d+R<Z)return'3 zone';if(d+R<2*Z)return'2 zone';if(d+R<FOUL)return'1 zone';return'short of halfway (removed)';
 }
 /* the owner's pucks, matched to his photos: a polished steel body with a rounded foot, about 17.5 mm tall, under a thick glossy ring of coloured plastic that swells up another 5.5 mm (23 mm in all, as measured). The ring reaches almost to the edge of the steel (about 93% of its width). Its outer band is smooth; inside that ten scooped petals run round it, parted by thin ridges, and in the middle lies a sunken steel disc about 38% as wide as the puck. The total size is measured; the split between steel and cap, the ring's width and the disc are read off the photos.
    The shape is drawn as a small 3D picture, point by point, with lengths in puck radii. A picture is kept for each size, colour, viewing angle and turn, and because the ring repeats every 36° a dozen turns cover a whole spin */
@@ -1210,7 +1210,7 @@ function paint(tc,zm,flat){const tx=tc.getContext('2d');
   if(!flat)[.3,.68].forEach(k=>{x.globalAlpha=.3;x.drawImage(glare(),l+len*k-g.sx*.26,H/2-(PL?-1:1)*g.sx*.09-g.sx*.07,g.sx*.52,g.sx*.14);x.globalAlpha=1});
   /* the playfield's rounded edge: bright on the lamp's side, dark on the other */
   const e=Math.max(1.5,.004*g.sx),u=PL?-1:1;x.fillStyle='rgba(255,248,226,.6)';x.fillRect(l,top,len,e);x.fillRect(u>0?l:r-e,top,e,bot-top);x.fillStyle='rgba(70,36,12,.42)';x.fillRect(l,bot-e,len,e);x.fillRect(u>0?r-e:l,top,e,bot-top)}
- /* centre line and the lines between the 1-2-3 zones at both ends (no line in front of the 1 zone: the owner's table has none, though scoring still starts there): sprayed black lines about 6 mm wide, with wood showing through here and there, as in the photos */
+ /* centre line and the lines between the 1-2-3 zones at both ends (no line in front of the 1 zone: the owner's table has none, and that zone starts at halfway): sprayed black lines about 6 mm wide, with wood showing through here and there, as in the photos */
  {const d=devicePixelRatio||1,sn=v=>(Math.round(v*d)+.5)/d,lw=Math.max(1.5,.006*g.sx);
   [L/2,Z,2*Z,L-Z,L-2*Z].forEach(v=>{const X=sn(g.px(v));x.lineWidth=lw;x.strokeStyle='rgba(22,18,14,.92)';x.beginPath();const gp=v==L/2&&g.sx*.105;/* the centre line stops either side of the logo */if(gp){x.moveTo(X,top);x.lineTo(X,H/2-gp);x.moveTo(X,H/2+gp);x.lineTo(X,bot)}else{x.moveTo(X,top);x.lineTo(X,bot)}x.stroke();const sy=()=>{let y=top+rnd()*(bot-top);if(gp&&Math.abs(y-H/2)<gp)y=y<H/2?top+(y-top)*.3:bot-(bot-y)*.3;return y};
    if(lw>=2.5){x.fillStyle='rgba(228,196,148,.55)';for(let k=0;k<(bot-top)*2.2;k++){const s=.4+rnd()*lw*.24;x.fillRect(X-lw/2+rnd()*lw,sy(),s,s)}}
@@ -1274,7 +1274,7 @@ function paint(tc,zm,flat){const tx=tc.getContext('2d');
  dropLabels(x,g,pr,LBL);
  pathOverlay(x,g,pr);
  if(!zm)flDraw(x,g,pr);
- if(!zm){const nt=`Shooter at the ${PORT?'bottom':'left end'}. Table, zones and pucks drawn to scale. Playfield 335 × 38 cm and pucks 53 mm across, 23 mm tall and 280 g, all confirmed on your table. The pucks are stainless steel with a domed bottom, so contact is modelled toward the centre. A puck scores a zone only when it is wholly past the line, and must clear the 1 line to stay in play. Zones 15 cm deep, confirmed on your table. Numbers are illustrative. Your settings are remembered in this browser; Reset puts them back to the defaults.${BOARD.some(b=>b.c=='a')?' Amber pucks are already on the board: drag one to move it, or into a gutter to remove it.':''}${lumpy?` Lumpy sand: light patches are high, darker ones low, shaded far stronger than the real ${lhv().toFixed(2)} mm.`:''}`;if($('scaleNote').textContent!=nt)$('scaleNote').textContent=nt}
+ if(!zm){const nt=`Shooter at the ${PORT?'bottom':'left end'}. Table, zones and pucks drawn to scale. Playfield 335 × 38 cm and pucks 53 mm across, 23 mm tall and 280 g, all confirmed on your table. The pucks are stainless steel with a domed bottom, so contact is modelled toward the centre. A puck scores a zone only when it is wholly past the line, and must clear the halfway line to stay in play. The 3 and 2 zones are 15 cm deep, confirmed on your table; the 1 zone runs from there to halfway. Numbers are illustrative. Your settings are remembered in this browser; Reset puts them back to the defaults.${BOARD.some(b=>b.c=='a')?' Amber pucks are already on the board: drag one to move it, or into a gutter to remove it.':''}${lumpy?` Lumpy sand: light patches are high, darker ones low, shaded far stronger than the real ${lhv().toFixed(2)} mm.`:''}`;if($('scaleNote').textContent!=nt)$('scaleNote').textContent=nt}
  PL=0;
 }
 const LC=new Map();/* one cached lump picture per size, so the table and the close-up don't redraw it every frame */
@@ -1359,7 +1359,7 @@ function cloudDraw(x,g,pr){if(!cloudOn())return;const C=runs[0].cloud,c=runs[0].
   x.fillStyle='rgba(255,255,255,.18)';x.fill();x.setLineDash([5,4]);x.lineWidth=3.5;x.strokeStyle='rgba(255,255,255,.85)';x.stroke();x.lineWidth=1.8;x.strokeStyle=c;x.stroke();x.setLineDash([])}
  st.forEach(([X,Y])=>{x.globalAlpha=.6;x.fillStyle=c;x.beginPath();x.arc(X,Y,rd,0,7);x.fill();x.globalAlpha=1;x.lineWidth=.8;x.strokeStyle='rgba(255,255,255,.8)';x.stroke()});
  C.filter(p=>p.out).forEach(p=>{const X=g.px(Math.min(p.x,L)),Y=g.py(Math.max(-WH,Math.min(WH,p.y))),k=rd*.9;x.lineCap='round';x.strokeStyle='#5b636c';x.lineWidth=1.8;x.beginPath();x.moveTo(X-k,Y-k);x.lineTo(X+k,Y+k);x.moveTo(X+k,Y-k);x.lineTo(X-k,Y+k);x.stroke();x.lineCap='butt'})}
-const ZORD=[['hanger','hanger'],['3 zone','3 zone'],['2 zone','2 zone'],['1 zone','1 zone'],['short','short of the 1 line'],['dropped','gutter'],['fell','off the end']];
+const ZORD=[['hanger','hanger'],['3 zone','3 zone'],['2 zone','2 zone'],['1 zone','1 zone'],['short','short of halfway'],['dropped','gutter'],['fell','off the end']];
 function cloudTxt(){const el=$('cloudTxt');if(!cloudOn()){el.textContent='';return}
  const C=runs[0].cloud,cnt=ZORD.map(([m,n])=>[n,C.filter(p=>p.z.startsWith(m)).length]).filter(q=>q[1]);
  const st=C.filter(p=>!p.out),sd=f=>{const m=st.reduce((a,p)=>a+f(p),0)/st.length;return Math.sqrt(st.reduce((a,p)=>a+(f(p)-m)**2,0)/st.length)*IN};
@@ -1574,19 +1574,19 @@ function bdChanged(shoot=true){
 $('bdAdd').onclick=()=>{if(BOARD.length>=BMAX)return;snap();
  const free=SPOTS.find(([sx,sy])=>BOARD.every(b=>Math.hypot(b.x-sx,b.y-sy)>2.2*R))||[L-Z-.1*Math.random(),(Math.random()-.5)*.25];
  BOARD.push({x:free[0],y:free[1],c:addCol});bdChanged()};
-/* a random board: n red and n blue, never touching. They land anywhere a puck would still count in a game (wholly past the start of the 1 zone, hangers included) and, with rndFront on, also up to 30 cm short of that, with at least one puck there and one in the zones */
+/* a random board: n red and n blue, never touching. They land anywhere a puck would still count in a game (in the last 45 cm, hangers included) and, with rndFront on, also up to 30 cm in front of that, with at least one puck there and one in the zones */
 const RFRONT=.3;let rndFront=true;
 function setRndFront(v){rndFront=v;[...$('bdFr').children].forEach(k=>k.setAttribute('aria-pressed',(k.dataset.f=='1')==v))}
 $('bdFr').onclick=e=>{const k=e.target.closest('[data-f]');if(!k||k.disabled)return;setRndFront(k.dataset.f=='1');save()};
-function rndBoard(n){const x0=L-FOUL+(rndFront?-RFRONT:R+.002),x1=L-.002,w=WH-R-.002;
+function rndBoard(n){const x0=L-3*Z+(rndFront?-RFRONT:R+.002),x1=L-.002,w=WH-R-.002;
  for(;;){const nb=[];for(let k=0;k<400&&nb.length<2*n;k++){const x=x0+Math.random()*(x1-x0),y=(Math.random()*2-1)*w;if(nb.every(b=>Math.hypot(b.x-x,b.y-y)>2.2*R))nb.push({x,y,c:nb.length%2?'b':'r'})}
-  const f=nb.filter(b=>!inPlay(b.x)).length;if(nb.length==2*n&&(!rndFront||f&&f<2*n))return nb}}
+  const f=nb.filter(b=>L-b.x+R>=3*Z).length;if(nb.length==2*n&&(!rndFront||f&&f<2*n))return nb}}
 $('bdRnd').onclick=e=>{const k=e.target.closest('[data-n]');if(!k||k.disabled||GM.on||drag)return;snap();BOARD=rndBoard(+k.dataset.n);bdChanged()};
 $('bdClr').onclick=()=>{if(BOARD.length)snap();BOARD=[];bdChanged()};
 
 /* ---------- keep positions, and the two-player game ---------- */
-/* a puck that stops past the halfway line stays on the board and can block or be knocked on; it scores from the 1 zone on */
-const onBd=x=>x-R>L/2,inPlay=x=>L-x+R<FOUL,pts=x=>{const d=L-x;return d<R?4:d+R<Z?3:d+R<2*Z?2:d+R<FOUL?1:0};
+/* a puck wholly past the halfway line stays on the board and scores at least 1 */
+const inPlay=x=>L-x+R<FOUL,pts=x=>{const d=L-x;return d<R?4:d+R<Z?3:d+R<2*Z?2:d+R<FOUL?1:0};
 function keepUI(){const r=runs[0];$('bdKeep').disabled=GM.on||runs.length!=1||!r||r.kept||T<r.res.t}
 $('bdKeep').onclick=()=>{const r=runs[0];if(!r||r.kept)return;snap();
  const nb=r.res.others.map((o,i)=>o.end=='stop'?{x:o.x,y:o.y,c:BOARD[i].c}:null).filter(Boolean);let note='';
@@ -1598,11 +1598,11 @@ const other=c=>c=='r'?'b':'r';
 function newGame(o){UNDO.length=0;GM={on:true,sc:{r:0,b:0},first:'r',turn:'r',left:{r:4,b:4},round:1,roundOver:false,over:false,busy:false,msg:'',last:null,to:MO.to,cpu:MO.cpu,log:[],rounds:[],...o};MC.adv=null;BOARD=[];runs=[];clrOut();bdChanged(false);gameUI();drawT();mcBefore()}
 function gameAfter(run){
  if(GM.k){gAfter(run);return}if(inG)gCam('far');
- const t=GM.turn,nb=run.res.others.map((o,i)=>o.end=='stop'&&onBd(o.x)?{x:o.x,y:o.y,c:BOARD[i].c}:null).filter(Boolean);
+ const t=GM.turn,nb=run.res.others.map((o,i)=>o.end=='stop'&&inPlay(o.x)?{x:o.x,y:o.y,c:BOARD[i].c}:null).filter(Boolean);
  const lost=run.res.others.length-nb.length;
- if(run.res.end=='stop'&&onBd(run.res.x))nb.push({x:run.res.x,y:run.res.y,c:t});
+ if(run.res.end=='stop'&&inPlay(run.res.x))nb.push({x:run.res.x,y:run.res.y,c:t});
  BOARD=nb;run.kept=true;GM.left[t]--;GM.busy=false;
- GM.msg=`${PNAME[t]}'s puck ${run.res.end=='stop'&&onBd(run.res.x)?inPlay(run.res.x)?`stays, worth ${pts(run.res.x)} if it ends furthest`:'stays on the board, short of the 1 line':'is out of play'}${lost?`, and ${lost} puck${lost>1?'s were':' was'} knocked out`:''}.`;
+ GM.msg=`${PNAME[t]}'s puck ${run.res.end=='stop'&&inPlay(run.res.x)?`stays, worth ${pts(run.res.x)} if it ends furthest`:'is out of play'}${lost?`, and ${lost} puck${lost>1?'s were':' was'} knocked out`:''}.`;
  if(GM.left.r+GM.left.b==0){roundEnd();if(GM.over&&GM.g)gMatchOver()}else GM.turn=GM.left[other(t)]?other(t):t;
  mcAfter(run,t);bdChanged(false);gameUI();drawT();mcBefore();save();
 }
@@ -1636,7 +1636,7 @@ $('gmNext').onclick=()=>GM.over?newGame(GM.g?gMatchOpts(GM.g):undefined):nextRou
 /* ---------- hit-and-stick helper: knock a puck off, keep the shooter in play ---------- */
 const zl=p=>p==4?'hanger':p+' zone';
 function hsList(){const sel=$('hsT'),old=sel.value;
- sel.innerHTML=BOARD.length?BOARD.map((b,i)=>`<option value="${i}">${GM.on?PNAME[b.c]+' puck':'Puck '+(i+1)+(b.c=='a'?'':' ('+PNAME[b.c].toLowerCase()+')')}, ${pts(b.x)?zl(pts(b.x)):'short of the 1 line'}, ${side(b.y)}</option>`).join(''):'<option value="">No pucks on the board yet</option>';
+ sel.innerHTML=BOARD.length?BOARD.map((b,i)=>`<option value="${i}">${GM.on?PNAME[b.c]+' puck':'Puck '+(i+1)+(b.c=='a'?'':' ('+PNAME[b.c].toLowerCase()+')')}, ${pts(b.x)?zl(pts(b.x)):'short of halfway'}, ${side(b.y)}</option>`).join(''):'<option value="">No pucks on the board yet</option>';
  if([...sel.options].some(o=>o.value==old))sel.value=old;
  ['hsT','hsAim','hsGo'].forEach(id=>$(id).disabled=!BOARD.length);$('hsOut').innerHTML='';}
 $('hsAim').onclick=()=>{const b=BOARD[+$('hsT').value];if(!b)return;
@@ -1667,7 +1667,7 @@ $('hsOut').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;
    every puck in place) corrects both until the target stops on the spot. */
 let ahPick=false,AH=null;
 function ahList(){const sel=$('ahT'),old=sel.value;
- sel.innerHTML=BOARD.length?BOARD.map((b,i)=>`<option value="${i}">${GM.on?PNAME[b.c]+' puck':'Puck '+(i+1)+(b.c=='a'?'':' ('+PNAME[b.c].toLowerCase()+')')}, ${pts(b.x)?zl(pts(b.x)):'short of the 1 line'}, ${side(b.y)}</option>`).join(''):'<option value="">No pucks on the board yet</option>';
+ sel.innerHTML=BOARD.length?BOARD.map((b,i)=>`<option value="${i}">${GM.on?PNAME[b.c]+' puck':'Puck '+(i+1)+(b.c=='a'?'':' ('+PNAME[b.c].toLowerCase()+')')}, ${pts(b.x)?zl(pts(b.x)):'short of halfway'}, ${side(b.y)}</option>`).join(''):'<option value="">No pucks on the board yet</option>';
  if([...sel.options].some(o=>o.value==old))sel.value=old;
  ['ahT','ahG','ahGo'].forEach(id=>$(id).disabled=!BOARD.length);if(!BOARD.length)ahPickSet(false)}
 function ahPickSet(on){ahPick=on;$('ahGo').setAttribute('aria-pressed',on);$('ahGo').textContent=on?'Tap the spot on the table…':'Work it out';tc.style.cursor=on?'crosshair':aimMode?'crosshair':''}
@@ -1760,7 +1760,7 @@ $('ahOut').onclick=e=>{if(e.target.id=='ahShoot')one()};
    a takeout of each opposing puck that scores, a bump of your own puck, a guard in front of your best puck), works out the release for each
    with the simulator, then throws each one 24 times with the same small random release error as "Where it could land" (an estimate of a
    steady hand). Each throw is scored by the game's rules as the board then stands, and again after the throws still to come have been played out: only the side with the furthest puck scores, one
-   point per zone for each of its pucks beyond the other side's best, pucks short of the 1 line don't count. */
+   point per zone for each of its pucks beyond the other side's best, pucks short of halfway don't count. */
 const ADN=24;let adMe='r',AD=null;
 function adScore(list,me){const live=list.filter(p=>(p.c=='r'||p.c=='b')&&p.end=='stop'&&inPlay(p.x)),far=c=>Math.max(-1,...live.filter(p=>p.c==c).map(p=>p.x));
  const fr=far('r'),fb=far('b');if(fr<0&&fb<0||fr==fb)return 0;const w=fr>fb?'r':'b',n=live.filter(p=>p.c==w&&p.x>far(other(w))).reduce((a,p)=>a+pts(p.x),0);return w==me?n:-n}
@@ -1770,7 +1770,7 @@ const adRound=o=>({v0:Math.round(o.v0*1000)/1000,y0:Math.round(o.y0*1000)/1000,p
 /* 24 throws with release errors, seeded so the same board gives the same answer */
 function adMC(c,me,n=ADN){const b={...params(c.s),others:BOARD,...c.o},E=relErr(),kv=E.v/100,kp=E.p/100;let z=777;
  const rnd=()=>(z=z*16807%2147483647)/2147483647,gs=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd()),S=[],ends=[],at=[];
- for(let i=0;i<n;i++){const r=sim({...b,v0:b.v0*(1+kv*gs()),push:b.push+kp*gs()});S.push(adAfter(r,me));at.push(r.end=='stop'?{x:r.x,y:r.y}:{x:r.ex.x,y:r.ex.y,out:1});ends.push([...r.others.map((o,j)=>({x:o.x,y:o.y,c:BOARD[j].c,end:o.end})),{x:r.x,y:r.y,c:me,end:r.end}].filter(p=>p.end=='stop'&&onBd(p.x)))}
+ for(let i=0;i<n;i++){const r=sim({...b,v0:b.v0*(1+kv*gs()),push:b.push+kp*gs()});S.push(adAfter(r,me));at.push(r.end=='stop'?{x:r.x,y:r.y}:{x:r.ex.x,y:r.ex.y,out:1});ends.push([...r.others.map((o,j)=>({x:o.x,y:o.y,c:BOARD[j].c,end:o.end})),{x:r.x,y:r.y,c:me,end:r.end}].filter(p=>p.end=='stop'&&inPlay(p.x)))}
  const m=S.reduce((a,x)=>a+x,0)/n,sd=Math.sqrt(S.reduce((a,x)=>a+(x-m)**2,0)/n),now=adNow(me);
  return{S,ends,at,mean:m,sd,win:S.filter(x=>x>0).length/n,worse:S.filter(x=>x<now).length/n,lose:S.filter(x=>x<0).length/n,best:Math.max(...S),worst:Math.min(...S)}}
 /* ---------- looking ahead: the rest of the round, played out many times ----------
@@ -1782,8 +1782,8 @@ const ADK=16;
 function qThrow(B,q,c,M){const a=M.a,v=Math.hypot(q.v0,q.push),ux=q.v0/v,uy=q.push/v,stop=v*v/(2*a);let s=stop,j=-1;
  B.forEach((b,i)=>{const dx=b.x-M.x0,dy=b.y-q.y0,p=dx*ux+dy*uy,d=dx*uy-dy*ux;if(p>0&&Math.abs(d)<2*R){const t=p-Math.sqrt(4*R*R-d*d);if(t<s&&t>=0){s=t;j=i}}});
  const ex=(L-M.x0)/ux,ey=uy?((uy>0?WH:-WH)-q.y0)/uy:1e9;
- if(Math.min(ex,ey)<s)return B.filter(b=>onBd(b.x));/* off the end or into the gutter before stopping or hitting anything */
- const A={x:M.x0+ux*s,y:q.y0+uy*s,c,vx:0,vy:0,on:1};if(j<0)return[...B,A].filter(b=>onBd(b.x));
+ if(Math.min(ex,ey)<s)return B.filter(b=>inPlay(b.x));/* off the end or into the gutter before stopping or hitting anything */
+ const A={x:M.x0+ux*s,y:q.y0+uy*s,c,vx:0,vy:0,on:1};if(j<0)return[...B,A].filter(b=>inPlay(b.x));
  const w=Math.sqrt(Math.max(0,v*v-2*a*s));A.vx=ux*w;A.vy=uy*w;const P=[A,...B.map(b=>({x:b.x,y:b.y,c:b.c,vx:0,vy:0,on:1}))],n=P.length,dt=.008,hit=(p,q)=>{
   const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d>2*R+1e-6||d<1e-9)return;const nx=dx/d,ny=dy/d,rx=p.vx-q.vx,ry=p.vy-q.vy,vn=rx*nx+ry*ny;if(vn<=0)return;
   const Jn=(1+M.e)/2*vn,vt=ry*nx-rx*ny,Jt=Math.sign(vt)*Math.min(M.muC*Jn,Math.abs(vt)*M.st),ix=Jn*nx-Jt*ny,iy=Jn*ny+Jt*nx;p.vx-=ix;p.vy-=iy;q.vx+=ix;q.vy+=iy};
@@ -1796,7 +1796,7 @@ function qThrow(B,q,c,M){const a=M.a,v=Math.hypot(q.v0,q.push),ux=q.v0/v,uy=q.pu
    /* wind back to the touch, as the full simulator does */
    const rx=q.vx-p.vx,ry=q.vy-p.vy,A2=rx*rx+ry*ry,dr=dx*rx+dy*ry;let t=0;if(A2>1e-12&&dr<0)t=Math.min(dt,(dr+Math.sqrt(Math.max(0,dr*dr-A2*(dx*dx+dy*dy-4*R*R))))/A2);
    p.x-=p.vx*t;p.y-=p.vy*t;q.x-=q.vx*t;q.y-=q.vy*t;hit(p,q);p.x+=p.vx*t;p.y+=p.vy*t;q.x+=q.vx*t;q.y+=q.vy*t}}
- return P.filter(p=>p.on&&onBd(p.x))}
+ return P.filter(p=>p.on&&inPlay(p.x))}
 const adQ=()=>{const p=params(0);return{x0:p.x0,a:p.mu*G,e:EC,muC:MUC,st:1/(2*(1+1/KI))}};
 /* is the straight line from the release point (y0) to (x,y) free of pucks, other than number skip? */
 const adClear=(B,x0,y0,x,y,skip)=>{const l=Math.hypot(x-x0,y-y0),ux=(x-x0)/l,uy=(y-y0)/l;return!B.some((b,i)=>{if(i==skip)return false;const dx=b.x-x0,dy=b.y-y0,p=dx*ux+dy*uy;return p>0&&p<l+2*R&&Math.abs(dx*uy-dy*ux)<2*R+.006})};
@@ -1823,7 +1823,7 @@ function adAhead(ends,me,seq){const M=adQ(),E=relErr(),kv=E.v/100,kp=E.p/100;let
   let B=B0;seq.forEach((c,h)=>{const q=adPlan(B,c,h==seq.length-1,M);if(!h&&q.line)tk++;q.v0*=1+kv*gs();q.push+=kp*gs();B=qThrow(B,q,c,M);if(!h)rep+=sc(B)});
   const v=sc(B);sum+=v;sq+=v*v;by[i]+=v/ADK;if(v>0)win++;n++}});
  const m=sum/n;return{mean:m,sd:Math.sqrt(Math.max(0,sq/n-m*m)),win:win/n,rep:rep/n,tk:tk/n,n,by}}
-function adCands(me){const s=shot,C=[],them=other(me),pn=j=>`the ${PNAME[BOARD[j].c].toLowerCase()} puck ${pts(BOARD[j].x)?'in the '+zl(pts(BOARD[j].x)):'short of the 1 line'}, ${side(BOARD[j].y)}`;
+function adCands(me){const s=shot,C=[],them=other(me),pn=j=>`the ${PNAME[BOARD[j].c].toLowerCase()} puck ${pts(BOARD[j].x)?'in the '+zl(pts(BOARD[j].x)):'short of halfway'}, ${side(BOARD[j].y)}`;
  const open=(xt,yt)=>{const a=aimSolve(xt,yt);return a.ok?adRound({v0:a.v,y0:-a.y0/IN,push:-a.push/IN}):null};
  /* lag and hanger: try five lanes across the board and keep the one that scores best as aimed */
  const lane=(xt,kind,name,desc)=>{let best=null;for(const yt of [0,.06,-.06,.11,-.11]){const o=open(xt,yt);if(!o)continue;const r=sim({...params(s),others:BOARD,...o}),v=adAfter(r,me);
@@ -1914,7 +1914,7 @@ function mcCpu(){const tok=MC.tok;setTimeout(()=>{if(tok!=MC.tok||!isCpu(GM.turn
  MC.cpuGo=true;one();},reduce?150:900)}
 /* after a throw: what it did to the score, against the coach's pick */
 function mcAfter(run,t){if(!GM.log)GM.log=[];const a=MC.adv&&!MC.adv.wait&&MC.adv.turn==t?MC.adv:null,now1=adScore(BOARD.map(b=>({...b,end:'stop'})),t),r=run.res;
- const res=r.end=='stop'?onBd(r.x)?`stayed in play, ${zone(r)}`:'stopped short of halfway and was removed':zone(r);
+ const res=r.end=='stop'?inPlay(r.x)?`stayed in play, ${zone(r)}`:'stopped short of halfway and was removed':zone(r);
  const knocked=r.others.filter((o,i)=>o.moved>.002).length;
  const e={rd:GM.round,who:t,short:gWhere(r).toLowerCase(),cpu:isCpu(t)||!!(GM.cpu&&t=='b'),res,knocked,now0:a?a.now:null,now1,pick:a&&a.C[0]?{name:a.C[0].name,mean:a.C[0].mean,aim:a.C[0].aim,why:a.C[0].why}:null};
  GM.log.push(e);MC.adv=null}
@@ -2129,7 +2129,7 @@ function rpDraw(){if(!RP||!rpc.clientWidth)return;const[W,H]=fit(rpc),x=rpc.getC
  for(let g=Math.floor((cy-H/2/s)*100);g<=(cy+H/2/s)*100;g++){x.strokeStyle=g%5?'rgba(120,80,40,.10)':'rgba(120,80,40,.22)';x.beginPath();x.moveTo(0,py(g/100));x.lineTo(W,py(g/100));x.stroke()}
  /* playfield edges, the far end and zone lines if they are in view */
  x.strokeStyle='#4d1a10';x.lineWidth=3;[WH,-WH].forEach(Y=>{const y=py(Y);if(y>0&&y<H){x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}});
- [L,L-Z,L-2*Z,L-3*Z].forEach((X,k)=>{const xx=px(X);if(xx>0&&xx<W){x.lineWidth=k?1.5:3;x.beginPath();x.moveTo(xx,0);x.lineTo(xx,H);x.stroke()}});
+ [L,L-Z,L-2*Z,L/2].forEach((X,k)=>{const xx=px(X);if(xx>0&&xx<W){x.lineWidth=k?1.5:3;x.beginPath();x.moveTo(xx,0);x.lineTo(xx,H);x.stroke()}});
  /* faint outlines where the two pucks were in the frames already shown */
  for(let k=0;k<RP.cur;k++)if(fr[k].kind!='after')I.forEach(m=>{const q=fr[k].p[m];x.strokeStyle='rgba(60,30,10,.25)';x.lineWidth=1;x.beginPath();x.arc(px(q[0]),py(q[1]),pr,0,7);x.stroke()});
  const push=f.kind=='push',after=f.kind=='after';
@@ -2345,8 +2345,8 @@ function stopX(o){const r=sim(o);return r.end=='off'?L+1:r.end=='gutter'?NaN:r.x
 function vFor(s,xt){const b=params(s);xt=Math.min(xt,L-5e-4);let v=Math.sqrt(2*b.mu*G*(xt-b.x0));
  for(let i=0;i<10;i++){const x=stopX({...b,v0:v});if(isNaN(x))return NaN;if(x>L){v*=.995;continue}if(Math.abs(x-xt)<2e-4)break;v*=Math.sqrt((xt-b.x0)/(x-b.x0))}return v}
 function targets(){
- const rows=[['Hanger, 4',L-R,L],['3 zone',L-Z+R,L-R],['2 zone',L-2*Z+R,L-Z+R],['1 zone',L-3*Z+R,L-2*Z+R]],ss=[0,1,-1];
- const cut={};ss.forEach(s=>{const m={};[L,L-R,L-Z+R,L-2*Z+R,L-3*Z+R].forEach(x=>m[x]=vFor(s,x));cut[s]=m});
+ const rows=[['Hanger, 4',L-R,L],['3 zone',L-Z+R,L-R],['2 zone',L-2*Z+R,L-Z+R],['1 zone',L/2+R,L-2*Z+R]],ss=[0,1,-1];
+ const cut={};ss.forEach(s=>{const m={};[L,L-R,L-Z+R,L-2*Z+R,L/2+R].forEach(x=>m[x]=vFor(s,x));cut[s]=m});
  $('tgtT').innerHTML=`<thead><tr><th></th>${ss.map(s=>`<th>${NAME[s]}</th>`).join('')}</tr></thead><tbody>`+rows.map(([n,a,b])=>`<tr><td>${n}</td>${ss.map(s=>{const lo=cut[s][a],hi=cut[s][b];
   if(isNaN(lo)||isNaN(hi))return'<td>drops into the gutter</td>';const mid=(lo+hi)/2;
   return`<td><button data-s="${s}" data-v="${mid.toFixed(4)}"${mid<1||mid>2.6?' disabled title="Outside the release speed slider"':''}>${lo.toFixed(3)}–${hi.toFixed(3)} m/s<small>±${((hi-lo)/2/mid*100).toFixed(1)}%</small></button></td>`}).join('')}</tr>`).join('')+'</tbody>';
@@ -2884,9 +2884,9 @@ function altDraw(){if(VIEW=='3d'){g3Draw();return}if(VIEW=='top'||!altC.clientWi
  ord.forEach(p=>{if(!low(p))puck3(x,cm,p)});
  flashes(x,g,1,(a,b)=>{const q=pj(a,b,HZ),e=pj(a+R,b,HZ),e2=pj(a,b+R,HZ);return[q[0],q[1],Math.max(Math.hypot(e[0]-q[0],e[1]-q[1]),Math.hypot(e2[0]-q[0],e2[1]-q[1]))]});
  /* how short the scoring zones look from here, against the first 45 cm in front of the shooter */
- const sz=(a,b)=>Math.abs(pj(b,0,0)[1]-pj(a,0,0)[1]);altInfo={view:VIEW,W,H,zones:sz(L-FOUL,L),near:sz(0,FOUL),endY:pj(L,0,0)[1],puckFar:Math.abs(pj(L-.1,R,0)[0]-pj(L-.1,-R,0)[0]),puckNear:Math.abs(pj(.3,R,0)[0]-pj(.3,-R,0)[0]),n:scn.pk.length};
+ const sz=(a,b)=>Math.abs(pj(b,0,0)[1]-pj(a,0,0)[1]);altInfo={view:VIEW,W,H,zones:sz(L-3*Z,L),near:sz(0,3*Z),endY:pj(L,0,0)[1],puckFar:Math.abs(pj(L-.1,R,0)[0]-pj(L-.1,-R,0)[0]),puckNear:Math.abs(pj(.3,R,0)[0]-pj(.3,-R,0)[0]),n:scn.pk.length};
  const rz=altInfo.near/altInfo.zones,rp=altInfo.puckNear/altInfo.puckFar,tail=' Same pucks and shots as Top down; drag pucks, tap to aim, and see the landing cloud, ghost stops and labels there. The eye positions, the depth of the gutters, the height of the rails and the room are chosen for the picture, not measured.';
- const cap=`Seen from behind your end, eye about 60 cm above the playfield and 95 cm back, as when you crouch to aim. In perspective the three scoring zones (45 cm) look about ${rz.toFixed(0)}× shallower than the first 45 cm of board in front of you, and a puck at the far end about ${rp.toFixed(1)}× smaller than one at the release point. That is why distance is so hard to judge by eye and pace is learned by feel, while a sideways error is easy to see.${tail}`;
+ const cap=`Seen from behind your end, eye about 60 cm above the playfield and 95 cm back, as when you crouch to aim. In perspective the last 45 cm of the board look about ${rz.toFixed(0)}× shallower than the first 45 cm of board in front of you, and a puck at the far end about ${rp.toFixed(1)}× smaller than one at the release point. That is why distance is so hard to judge by eye and pace is learned by feel, while a sideways error is easy to see.${tail}`;
  if($('altCap').textContent!=cap)$('altCap').textContent=cap}
 /* nice round exaggeration factors: 1, 2 or 5 × a power of ten */
 const niceF=v=>{const p=Math.pow(10,Math.floor(Math.log10(v))),m=v/p;return(m>=5?5:m>=2?2:1)*p};
@@ -2994,7 +2994,7 @@ const LESSONS=[
 {k:'lag',name:'Lag to the 3 zone',blurb:'The shot behind most points: slide the puck to stop in a zone, changing nothing but arm speed.',phys:'sand friction, steady slowing, distance grows with speed squared.',
  setup(){lApply({board:[],y0:0,push:0,shot:0});const v=lSetV(vFor(0,L-Z/2));return{v,x:sim(params(0)).x}},
  steps:[
- {t:'A lag: speed is the only thing you change',b:d=>`<p>Players score most of their points by lagging: sliding the puck to stop in a zone. The usual advice is to keep the grip, the line and the follow-through the same on every throw, often guided along the side rail, and change only how hard you push. The table is set for a straight throw from the centre at ${lms(d.v)}, released ${$('rel').value} cm up the board, to stop in the middle of the 3 zone. Each zone is 15 cm deep ${TC}.</p>`,a:[['Replay',lRep],['Replay slowly',lSlow]]},
+ {t:'A lag: speed is the only thing you change',b:d=>`<p>Players score most of their points by lagging: sliding the puck to stop in a zone. The usual advice is to keep the grip, the line and the follow-through the same on every throw, often guided along the side rail, and change only how hard you push. The table is set for a straight throw from the centre at ${lms(d.v)}, released ${$('rel').value} cm up the board, to stop in the middle of the 3 zone. That zone is 15 cm deep ${TC}.</p>`,a:[['Replay',lRep],['Replay slowly',lSlow]]},
  {t:'Sand slows the puck at a steady rate',b:d=>{const a=lAcc();return`<p>Sliding friction doesn't depend on speed, so the sand takes the same amount of speed off the puck every second. On ${lSand()} sand the friction coefficient μ is about ${params(0).mu} ${$('sand').value=='my'?'<span class="tag c">your calibration</span>':TE}, so the puck slows by μg = ${a.toFixed(2)} m/s every second, all the way down.</p><p class="eq">distance = v² ÷ 2μg = ${lSlide(d.v).toFixed(2)} m · time = v ÷ μg = ${(d.v/a).toFixed(1)} s</p><p>Because it slows steadily, the puck covers the last quarter of its slide in the last half of its time. That's why a lag seems to creep at the end, and why anything that pushes it sideways, like the board's curve, has the most time to work there.</p>`},a:[['Replay slowly',lSlow]]},
  {t:'Speed squared: a small push makes a big difference',b:d=>{const lo=vFor(0,L-Z+R),hi=vFor(0,L-R),dd=lSlide(d.v);return`<p>Distance grows with the square of the release speed, so 1% more speed gives about 2% more slide: ${lcm(dd*.0201)} on this ${dd.toFixed(2)} m throw. To finish in the 3 zone, the release speed has to be between ${lo.toFixed(3)} and ${hi.toFixed(3)} m/s, a window of ±${lpc((hi-lo)/(hi+lo))} around its middle. The button throws 1% softer, as set, and 1% harder.</p>`},a:[['1% softer, as set, 1% harder',d=>lCmp([['1% softer',{v0:d.v*.99}],['As set',{}],['1% harder',{v0:d.v*1.01}]])]]},
  {t:'Where a steady hand lands',b:()=>{const E=relErr();return`<p>Nobody releases at exactly the same speed twice. "Where it could land" replays the shot 30 times with a small random error, ±${E.v.toFixed(1)}% in speed and ±${E.p.toFixed(1)} cm/s of wrist push (${rcOn()?'measured from your own lags':'a guess at a steady hand'} ${relTag()}), and outlines where most of them stop. The spread along the board is the speed error, doubled by the square law. The spread across it is the wrist push, which sets the puck off at a slight angle that it keeps all the way down.</p>`},a:[['Show where it could land',()=>{setCloud(true);one()}]]},
@@ -3648,7 +3648,7 @@ function stSolve(){const a=ST.aim;if(!a)return null;
    else{if(Math.abs(r.x-Cx)<3e-4&&Math.abs(r.y-Cy)<3e-4)break;v*=Math.sqrt((Cx-x0)/Math.max(.01,r.x-x0));c+=Cy-r.y}}
   o=adRound(o);r=sim({...base,...o});const h=r.hit0?r.hit0.j-1:-1,ok=b?h==a.j:h<0,cd={o,r,h,ok,y0:s0};
   if(!best)best=cd;if(ok){best=cd;break}}
- const spd=best.o.v0<1||best.o.v0>2.6,z=b?'':pts(a.x),nm=b?`hit ${stPn(a.j)} ${a.cut?`on its ${a.cut>0?'right':'left'} half`:'full'}, ${STPW[a.pw]}`:`slide to ${z?'the '+zl(z).replace('hanger','edge, hanging over'):'a spot short of the 1 line'}, ${side(a.y)}`;
+ const spd=best.o.v0<1||best.o.v0>2.6,z=b?'':pts(a.x),nm=b?`hit ${stPn(a.j)} ${a.cut?`on its ${a.cut>0?'right':'left'} half`:'full'}, ${STPW[a.pw]}`:`slide to ${z?'the '+zl(z).replace('hanger','edge, hanging over'):'a spot short of halfway'}, ${side(a.y)}`;
  return{k:b?'hit':'spot',mine:true,j:a.j,cut:a.cut,pw:a.pw,xt:b?undefined:a.x,yt:a.y,s:ST.s,o:best.o,r:best.r,block:best.ok?-1:best.h,missed:!!b&&best.h<0,spd,name:nm,desc:''}}
 /* the plan is worked out again only when something it depends on has changed; results that no longer match are dropped */
 function stPlan(){const k=stKey();if(!STP||STP.key!=k)STP={key:k,c:stWith(stSolve)};if(STR&&STR.key!=k)STR=null;return STP.c}
@@ -3949,21 +3949,21 @@ function gAgain(){if(!GM.k)return;gStart(GM.k,GM.k=='clear'?Math.min(GLV.length-
 /* just before a throw. Hit the mark starts every throw on an empty board */
 function gThrow(){if(GM.k=='mark')BOARD=[]}
 /* where a puck ended, in a few words */
-const gWhere=r=>r.end=='gutter'?'In the gutter':r.end=='off'?'Off the end':!onBd(r.x)?'Short of halfway, removed':!inPlay(r.x)?'Short of the 1 line':pts(r.x)==4?'A hanger':`${pts(r.x)} zone`;
+const gWhere=r=>r.end=='gutter'?'In the gutter':r.end=='off'?'Off the end':!inPlay(r.x)?'Short of halfway, removed':pts(r.x)==4?'A hanger':`${pts(r.x)} zone`;
 /* the line of text in a match: the last throw, then whose turn it is */
 function gLine(){if(GM.over)return GM.msg||'';if(GM.roundOver)return GM.msg;const l=(GM.log||[]).filter(e=>e.rd==GM.round).pop(),cpu=isCpu(GM.turn);
  return`${l?`${GM.cpu?l.who=='b'?'Computer':'You':PNAME[l.who]}: ${l.short||''}. `:''}${cpu?'The computer is thinking…':GM.cpu?l?'Your throw.':'Flick your puck up the table.':PNAME[GM.turn]+' to throw.'}`}
 /* after a throw in one of the solo games */
-function gAfter(run){const r=run.res,stop=r.end=='stop',mine=stop&&onBd(r.x);run.kept=true;
+function gAfter(run){const r=run.res,stop=r.end=='stop',mine=stop&&inPlay(r.x);run.kept=true;
  if(GM.k=='mark'){gMark(run);return}
- const blue=BOARD.filter(b=>b.c=='b').length,nb=r.others.map((o,i)=>o.end=='stop'&&onBd(o.x)?{x:o.x,y:o.y,c:BOARD[i].c}:null).filter(Boolean);if(mine)nb.push({x:r.x,y:r.y,c:'r'});
+ const blue=BOARD.filter(b=>b.c=='b').length,nb=r.others.map((o,i)=>o.end=='stop'&&inPlay(o.x)?{x:o.x,y:o.y,c:BOARD[i].c}:null).filter(Boolean);if(mine)nb.push({x:r.x,y:r.y,c:'r'});
  BOARD=nb;GM.left.r--;GM.busy=false;const end=GM.left.r==0;
- if(GM.k=='eight'){const s=nb.reduce((a,b)=>a+pts(b.x),0),d=s-GM.sc.r;GM.sc.r=s;GM.msg=mine&&!d&&!inPlay(r.x)?'Short of the 1 line. It stays, so you can push it on.':mine||stop&&d?`${d>=0?'+'+d:'−'+-d} point${Math.abs(d)==1?'':'s'}.`:stop?'Short of halfway, so that puck is removed.':r.end=='off'?'Too hard: off the end.':'In the gutter.';
+ if(GM.k=='eight'){const s=nb.reduce((a,b)=>a+pts(b.x),0),d=s-GM.sc.r;GM.sc.r=s;GM.msg=mine||stop&&d?`${d>=0?'+'+d:'−'+-d} point${Math.abs(d)==1?'':'s'}.`:stop?'Short of halfway, so that puck is removed.':r.end=='off'?'Too hard: off the end.':'In the gutter.';
   if(end){const best=GS.eight.best;GM.roundOver=GM.over=true;GS.eight={best:Math.max(best??0,s),n:GS.eight.n+1};GM.msg=`${s} points. ${best==null?'Your first score.':s>best?`A new best, up from ${best}!`:`Your best is ${best}.`}`}}
  else{const left=nb.filter(b=>b.c=='b').length,used=GM.n-GM.left.r,l=GLV[GM.lv],out=blue-left;
   if(!left){GM.won=used<=l.p?3:used==l.p+1?2:1;GM.roundOver=GM.over=true;GS.stars[GM.lv]=Math.max(GS.stars[GM.lv],GM.won);GM.msg=`Cleared in ${used} throw${used>1?'s':''}: ${gStars(GM.won)}${GM.lv==GLV.length-1?' That was the last level.':''}`}
   else if(end){GM.roundOver=GM.over=true;GM.msg=`Out of throws with ${left} blue puck${left>1?'s':''} left.`}
-  else GM.msg=out?`${out>1?out+' pucks':'One'} off, ${left} to go.`:r.hit0?'You hit, but nothing went off.':stop&&!inPlay(r.x)?`Too short${mine?', but your puck stays':' to reach'}.`:'Missed.'}
+  else GM.msg=out?`${out>1?out+' pucks':'One'} off, ${left} to go.`:r.hit0?'You hit, but nothing went off.':stop&&r.x<Math.min(...nb.filter(b=>b.c=='b').map(b=>b.x))?`Too short${mine?', but your puck stays':' to reach'}.`:'Missed.'}
  bdChanged(false);gameUI();gCam('far');drawT();save()}
 /* the ring: hit or miss, and by how much. Distance grows with speed squared, so the speed was off by about half as much as the distance */
 function gMark(run){const r=run.res,t=GM.tg,stop=r.end=='stop',d=stop?Math.hypot(r.x-t.x,r.y-t.y):9,hit=d<=t.r;BOARD=stop&&r.x>0?[{x:r.x,y:r.y,c:'r'}]:[];
@@ -4073,7 +4073,7 @@ if(AP.host||APPURL){
 /* the bar at the bottom of a phone repeats the last result in one short line, so it shows without scrolling; other messages show their first sentence */
 {const res=$('resLine'),short=()=>{const t=$('out').textContent;if(!t)return runs.length?'Sliding…':'Set the speed, then Shoot';
   if(!runs.length||!runs.every(r=>T>=r.res.t)||/^(Aim|That spot|Strategy|The computer|Tap a|End the)/.test(t))return t.split(/\.(?=\s|$)/)[0];
-  const NM={0:'Straight',1:'↺',[-1]:'↻'},z=r=>zone(r.res).replace('short of the 1 line','Short').replace('short of halfway (removed)','Short, removed');/* one line, so the bar keeps its height */
+  const NM={0:'Straight',1:'↺',[-1]:'↻'},z=r=>zone(r.res).replace('short of halfway (removed)','Short, removed');/* one line, so the bar keeps its height */
   if(runs.length>1)return runs.map(r=>`${r.name||NM[r.s]}: ${z(r)}`).join(' · ');
   const r=runs[0];if(r.res.end!='stop')return z(r);const y=Math.abs(r.res.y*IN);return`${z(r)} · ${((L-r.res.x)*IN).toFixed(1)} cm from the end · ${y<.05?'on centre':y.toFixed(1)+(r.res.y>0?' left':' right')}`};
  const upd=()=>{const t=short();if(res.textContent!=t)res.textContent=t;$('legend').classList.toggle('one',$('legend').children.length==1)};
