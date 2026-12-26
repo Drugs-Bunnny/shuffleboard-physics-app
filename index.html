@@ -629,7 +629,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="214" data-d="2026-12-26">Build 214 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="216" data-d="2026-12-26">Build 216 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -3628,22 +3628,25 @@ function chRender(){if(!CH)return;const{c,d,pick,done}=CH,j=CHS.indexOf(c);
   :`<button id="chGo" class="primary"${pick==null?' disabled':''}>${pick==null?'Pick an answer first':'Throw and see'}</button>`}
 function chStart(k){if(GM.on){$('out').textContent='End the game first to start a challenge.';return}
  const c=CHS.find(q=>q.k==k);if(!c)return;if(LS)lsEnd();if(aimMode)$('aimOn').click();lSlowSet(false);
- const d=c.setup();CH={c,d,pick:null,R:null,done:false};slowCalc();refresh();
+ const d=c.setup();CH={c,d,pick:null,R:null,done:false,B:BOARD.map(b=>({...b}))};slowCalc();refresh();
  /* show the board without the answer: no shot thrown yet */
  cancelAnimationFrame(raf);runs=[];T=0;clrOut();drawT();$('chOut').innerHTML='';$('ch').hidden=false;chRender();
  pageShow('play');$('tbl').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})}
-function chRun(){if(!CH||CH.pick==null)return;const{c,d}=CH;
+/* the question is about the challenge's own pucks: if any were moved, added or taken away meanwhile, they go back first (Undo brings the change back) */
+function chTable(){const k=B=>JSON.stringify(B.map(b=>[b.x,b.y,b.c]));if(k(BOARD)==k(CH.B))return'';
+ snap();BOARD=CH.B.map(b=>({...b}));bdChanged(false);return'<p>The pucks were changed, so they were set back to this challenge first.</p>'}
+function chRun(){if(!CH||CH.pick==null)return;const{c,d}=CH,back=chTable();
  const R=d.T.map(t=>sim({...params(t.s),others:BOARD,...t.o}));CH.R=R;CH.done=true;
  lastMode='one';play(d.T.map((t,i)=>({s:t.s,c:LVC[i%LVC.length],name:t.name,res:R[i]})));
  const right=chAnswer(c,R,d),hit=right.includes(CH.pick);CH.right=right;
  const each=c.ok?`<ul>${d.T.map((t,i)=>{const ok=c.ok(R[i],d);return`<li><b>${esc(t.name)}</b>: ${ok?'does it':'does not'}. Your puck ${chPos(R[i])}${R[i].others.length?`; ${R[i].others.map((o,j)=>`the ${PNAME[BOARD[j].c].toLowerCase()} puck ${o.moved<.002?'does not move':chPos(o)}`).join('; ')}`:''}.</li>`}).join('')}</ul>`:
   `<ul>${d.T.map((t,i)=>`<li><b>${esc(t.name)}</b>: your puck ${chPos(R[i])}${R[i].others.length?`; the ${PNAME[BOARD[0].c].toLowerCase()} puck ${chPos(R[i].others[0])}`:''}.</li>`).join('')}</ul>`;
- $('chOut').innerHTML=`<p class="chv ${hit?'yes':'no'}">${hit?'You were right.':'Not this time.'} ${right.length==1?`In the simulator the answer is “${esc(d.ch[right[0]])}”.`:right.length?`In the simulator ${right.map(i=>chLet(i)).join(' and ')} all do it.`:'At your settings none of the answers fits what the simulator does: see why below.'}</p>${each}${c.why(R,d)}<p class="cap">The shots are thrown in the simulator at your current settings (sand, board curve and any calibrations), so the answer can change if those change. Dark, orange and purple paths are A, B and C.</p>`;
+ $('chOut').innerHTML=`<p class="chv ${hit?'yes':'no'}">${hit?'You were right.':'Not this time.'} ${right.length==1?`In the simulator the answer is “${esc(d.ch[right[0]])}”.`:right.length?`In the simulator ${right.map(i=>chLet(i)).join(' and ')} all do it.`:'At your settings none of the answers fits what the simulator does: see why below.'}</p>${back}${each}${c.why(R,d)}<p class="cap">The shots are thrown in the simulator at your current settings (sand, board curve and any calibrations), so the answer can change if those change. Dark, orange and purple paths are A, B and C.</p>`;
  chRender();return{right,hit}}
 /* try your own: the sliders as they are, against the challenge's goal */
-function chOwn(){if(!CH||!CH.c.ok)return null;const{c,d}=CH,r=sim({...params(shot),others:BOARD});lastMode='one';
+function chOwn(){if(!CH||!CH.c.ok)return null;const{c,d}=CH,back=chTable(),r=sim({...params(shot),others:BOARD});lastMode='one';
  play([{s:shot,c:COL[shot],name:'Your shot',res:r}]);const ok=c.ok(r,d);
- $('chOut').innerHTML=`<p class="chv ${ok?'yes':'no'}">${ok?'Your shot does it.':'Not quite.'}</p><p>Your puck ${chPos(r)}${r.others.length?`; ${r.others.map((o,j)=>`the ${PNAME[BOARD[j].c].toLowerCase()} puck ${o.moved<.002?'does not move':chPos(o)}`).join('; ')}`:''}. ${r.hit0?`You met the first puck ${ahFull(r.hit0.cut)} (a ${r.hit0.cut.toFixed(0)}° cut) at ${lms(r.hit0.vA)}.`:''} Change the sliders under the table (release speed, start position, wrist push, shot type) and press <b>Check my shot</b> again, or press Shoot to see the cloud and ghost stops for it.</p>`;
+ $('chOut').innerHTML=`<p class="chv ${ok?'yes':'no'}">${ok?'Your shot does it.':'Not quite.'}</p>${back}<p>Your puck ${chPos(r)}${r.others.length?`; ${r.others.map((o,j)=>`the ${PNAME[BOARD[j].c].toLowerCase()} puck ${o.moved<.002?'does not move':chPos(o)}`).join('; ')}`:''}. ${r.hit0?`You met the first puck ${ahFull(r.hit0.cut)} (a ${r.hit0.cut.toFixed(0)}° cut) at ${lms(r.hit0.vA)}.`:''} Change the sliders under the table (release speed, start position, wrist push, shot type) and press <b>Check my shot</b> again, or press Shoot to see the cloud and ghost stops for it.</p>`;
  $('chA').innerHTML=`<button id="chCheck" class="primary">Check my shot</button><button id="chAgain">Predict again</button>${CHS.indexOf(c)<CHS.length-1?'<button id="chNext">Next challenge ▸</button>':''}`;return{ok,r}}
 function chEnd(){CH=null;$('ch').hidden=true}
 $('chGrid').innerHTML=CHS.map((c,i)=>`<div class="card light"><h3>${i+1}. ${c.name}</h3><p>${c.blurb}</p><div class="btns"><button data-k="${c.k}">Start<span class="lw"> challenge</span></button></div></div>`).join('');
