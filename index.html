@@ -627,7 +627,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="194" data-d="2026-12-26">Build 194 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="196" data-d="2026-12-26">Build 196 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -2625,7 +2625,7 @@ function g3Go(o,snap){g3G.t=[...o.t];g3G.el=o.el;g3G.d=o.d;g3G.az=o.az+2*Math.PI
 function g3View(k,snap){g3Press(k);g3Go(G3VIEWS[k](),snap)}
 const g3Kick=()=>{g3Dirty=2;if(!g3Raf&&W3)g3Raf=requestAnimationFrame(g3Frame)};
 let g3No=false;/* 3D failed here, or broke off last time: a game then uses Shooter's eye */
-function g3Give(txt){g3No=true;W3=null;g3R=null;try{localStorage.removeItem('sb-3d-try')}catch(e){}if(VIEW=='3d')setView('shoot');$('glNote').textContent=txt;$('glNote').hidden=false}
+function g3Give(txt){g3No=true;W3=null;g3R=null;try{localStorage.removeItem('sb-3d-try')}catch(e){}if(VIEW=='3d')setView('shoot');$('glNote').textContent=txt;$('glNote').hidden=false;if(inG&&GM.on)scUI()}
 async function g3Start(){if(g3Busy||W3)return;g3Busy=true;$('glMsg').hidden=false;/* noted while it starts: if the phone's browser gives up half-way, the next visit opens Top down instead of trying again */try{localStorage.setItem('sb-3d-try','1')}catch(e){}
  await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));
  try{if(!window.makeWorld3){window.APP={L,WH,GUT,R,Z,woodGrain,carpet};window.makeWorld3=window.start3();const T=window.THREE3=window.THREE;T.ShaderChunk.tonemapping_pars_fragment=T.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }','vec3 CustomToneMapping(vec3 color){color*=toneMappingExposure;float x=min(color.r,min(color.g,color.b));color-=min(x*.45,.014);float p=max(color.r,max(color.g,color.b));if(p<.76)return color;float d=.24,n=1.-d*d/(p+d-.76);color*=n/p;return mix(color,vec3(n),1.-1./(.15*(p-n)+1.));}');}
@@ -3939,7 +3939,7 @@ function gHomeDraw(){const next=GS.stars.findIndex(n=>!n),rec=GS.match[GS.op],li
 $('gHome').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.gset!=null)return;const d=b.dataset;
  if(b.id=='gCont')gPlay();else if(d.g)gStart(d.g);else if(d.l)gStart('clear',+d.l);else if(d.set){gSet=+d.set;gHomeDraw();$('gHome').querySelector(`[data-set="${gSet}"]`).focus()}else if(d.to){GS.to=+d.to;gHomeDraw();save();$('gTo').querySelector(`[data-to="${GS.to}"]`).focus()}else{GS.op=d.o;gHomeDraw();$('gOp').querySelector(`[data-o=${d.o}]`).focus()}};
 /* a phone's back button closes the options, then the game, instead of the app: a game adds one step to the history and takes it off again */
-let gHist=false;try{gHist=!!(history.state&&history.state.sbg)}catch(e){}
+let gHist=false;/* a reload in the middle of a game comes back on the menu, so the step it added goes */try{if(history.state&&history.state.sbg)setTimeout(()=>{if(!gHist)history.back()},0)}catch(e){}
 function gPush(){if(gHist)return;try{history.pushState({sbg:1},'');gHist=true}catch(e){}}
 window.addEventListener('popstate',()=>{if(!gHist)return;gHist=false;if(!inG)return;if($('gOpt').open){$('gOpt').close();if(!gMenu)gPush()}else if(!gMenu&&GM.on)gGoHome()});
 /* a phone's screen stays on during a game, where the browser allows it */
@@ -3990,7 +3990,7 @@ function gStart(k,lv=0){gFlush();cancelAnimationFrame(raf);sndStop();MC.tok++;MC
   if(k=='mark')GM.tg=gSpot(0);if(k=='test')GM.tg=GT[0].tg||null;runs=[];T=0;clrOut();BOARD=k=='clear'?[...l.b.map(q=>at('b',q)),...(l.r||[]).map(q=>at('r',q))]:k=='day'?dayBoard(GM.day):[];bdChanged(false);gameUI()}
  gPlay();save()}
 /* until the first flick, the line of text says how to aim as well */
-const GHOW='Slide your puck sideways to aim, then flick it up the table.',gPeek=t=>t+(GS.peek||g3No?'':' Tap for a closer look at the far end.'),gHow=t=>GS.did?t:GHOW,gHow2=(t,u=t)=>GS.did?gPeek(t):`${u} ${GHOW}`;
+const GHOW='Slide your puck sideways to aim, then flick it up the table.',GPK=' Tap for a closer look at the far end.',gPeek=t=>t+(GS.peek||g3No?'':GPK),gHow=t=>GS.did?t:GHOW,gHow2=(t,u=t)=>GS.did?gPeek(t):`${u} ${GHOW}`;
 /* once more, or the next level after a win */
 function gAgain(){if(!GM.k)return;gStart(GM.k,GM.k=='clear'?Math.min(GLV.length-1,GM.lv+(GM.won?1:0)):0)}
 /* just before a throw. Hit the mark starts every throw on an empty board */
@@ -4006,7 +4006,7 @@ function gTip(r){if(!inG||r.hit0||r.end=='gutter'||r.end=='stop'&&inPlay(r.x))re
 function gSum(){const l=(GM.log||[]).filter(e=>e.who=='r');if(!GM.cpu||!l.length)return'';const n=f=>l.filter(f).length,far=n(e=>e.tip&&e.short=='off the end'),near=n(e=>e.tip&&e.short!='off the end');
  return` ${n(e=>/^(3 zone|a hanger)/.test(e.short))} of your ${l.length} throws stopped in the 3 zone.${far+near<2||Math.abs(far-near)<2?'':far>near?` ${far} went off the end: a little softer next time.`:` ${near} fell short: a little harder next time.`}`}
 /* the line of text, under a headline when a game is over */
-const gSay=t=>{$('scT').textContent=t;if(GM.over&&GM.head){const b=document.createElement('b');b.textContent=GM.head;$('scT').prepend(b,' ')}};
+const gSay=t=>{$('scT').textContent=g3No?t.replace(GPK,''):t;/* only 3D has that look */if(GM.over&&GM.head){const b=document.createElement('b');b.textContent=GM.head;$('scT').prepend(b,' ')}};
 /* what the computer was trying, in the words Learn uses */
 const GSH={lag:'a lag',hang:'a hanger',take:'a takeout',bump:'a bump',guard:'a guard'};
 const gDid=l=>l.who=='b'&&GM.cpu?GSH[l.sh]&&!(l.sh=='hang'&&l.short=='a hanger')?`Computer tried ${GSH[l.sh]}: ${l.sh=='take'?l.knocked?'hit, ':'missed, ':''}${l.short}`:`Computer: ${l.short}`:`${GM.cpu?'You':PNAME[l.who]}: ${l.short}${l.v?` at ${l.v} m/s`:''}`;
