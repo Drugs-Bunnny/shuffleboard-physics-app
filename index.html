@@ -643,7 +643,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="226" data-d="2026-12-26">Build 226 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="228" data-d="2026-12-26">Build 228 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -782,11 +782,11 @@ scene.add(sun,sun.target);renderer.shadowMap.autoUpdate=false;
 const U={tRef:{value:null},refM:{value:new THREE.Matrix4()},tSand:{value:tex(TEXS.sand(),false,[1,1])},tBoard:{value:null},tNoise:{value:tex(TEXS.dust(),false,[1,1])}};
 U.tNoise.value.anisotropy=1;U.tSand.value.anisotropy=Math.min(3,TEXS.aniso);/* noise needs no costly sharpening at a slant */
 const v3=v=>`vec3(${[v.x,v.y,v.z].map(q=>q.toFixed(4))})`;
-const HEAD='varying vec3 vW;uniform sampler2D tRef,tSand,tBoard,tNoise;uniform mat4 refM;\n',ENVLINE='vec4 envMapColor = textureCubeUV( envMap, reflectVec, roughness );';
+const HEAD='varying vec3 vW,vO;uniform sampler2D tRef,tSand,tBoard,tNoise;uniform mat4 refM;\n',ENVLINE='vec4 envMapColor = textureCubeUV( envMap, reflectVec, roughness );';
 /* mirrored directions meet the real walls and ceiling of the room, not an endlessly far picture of them */
 const BOX=`vec3 r=reflectVec+vec3(1e-5);vec3 ta=(${v3(ROOM.b)}-vW)/r,tb=(${v3(ROOM.a)}-vW)/r,tm=max(ta,tb);float tt=max(0.,min(min(tm.x,tm.y),tm.z));vec4 envMapColor=textureCubeUV(envMap,normalize(vW+r*tt-${v3(ROOM.c)}),roughness);`;
 const patch=(m,{radiance=BOX,map=''})=>{m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
-  s.vertexShader='varying vec3 vW;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\n wq=instanceMatrix*wq;\n#endif\n vW=(modelMatrix*wq).xyz;');
+  s.vertexShader='varying vec3 vW,vO;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\n wq=instanceMatrix*wq;\n#endif\n vW=(modelMatrix*wq).xyz;vO=position;');
   s.fragmentShader=HEAD+s.fragmentShader.replace('#include <envmap_physical_pars_fragment>',THREE.ShaderChunk.envmap_physical_pars_fragment.replace('return PI * envMapColor.rgb','return .62 * PI * vec3(1.07,1.,.9) * envMapColor.rgb').replace(ENVLINE,radiance)).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+map)};
  m.customProgramCacheKey=()=>radiance+map;return m};
 const std=o=>new THREE.MeshStandardMaterial(o);
@@ -798,9 +798,10 @@ const TW=Math.min(8192,renderer.capabilities.maxTextureSize*2),bc=TEXS.board(TW)
 const SAND2=k=>`{vec3 g1=texture2D(tSand,vW.xz*8.).rgb,g2=texture2D(tSand,mat2(.83,.56,-.56,.83)*vW.xz*5.3+.37).rgb;
  float th=clamp(.55+.45*sin(vW.x*5.3+2.*sin(vW.z*11.))*sin(vW.x*2.1+vW.z*9.),0.,1.)*${k.toFixed(2)};
  diffuseColor.rgb*=1.+(g1.r-.5)*.16;
- diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.9,.83),clamp(max(g1.g,g2.g)*th*.46,0.,1.));
- diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.27,.13,.05),max(g1.b,g2.b*.6)*th*.5);
- float dn=texture2D(tNoise,vW.xz*vec2(3.1,11.)).r;diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.06+vec3(.03,.032,.03),smoothstep(.5,.68,dn)*.9*th);
+ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.96,.92,.84),clamp(max(g1.g,g2.g)*th*.78,0.,1.));
+ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.27,.13,.05),max(g1.b,g2.b*.7)*th*.66);
+ float dn=texture2D(tNoise,vW.xz*vec2(3.1,11.)).r,dm=texture2D(tNoise,vW.xz*vec2(14.,23.)+.21).r;
+ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.8,.7,.54),smoothstep(.46,.66,dn*.6+dm*.4)*(.55+g1.r*.6)*.34*th);
  roughnessFactor=min(1.,roughnessFactor+max(g1.g,g2.g)*th*.6+(g1.r-.5)*.08);}`;
 /* the lacquer mirrors the pucks, the ceiling lights and the walls: a second small picture, drawn from below the board every frame, blurred by the sand */
 const PLANAR=`vec4 q=refM*vec4(vW,1.);vec2 uv=q.xy/q.w;vec2 nz=texture2D(tSand,vW.xz*8.).rg-vec2(.5,.0);float ld=1.4+roughness*2.4;vec2 px=exp2(ld)*.55/vec2(textureSize(tRef,0));
@@ -819,9 +820,9 @@ for(let i=0;i<N;i++){const w=bc.width/N,[c,x]=TEXS.mk(Math.min(2048,w),1024);x.i
  const m=add(quads([[[[xa,0,WH-e],[xb,0,WH-e],[xb,0,-WH+e],[xa,0,-WH+e]],[[ua,vb],[ub,vb],[ub,va],[ua,va]]]]),patch(std({map:tex(c),roughness:.24}),{radiance:PLANAR,map:SAND2(1)}),{to:board});m.receiveShadow=true}
 bc.width=bc.height=1;
 /* the board's own edges: solid maple with a small rounded corner, darker down in the gutter */
-{const[c,x]=TEXS.mk(1024,64);x.fillStyle='#e6c492';x.fillRect(0,0,1024,64);x.globalAlpha=.5;x.drawImage(APP.woodGrain(),0,40,1024,90,0,0,1024,64);x.globalAlpha=1;const g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,'rgba(110,56,18,.05)');g.addColorStop(.6,'rgba(104,50,18,.2)');g.addColorStop(1,'rgba(60,24,10,.6)');x.fillStyle=g;x.fillRect(0,0,1024,64);
+{const[c,x]=TEXS.mk(1024,64);x.fillStyle='#e6c492';x.fillRect(0,0,1024,64);x.globalAlpha=.5;x.drawImage(APP.woodGrain(),0,40,1024,90,0,0,1024,64);x.globalAlpha=1;const g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,'rgba(110,56,18,.05)');g.addColorStop(.6,'rgba(120,62,20,.12)');g.addColorStop(1,'rgba(84,38,14,.42)');x.fillStyle=g;x.fillRect(0,0,1024,64);
  const Q=[],P=[[0,WH],[L,WH],[L,-WH],[0,-WH]],I=[[e,WH-e],[L-e,WH-e],[L-e,-WH+e],[e,-WH+e]];for(let i=0;i<4;i++){const j=(i+1)%4,A=P[i],B=P[j],a=I[i],b=I[j],l=Math.hypot(A[0]-B[0],A[1]-B[1]);Q.push([[[A[0],-DEP,A[1]],[B[0],-DEP,B[1]],[B[0],-e,B[1]],[A[0],-e,A[1]]],[[0,0],[l,0],[l,.96],[0,.96]]]);Q.push([[[A[0],-e,A[1]],[B[0],-e,B[1]],[b[0],0,b[1]],[a[0],0,a[1]]],[[0,.96],[l,.96],[l,1],[0,1]]])}
- const m=add(quads(Q),patch(std({map:tex(c,true,[1,1]),roughness:.38}),{}),{to:board});m.material.map.wrapT=THREE.ClampToEdgeWrapping;m.receiveShadow=true}
+ const m=add(quads(Q),patch(std({map:tex(c,true,[1,1]),roughness:.38,emissive:'#5a3f1f',emissiveIntensity:1}),{}),{to:board});m.material.emissiveMap=m.material.map;m.material.map.wrapT=THREE.ClampToEdgeWrapping;m.receiveShadow=true}
 
 /* ---- gutters ---- */
 {const m=add(new THREE.PlaneGeometry(GX1-GX0,2*GY),patch(std({map:tex(TEXS.bed(GX0,GX1,GY)),roughness:.95}),{map:SAND2(.8)}));m.rotation.x=-Math.PI/2;m.position.set(L/2,-DEP,0);m.receiveShadow=true}
@@ -874,11 +875,12 @@ let setBeads;
 /* ---- pucks: steel body 17.5 mm, glossy ring on top to 23 mm; ten scooped petals. Lengths in puck radii, shape as in the app ---- */
 const PB=.66,CR=.655,CA=.28,CB=.208,LOBE=Math.PI/5;
 /* polished steel mirrors the room above it, and below it the board it stands on, with its real lines, numbers and strips */
-const LIT='.92',STEEL=BOX+`
+const LIT='.92',STEEL=`float wv=texture2D(tNoise,vO.xz*.42+vec2(vO.y*.9,vO.y*.35)).r-.5,wf=texture2D(tNoise,vO.xz*vec2(2.1,2.3)+vO.y*3.).r-.5;reflectVec=normalize(reflectVec+vec3(wf*.1,wv*.42+wf*.1,wv*.2));
+`+BOX+`
  if(r.y<-.001&&vW.y>-.001){float t=vW.y/-r.y;vec3 h=vW+r*t;float in1=smoothstep(.004,-.004,abs(h.z)-${WH.toFixed(3)})*smoothstep(.004,-.004,abs(h.x-${(L/2).toFixed(3)})-${(L/2).toFixed(3)}),in2=smoothstep(.01,-.01,abs(h.z)-${GY.toFixed(3)});
   vec3 low=mix(vec3(.10,.012,.006),vec3(.36,.25,.14),in2);low=mix(envMapColor.rgb,low,smoothstep(1.2,.5,abs(h.z)));
   low=mix(low,texture2D(tBoard,vec2(h.x/${L.toFixed(3)},.5-h.z/${(2*WH).toFixed(3)})).rgb*${LIT},in1);
-  low=mix(vec3(dot(low,vec3(.3,.55,.15))),low,.55);low*=low*1.05+.2;low*=mix(.12,1.,smoothstep(0.,.022,t));envMapColor.rgb=mix(envMapColor.rgb,low,smoothstep(.0,.05,-r.y));}
+  low=mix(vec3(dot(low,vec3(.3,.55,.15))),low,.42);low*=low*.95+.52;low*=mix(.12,1.,smoothstep(0.,.016,t));low*=mix(1.,.2,smoothstep(.0,.2,wv+wf*.12)*smoothstep(.2,.56,vO.y));envMapColor.rgb=mix(envMapColor.rgb,low,smoothstep(.0,.05,-r.y));}
  /* the room at eye level is dim beside the lamps, so the band above the board's mirror image is darker and the lit shoulder stands out */
  else envMapColor.rgb*=mix(.62,1.35,smoothstep(.05,.6,r.y));`;
 const steelM=patch(std({color:'#f1f2f4',metalness:1,roughness:.07}),{radiance:STEEL}),discM=patch(std({map:tex(TEXS.disc()),metalness:1,roughness:.3}),{}),dotM=std({color:'#fff',roughness:.4});
@@ -3987,7 +3989,7 @@ const GN={clear:'Clear the table',eight:'Eight pucks',mark:'Hit the mark',day:"T
 /* Shot test: the six techniques Learn teaches, two tries at each, 2 points for the first and 1 for the second. ls is how a shot is named in the result */
 const GTR=.075,GT=[
  {n:'Lag',le:'lag',ls:'lag',t:'stop in the 3 zone.',b:[],ok:r=>r.end=='stop'&&pts(r.x)>=3},
- {n:'Guard',le:'lag',ls:'guard',t:'stop in the ring, in front of the zones.',b:[],tg:{x:L-.6,y:0,r:GTR},ok:r=>r.end=='stop'&&Math.hypot(r.x-L+.6,r.y)<=GTR},
+ {n:'Guard',le:'lag',ls:'guard',t:'stop in the ring, in front of the 2 zone.',b:[],tg:{x:L-.6,y:0,r:GTR},ok:r=>r.end=='stop'&&Math.hypot(r.x-L+.6,r.y)<=GTR},
  {n:'Hit and stick',le:'stick',ls:'hit and stick',t:'knock blue off and stay on the board.',b:[{x:L-.11,y:0,c:'b'}],ok:r=>r.others[0].end!='stop'&&r.end=='stop'&&inPlay(r.x)},
  {n:'Bump',le:'bump',ls:'bump',t:'push your own puck up into the 3 zone.',b:[{x:L-.38,y:0,c:'r'}],ok:r=>r.others[0].end=='stop'&&pts(r.others[0].x)>=3},
  {n:'Go around',le:'around',ls:'go around',t:'reach the 3 zone without touching the blue guard.',b:[{x:L-.6,y:0,c:'b'}],ok:r=>r.end=='stop'&&pts(r.x)>=3&&r.others[0].moved<.002},
