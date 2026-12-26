@@ -32,6 +32,7 @@ p{margin:0 0 .8em;max-width:68ch}
 .hero .lede{color:#e3cfb2;font-size:16px;margin:0}.hero{padding-top:clamp(14px,1.8vw,24px)}.hero .note{max-width:110ch}
 .fig{position:relative;min-height:300px}
 .fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.mvc textarea{display:block;width:100%;margin:10px 0 0;padding:8px;border:1px solid #0003;border-radius:8px;background:#fff;color:#1c1310;font:13px/1.4 ui-monospace,monospace;word-break:break-all;resize:vertical}.mvc textarea[hidden]{display:none}.mvc h3:not(:first-child){margin-top:22px}.mvc .btns{margin-top:10px}
 .vseg{margin-top:10px;gap:6px}.vseg button{min-height:38px;padding:4px 12px;font-size:15px}
 .tablefig.off{position:absolute;left:0;top:0;width:100%;visibility:hidden;pointer-events:none}
 .altfig{min-height:0;height:clamp(230px,min(38vw,52vh),480px);margin:12px 0 8px;border-radius:6px;box-shadow:0 10px 24px #0007;overflow:hidden;background:#160d08}.altfig[hidden]{display:none}#altCap{margin-bottom:8px}.glfig{height:clamp(300px,min(50vw,64vh),660px)}.glfig canvas{touch-action:none;cursor:grab;outline-offset:-3px}.glfig canvas:active{cursor:grabbing}#glMsg{position:absolute;inset:0;display:grid;place-content:center;color:#f4e6cf;background:#160d08}#glMsg[hidden],#camSeg[hidden],#glNote[hidden]{display:none}#camSeg{margin:0 0 8px}#glMore{margin:0 0 8px;font-size:14px;color:#c9b498}#glMore summary{cursor:pointer;min-height:32px;padding:4px 0;color:var(--maple)}
@@ -267,7 +268,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 <nav class="top" id="nav" aria-label="Parts of the page"><div class="vtabs" id="vtabs"><button data-pv="play" aria-current="page">Play</button><button data-pv="game">Game</button><button data-pv="learn">Learn</button><button data-pv="calibrate">Calibrate</button></div>
 <div class="sub" data-sub="learn" hidden><span class="ngr">Do</span><a href="#techniques">Shot techniques</a><a href="#practice">Practice plan</a><a href="#challenges">Challenges</a><a href="#situations">Real situations</a><span class="ngr">Understand</span><a href="#distance">Speed and distance</a><a href="#curve">Board curve</a><a href="#spins">Spin and friction</a><a href="#hits">Spin in hits</a></div>
-<div class="sub" data-sub="calibrate" hidden><a href="#guide">Sand and bounce</a><a href="#consistency">Your consistency</a><a href="#shotlog">Real shot log</a><a href="#cards">Bend, grip and board curve</a></div></nav>
+<div class="sub" data-sub="calibrate" hidden><a href="#guide">Sand and bounce</a><a href="#consistency">Your consistency</a><a href="#shotlog">Real shot log</a><a href="#cards">Bend, grip and board curve</a><a href="#move">Copy to another device</a></div></nav>
 
 <div data-page="play">
 <header class="hero band"><div class="wrap">
@@ -627,9 +628,22 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
  </div>
 </div></section>
 
+<section class="band" id="move"><div class="wrap">
+ <h2>Copy to another device</h2>
+ <p>What you measure, log and win is kept only in this browser. The Claude page and the installed app each keep their own, and so do your phone and your computer. A code takes a copy across, and is worth keeping as a backup.</p>
+ <div class="card light cal mvc"><h3>From this device</h3>
+ <button id="mvGo" class="primary">Copy my numbers as a code</button>
+ <textarea id="mvCode" rows="3" readonly hidden aria-label="The code with your numbers"></textarea>
+ <p class="cap" id="mvOut" aria-live="polite">Then send it to yourself, in an email for example.</p>
+ <h3>To this device</h3>
+ <textarea id="mvIn" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Paste a code here" placeholder="Paste a code here"></textarea>
+ <p class="cap" id="mvSay" aria-live="polite"></p>
+ <div class="btns"><button id="mvLoad" class="primary" hidden>Use these numbers here</button><button id="mvUndo" hidden>Put back what was here</button></div></div>
+</div></section>
+
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="218" data-d="2026-12-26">Build 218 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="220" data-d="2026-12-26">Build 220 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -677,10 +691,10 @@ function board(W){
   line([['NORDIC',BLU],['SHUFFLEBOARD',RED]],'600 146px "Source Sans 3",Arial,sans-serif',1370,460);line([['www.nordicshuffleboard.no',BLU]],'400 92px "Source Sans 3",Arial,sans-serif',960,600);
   q.setTransform(1,0,0,1,0,0);wear(q,cw,ch,cw*ch/22,1.8);
   x.save();x.translate((L/2+.021)*s,H/2);x.rotate(Math.PI/2);x.globalAlpha=.88;x.drawImage(cv,-750*k,-410*k);x.restore()}
- /* zone numbers, each set facing the player at its own end */
+ /* zone numbers, both sets facing the shooter: the owner's choice, so the far ones can be read. On the real table each set faces its own end */
  const DIG={1:'M-.115 -.27L.01 -.4L.01 .5',2:'M-.125 -.22L-.125 -.31A.125 .125 0 0 1 .125 -.31L.125 -.22C.125 -.05 -.125 .2 -.125 .435L.19 .435',3:'M-.125 -.25L-.125 -.31A.125 .125 0 0 1 .125 -.31L.125 -.17Q.125 -.03 -.03 -.03Q.125 -.03 .125 .13L.125 .31A.125 .125 0 0 1 -.125 .31L-.125 .22'};
  const fs=Z*s*.85,Q=Math.ceil(fs*1.1),num=(t,X,a)=>{const[k,q]=mk(Q,Q);q.translate(Q/2,Q/2);q.scale(fs*.73,fs*.73);q.lineWidth=.13;q.strokeStyle='#17130f';q.stroke(new Path2D(DIG[t]));q.setTransform(1,0,0,1,0,0);wear(q,Q,Q,Q*Q/26,1.9);x.save();x.translate(X*s,H/2);x.rotate(a);x.drawImage(k,-Q/2,-Q/2);x.restore()};
- [3,2,1].forEach((t,i)=>{num(t,L-Z*(i+.5),-Math.PI/2);num(t,Z*(i+.5),Math.PI/2)});
+ [3,2,1].forEach((t,i)=>{num(t,L-Z*(i+.5),Math.PI/2);num(t,Z*(i+.5),Math.PI/2)});
  return c}
 
 /* one 12.5 cm square of loose sand, repeated by the shaders. Red: fine brightness noise. Green: white silicone beads. Blue: brown nutshell flecks */
@@ -1248,7 +1262,7 @@ function paint(tc,zm,flat){const tx=tc.getContext('2d');
   x.globalCompositeOperation='destination-out';const px=Math.max(1,g.sx*d*.0009);for(let i=0,n=Math.min(26000,cw*ch/(px*px)/7);i<n;i++){const X=rnd()*cw,Y=rnd()*ch,w=.5+.5*Math.sin(X/cw*9+2*Math.sin(Y/ch*7));x.globalAlpha=.25+.6*rnd()*(.4+w);const z=px*(.5+rnd()*1.1);x.fillRect(X,Y,z,z*(rnd()<.12?5:1))}
   for(let i=0;i<9;i++){const X=rnd()*cw,Y=rnd()*ch,q=ch*(.08+rnd()*.14),f=x.createRadialGradient(X,Y,0,X,Y,q);f.addColorStop(0,'rgba(0,0,0,.22)');f.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=1;x.fillStyle=f;x.fillRect(X-q,Y-q,2*q,2*q)}}
   out.save();out.translate(g.px(L/2+.021),H/2);out.rotate(Math.PI/2);out.globalAlpha=.86;out.drawImage(cv,-750*k,-410*k,1500*k,1080*k);out.restore()}}
- /* zone numbers: tall, narrow black digits about 9 cm high and 3.5 cm wide (read off the photos), speckled where the paint has worn, each set facing the player who stands at that end (so from the shooter's end the far numbers read upside down, as on the real table) */
+ /* zone numbers: tall, narrow black digits about 9 cm high and 3.5 cm wide (read off the photos), speckled where the paint has worn, both sets facing the shooter so the far ones can be read (the owner's choice; on the real table each set faces its own end) */
  const fs=Math.min(Z*g.sx*.85,(bot-top)*.9);/* a digit's strokes, in heights: middle at 0,0 */
  const DIG={1:'M-.115 -.27L.01 -.4L.01 .5',2:'M-.125 -.22L-.125 -.31A.125 .125 0 0 1 .125 -.31L.125 -.22C.125 -.05 -.125 .2 -.125 .435L.19 .435',3:'M-.125 -.25L-.125 -.31A.125 .125 0 0 1 .125 -.31L.125 -.17Q.125 -.03 -.03 -.03Q.125 -.03 .125 .13L.125 .31A.125 .125 0 0 1 -.125 .31L-.125 .22'};
  if(fs>=11){const S=Math.ceil(fs*1.25),stamp=t=>{const c=document.createElement('canvas');c.width=c.height=Math.ceil(S*d);const q=c.getContext('2d');q.scale(d,d);
@@ -1256,7 +1270,7 @@ function paint(tc,zm,flat){const tx=tc.getContext('2d');
    q.globalCompositeOperation='destination-out';for(let i=0;i<Math.min(9000,S*S/9);i++){const s=.3+rnd()*Math.max(.4,fs*.011);q.globalAlpha=.25+rnd()*.6;q.fillRect(rnd()*S,rnd()*S,s,s)}
    for(let i=0;i<3;i++){const cx=rnd()*S,cy=rnd()*S,rr=fs*(.06+rnd()*.1),wg=q.createRadialGradient(cx,cy,0,cx,cy,rr);wg.addColorStop(0,'rgba(0,0,0,.55)');wg.addColorStop(1,'rgba(0,0,0,0)');q.globalAlpha=1;q.fillStyle=wg;q.fillRect(cx-rr,cy-rr,2*rr,2*rr)}
    return c},put=(c,X,a)=>{x.save();x.translate(X,H/2);x.rotate(a);x.drawImage(c,-S/2,-S/2,S,S);x.restore()};
-  ['3','2','1'].forEach((t,i)=>{put(stamp(t),g.px(L-Z*(i+.5)),-Math.PI/2);put(stamp(t),g.px(Z*(i+.5)),Math.PI/2)})}
+  ['3','2','1'].forEach((t,i)=>{put(stamp(t),g.px(L-Z*(i+.5)),Math.PI/2);put(stamp(t),g.px(Z*(i+.5)),Math.PI/2)})}
  /* the scoring beads on the rail: a steel rod between two turned wooden posts with pale wooden beads and a few black ones, one counter near each end. In a match the one by the shooter is Red's and the far one Blue's: beads start parked by the plain post and one is slid to the coloured post for every point */
  if(g.rail>=10&&!flat){const bead=(X,Y,w,h,c)=>{x.fillStyle='rgba(15,3,0,.3)';x.beginPath();x.roundRect(X-w/2+h*.1,Y-h/2+h*.2,w,h,w*.45);x.fill();const bg=x.createLinearGradient(0,Y-h/2,0,Y+h/2);bg.addColorStop(0,shade(c,.1));bg.addColorStop(.22,shade(c,.55));bg.addColorStop(.5,c);bg.addColorStop(1,shade(c,-.6));x.fillStyle=bg;x.beginPath();x.roundRect(X-w/2,Y-h/2,w,h,w*.45);x.fill();x.strokeStyle='rgba(20,10,5,.35)';x.lineWidth=.6;x.stroke()};
   railBeads(g).forEach(({A,B,Y,bw,bh,pw,beads,posts})=>{
@@ -3842,6 +3856,29 @@ $('shCopy').onclick=async()=>{const t=$('shCode').value;
  try{await navigator.clipboard.writeText(t);$('shCopy').textContent='Copied'}catch(e){$('shCode').select();$('shOut').textContent='Copying was blocked here: the code is selected in the box, so copy it with Ctrl+C (or long-press on a phone).'}};
 $('shCode').addEventListener('input',()=>{$('shCopy').hidden=true});
 $('shLoad').onclick=()=>{const d=shDecode($('shCode').value);if(!d){$('shOut').textContent='That is not a setup code this page can read. A code starts with "setup-" and holds only letters, digits and hyphens.';return}shApply(d)};
+/* a copy of what this browser holds, as text: "SBN1.", the kept entries as base64, and a check sum, so a code that lost its end is noticed.
+   The loaders above check every number when the page opens again; text that could be read as markup is refused here. The practice plan is left out, since the page works it out again */
+const MVK={'sb-cg':0,'sb-mu':'your sand','sb-ec':'your bounce','sb-muc':'your puck grip','sb-lags':0,'sb-rel':'your consistency','sb-log':d=>mvN(d.r,'logged shot'),'sb-prac':d=>mvN(d.s,'practice drill'),'sb-sits':d=>mvN(d.list,'saved situation'),'sb-game':'game records'},
+ MVS=['crown','sag','ed','edL','beta','rel'],mvN=(a,n)=>Array.isArray(a)&&a.length?`${a.length} ${n}${a.length>1?'s':''}`:'',
+ mvSum=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+function mvMake(){save();const k={};for(const n in MVK){const v=localStorage.getItem(n);if(v!=null)k[n]=v}const s=JSON.parse(localStorage.getItem(SK)||'{}');
+ const b=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({k,t:{sand:s.sand,rev:s.rev,sl:Object.fromEntries(MVS.map(i=>[i,(s.sl||{})[i]]))}}))));return`SBN1.${b}.${mvSum(b)}`}
+function mvRead(t){const m=String(t||'').replace(/\s+/g,'').match(/SBN1\.([A-Za-z0-9+/=]+)\.([0-9a-z]+)/);if(!m||mvSum(m[1])!=m[2])return null;
+ try{const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0)))),k={},say=[];if(!d||!d.k||typeof d.k!='object')return null;
+  for(const n in MVK){const v=d.k[n];if(typeof v!='string'||v.length>4e5)continue;const o=JSON.parse(v),z=JSON.stringify(o);if(n!='sb-sits'&&/[<>&]|\\"/.test(z))return null;k[n]=z;const w=MVK[n],s=typeof w=='function'?w(o||{}):w;if(s)say.push(s)}
+  return{k,t:d.t&&typeof d.t=='object'?d.t:{},say:[...say,'the board settings']}}catch(e){return null}}
+/* write the entries and open the page again, so that everything is read and checked as on any visit. Entries the copy does not have stay as they are */
+function mvPut(d){const s=JSON.parse(localStorage.getItem(SK)||'{}'),T=d.t;if(typeof T.sand=='string')s.sand=T.sand;if(typeof T.rev=='boolean')s.rev=T.rev;s.sl=s.sl||{};MVS.forEach(i=>{if(T.sl&&Number.isFinite(T.sl[i]))s.sl[i]=T.sl[i]});
+ save=()=>{};for(const n in d.k)localStorage.setItem(n,d.k[n]);localStorage.setItem(SK,JSON.stringify(s));localStorage.removeItem('sb-plan')}
+const mvList=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0];
+$('mvGo').onclick=async()=>{let c;try{c=mvMake()}catch(e){$('mvOut').textContent='This browser does not let the page keep anything, so there is nothing to copy.';return}
+ $('mvCode').value=c;$('mvCode').hidden=false;const has=`It holds ${mvList(mvRead(c).say)}.`;
+ try{await navigator.clipboard.writeText(c);$('mvOut').textContent=`Copied. ${has} Send it to yourself, in an email for example, and paste it in this same place on the other device.`}
+ catch(e){$('mvCode').select();$('mvOut').textContent=`Copying was blocked here, but the code is selected in the box: copy it with Ctrl+C, or with a long press on a phone. ${has}`}};
+$('mvIn').addEventListener('input',()=>{const t=$('mvIn').value.trim(),d=t&&mvRead(t);$('mvLoad').hidden=!d;$('mvSay').textContent=!t?'':d?`This code holds ${mvList(d.say)}. They take the place of what is here.`:'That is not a whole code. It starts with "SBN1." and has to be copied to its very end.'});
+$('mvLoad').onclick=()=>{const d=mvRead($('mvIn').value);if(!d)return;try{const old=mvMake(),gone=Object.keys(d.k).filter(n=>localStorage.getItem(n)==null);mvPut(d);sessionStorage.setItem('sb-mv',JSON.stringify({old,gone,say:mvList(d.say)}));$('mvSay').textContent='Loaded. If the page does not open again by itself, reload it.';location.reload()}catch(e){$('mvSay').textContent='This browser does not let the page keep anything, so the code can\'t be loaded here.'}};
+{let u=null;try{u=JSON.parse(sessionStorage.getItem('sb-mv'))}catch(e){}if(u&&u.old){$('mvSay').textContent=`Loaded: ${u.say}.`;$('mvUndo').hidden=false;
+ $('mvUndo').onclick=()=>{const d=mvRead(u.old);if(!d)return;mvPut(d);u.gone.forEach(n=>localStorage.removeItem(n));sessionStorage.removeItem('sb-mv');location.reload()}}}
 function shFromHash(){const h=decodeURIComponent(location.hash||'');if(!/^#setup-/i.test(h))return;try{if(localStorage.getItem('sb-shared')==h.slice(1))return}catch(e){}const d=shDecode(h);
  if(!d){$('shOut').textContent='The link held a setup this page could not read, so your own settings are shown.';return}
  if(shApply(d)){shSeen(h.slice(1));$('shCode').value=h.slice(1);$('shCopy').hidden=true;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
@@ -4121,7 +4158,7 @@ const pageOf=el=>{if(el.closest('[data-in=game]')||inG&&el.closest('.stage')&&!e
 {let p='play';try{p=sessionStorage.getItem(PAGEK)||p}catch(e){}let t=null;try{t=/^#[a-z]+$/i.test(location.hash)&&document.querySelector(location.hash)}catch(e){}
  if(/^#setup/i.test(location.hash))p='play';else if(t&&pageOf(t))p=pageOf(t);pageShow(p);if(t)setTimeout(()=>{reveal(t);t.scrollIntoView()},0)}
 /* Learn, Calibrate and the install steps are sections shown one at a time. On a phone each folds to a row with its title; on a wider screen the menu picks one, and only the install steps have a row */
-const ACCT={phone:'On a phone or computer, and tips for playing at the table',techniques:'Six guided lessons on the table',practice:'What to train, what to aim for, and your progress',challenges:'Five puzzles to solve on the table',situations:'Was there a better shot? Set up a moment from a game',distance:'Why a little harder goes a lot further',curve:'Why shots drift late, and what dish and bow do',spins:'What a twist does to distance and line, and when to use it',hits:'Where both pucks go after a spinning hit',guide:'About 10 minutes with a tape measure',consistency:'Ten lags show how steady your throw is',shotlog:'Enter a real shot and see which estimate is off',cards:'Smaller effects, one card each'};
+const ACCT={phone:'On a phone or computer, and tips for playing at the table',techniques:'Six guided lessons on the table',practice:'What to train, what to aim for, and your progress',challenges:'Five puzzles to solve on the table',situations:'Was there a better shot? Set up a moment from a game',distance:'Why a little harder goes a lot further',curve:'Why shots drift late, and what dish and bow do',spins:'What a twist does to distance and line, and when to use it',hits:'Where both pucks go after a spinning hit',guide:'About 10 minutes with a tape measure',consistency:'Ten lags show how steady your throw is',shotlog:'Enter a real shot and see which estimate is off',cards:'Smaller effects, one card each',move:'Measurements, shot log and records'};
 function accShow(sec,on){document.querySelectorAll('section.acc').forEach(s=>{if(s!=sec&&s.closest('[data-page]')!=sec.closest('[data-page]'))return;const o=s==sec&&on;s.classList.toggle('open',o);s.querySelector('.acch button').setAttribute('aria-expanded',o);const l=document.querySelector(`nav .sub a[href="#${s.id}"]`);if(l)o?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')});if(accOn){try{on?sessionStorage.setItem('sb-sec',sec.id):sessionStorage.removeItem('sb-sec')}catch(e){}if(on)secDraw()}}
 const WIDE=matchMedia('(min-width:601px)');
 /* a wider screen always shows one section: the first until another is picked */
