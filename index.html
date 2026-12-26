@@ -643,7 +643,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="220" data-d="2026-12-26">Build 220 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="222" data-d="2026-12-26">Build 222 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -2689,7 +2689,7 @@ function g3Sync(){const live=runs.length&&!runs[0].kept&&runs[0].res.Q.length==B
  const show=(p,P,ex,dt)=>{const a=at(P,Math.min(P.length-1,T/dt));ex&&T>=ex.t?p.fall(ex,a[2],Math.min(1,(T-ex.t)/DROP)):p.at(a[0],a[1],a[2]);return p};
  if(!live)BOARD.forEach(b=>put(PCOL[b.c]).at(b.x,b.y,0));else runs.forEach(run=>run.res.Q.forEach((q,i)=>show(put(PCOL[BOARD[i].c]),q,run.res.others[i].ex,run.res.dtR)));
  let lead=null;runs.forEach(run=>{if(!run.kept){const p=show(put(run.c,1),run.res.P,run.res.ex,run.res.dtR);if(!many)lead=p}});
- {const q=gReady();if(q)put(q.c,1).at(q.x,q.y,0);const t=inG&&GM.tg,TH=window.THREE3;if(t&&!W3.tg){W3.tg=new TH.Mesh(new TH.RingGeometry(.9,1,64),new TH.MeshBasicMaterial({color:0x12783a,transparent:true,opacity:.9,depthWrite:false}));W3.tg.add(new TH.Mesh(new TH.CircleGeometry(.9,64),new TH.MeshBasicMaterial({color:0x1e9e50,transparent:true,opacity:.38,depthWrite:false})));W3.tg.rotation.x=-Math.PI/2;W3.scene.add(W3.tg)}if(W3.tg){W3.tg.visible=!!t;if(t){W3.tg.position.set(t.x,.0006,-t.y);W3.tg.scale.setScalar(t.r)}}
+ {const q=gReady();if(q)put(q.c,1).at(q.x,q.y,0);const t=inG&&GM.tg,TH=window.THREE3;if(t&&!W3.tg){/* the ring is cut off at the board's edges instead of hanging out over the gutter */const V=(a,b,d)=>new TH.Plane(new TH.Vector3(a,0,b),d),cut=[V(-1,0,L),V(0,1,WH),V(0,-1,WH)];g3Ren.localClippingEnabled=true;W3.tg=new TH.Mesh(new TH.RingGeometry(.9,1,64),new TH.MeshBasicMaterial({color:0x12783a,transparent:true,opacity:.9,depthWrite:false,clippingPlanes:cut}));W3.tg.add(new TH.Mesh(new TH.CircleGeometry(.9,64),new TH.MeshBasicMaterial({color:0x1e9e50,transparent:true,opacity:.38,depthWrite:false,clippingPlanes:cut})));W3.tg.rotation.x=-Math.PI/2;W3.scene.add(W3.tg)}if(W3.tg){W3.tg.visible=!!t;if(t){W3.tg.position.set(t.x,.0006,-t.y);W3.tg.scale.setScalar(t.r)}}
   /* while a finger holds the puck: a line straight up the table from it, to line it up with */
   const al=!!(gF&&GS.line&&q);if(al&&!W3.al){const g=new TH.PlaneGeometry(1,1);g.translate(.5,0,0);W3.al=new TH.Mesh(g,new TH.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,depthWrite:false}));W3.al.rotation.x=-Math.PI/2;W3.scene.add(W3.al)}if(W3.al){W3.al.visible=al;if(al){W3.al.position.set(q.x+R,.0008,-q.y);W3.al.scale.set(L-q.x-R,.007,1)}}}
  for(let i=k;i<W3.pucks.length;i++)W3.pucks[i].show(false);
