@@ -629,7 +629,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="206" data-d="2026-12-26">Build 206 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="208" data-d="2026-12-26">Build 208 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -751,7 +751,7 @@ const room=new THREE.Group();scene.add(room);
  w(X,L/2,a.z,0);w(X,L/2,b.z,Math.PI);w(Zw,a.x,0,Math.PI/2);w(Zw,b.x,0,-Math.PI/2);
  /* pairs of short ceiling lights */
  const lm=new THREE.MeshBasicMaterial({color:new THREE.Color(14,13.8,13.2)}),g=new THREE.PlaneGeometry(.62,.1);
- for(const x of[-2.3,-.2,1.9,4,6.1])for(const z of[-1.75,.55,2.5])for(const o of[-.13,.13]){const m=both(add(g,lm,{to:room}));m.rotation.x=Math.PI/2;m.position.set(x,b.y-.004,z+o)}
+ /* the glow on the lacquer (PLANAR) uses the same places */for(const x of[-2.3,-.2,1.9,4,6.1])for(const z of[-1.75,.55,2.5])for(const o of[-.13,.13]){const m=both(add(g,lm,{to:room}));m.rotation.x=Math.PI/2;m.position.set(x,b.y-.004,z+o)}
  const sh=add(new THREE.PlaneGeometry(5.4,2.1),new THREE.MeshBasicMaterial({map:tex(TEXS.under(),false),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.set(L/2,a.y+.003,0)}
 /* what shiny things mirror: the room seen from above the middle of the board, taken once */
 const cap=new THREE.WebGLCubeRenderTarget(512,{type:THREE.HalfFloatType}),cc=new THREE.CubeCamera(.05,30,cap);cc.position.copy(ROOM.c);scene.add(cc);cc.update(renderer,scene);scene.remove(cc);
@@ -789,11 +789,12 @@ const SAND2=k=>`{vec3 g1=texture2D(tSand,vW.xz*8.).rgb,g2=texture2D(tSand,mat2(.
 /* the lacquer mirrors the pucks, the ceiling lights and the walls: a second small picture, drawn from below the board every frame, blurred by the sand */
 const PLANAR=`vec4 q=refM*vec4(vW,1.);vec2 uv=q.xy/q.w;vec2 nz=texture2D(tSand,vW.xz*8.).rg-vec2(.5,.0);float ld=1.4+roughness*2.4;vec2 px=exp2(ld)*.55/vec2(textureSize(tRef,0));
  uv+=vec2(nz.r)*px*1.6;vec3 cc=(textureLod(tRef,uv+px*vec2(.9,.4),ld).rgb+textureLod(tRef,uv+px*vec2(-.4,.9),ld).rgb+textureLod(tRef,uv+px*vec2(-.9,-.4),ld).rgb+textureLod(tRef,uv+px*vec2(.4,-.9),ld).rgb)*.25;
- /* a lamp is a glow with soft sides on lacquer dulled by sand, and every grain and scratch breaks it up */
- vec3 gl=min(textureLod(tRef,uv+px*2.,ld+2.6).rgb,vec3(12.));cc=min(cc,vec3(9.));float hot=smoothstep(.5,2.2,max(gl.g,cc.g));vec2 gx=dFdx(vW.xz),gy=dFdy(vW.xz);
- if(hot>0.){gl=gl*.55+min(textureLod(tRef,uv-px*3.,ld+3.9).rgb,vec3(12.))*.45;const vec2 A=vec2(5.,13.),B=vec2(17.,41.),C=vec2(43.,83.);
+ /* a lamp is a glow with soft, round sides on lacquer dulled by sand, and every grain and scratch breaks it up. The lamps hang in even rows (see the room), so the glow is worked out from where the mirrored line of sight meets the ceiling, without looking anything up */
+ vec3 rv=reflect(normalize(vW-cameraPosition),vec3(0.,1.,0.));vec2 cp=vW.xz+rv.xz*(${ROOM.b.y.toFixed(3)}-vW.y)/max(rv.y,.05);cp.x-=clamp(floor((cp.x+2.3)/2.1+.5),0.,4.)*2.1-2.3;
+ vec3 dz=(vec3(cp.y)-vec3(-1.75,.55,2.5))/.3;float gl=2.9*exp(-cp.x*cp.x/.24)*dot(exp(-dz*dz),vec3(1.));vec2 gx=dFdx(vW.xz),gy=dFdy(vW.xz);cc=min(cc,vec3(.8));
+ if(gl>.02){const vec2 A=vec2(5.,13.),B=vec2(17.,41.),C=vec2(43.,83.);
   float gr=mix(.38,1.18,smoothstep(.34,.6,textureGrad(tNoise,vW.xz*A,gx*A,gy*A).r*.3+textureGrad(tNoise,vW.xz*B+.37,gx*B,gy*B).r*.4+textureGrad(tNoise,vW.xz*C+.71,gx*C,gy*C).r*.3+nz.r*.12));
-  cc=mix(cc,(cc*.35+gl*1.5)*gr*vec3(.86,1.,1.2),hot);}vec4 envMapColor=vec4(cc,1.);`;
+  cc+=gl*gr*vec3(1.5,1.72,2.05);}vec4 envMapColor=vec4(cc,1.);`;
 /* flat four-cornered faces with picture corners */
 const quads=Q=>{const p=[],u=[],ix=[];Q.forEach(([P,T],i)=>{P.forEach(q=>p.push(...q));T.forEach(q=>u.push(...q));ix.push(i*4,i*4+1,i*4+2,i*4,i*4+2,i*4+3)});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));g.setIndex(ix);g.computeVertexNormals();return g};
 const board=new THREE.Group();scene.add(board);const e=.0022;
@@ -843,7 +844,7 @@ let setBeads;
  const im=new THREE.InstancedMesh(sg,patch(std({color:'#fff',roughness:.32}),{}),42),post={},COLR={r:'#c8202e',b:'#2a5bd7'},C=new THREE.Color();
  const RODS=[[.22,.82,-GY-RW*.5,1,'r'],[L-.82,L-.22,GY+RW*.5,-1,'b']];
  for(const[a,b,z,o,who]of RODS){const c=add(new THREE.CylinderGeometry(.003,.003,b-a,10),rod);c.rotation.z=Math.PI/2;c.position.set((a+b)/2,by,z);
-  for(const x of[a,b]){const p=add(new THREE.CylinderGeometry(.0115,.0125,.036,20),wd);p.position.set(x,RAIL+.017,z);p.castShadow=true;if(x==(o>0?a:b))post[who]=p}}
+  for(const x of[a,b]){const p=add(new THREE.CylinderGeometry(.0115,.0125,.036,20),wd);p.position.set(x,RAIL+.017,z);/* no shadow: it fell on the sand as a stray brown spot */if(x==(o>0?a:b))post[who]=p}}
  /* n: the match score, {r, b}, one bead slid to the coloured post for each point; none = as they happen to lie */
  setBeads=n=>{let k=0;for(const[a,b,z,o,who]of RODS){post[who].material=n?(post[who+'M']=post[who+'M']||patch(std({color:COLR[who],roughness:.35}),{})):wd;
    for(let i=0;i<21;i++){const j=n?(i<n[who]?i:(b-a-.023)/.0165-22.2+i):i<12?i:i<16?i+1.5:i+1.5+(i>18?.6:0),x=o>0?a+.021+.0165*j:b-.021-.0165*j;im.setMatrixAt(k,M.makeScale(.0083,.0125,.0125).setPosition(x,by,z));im.setColorAt(k++,C.set(i<16?'#dcb67e':'#1b1714'))}}
@@ -1043,12 +1044,12 @@ function solidPuck(rad,el,la,ph,col){
   if(!hit){const u=(r-CAPR)/CAPA,v=(z-PB)/CAPB;cap=z>PB+.01&&Math.abs(u*u*u)+Math.abs(v*v*v)<1.4}
   if(cap){const u=(r-CAPR)/CAPA,v=(z-PB)/CAPB;nr=u*Math.abs(u)/CAPA;nz=v*Math.abs(v)/CAPB}else{const rd=z<PB/2?.15:.06,a=Math.max(0,r-1+rd),b=Math.max(0,Math.abs(z-PB/2)-PB/2+rd)*(z<PB/2?-1:1);nr=a;nz=b;if(!a&&!b)nz=1;/* the wall is very slightly barrelled, so its upper part mirrors the room and not only the board */if(nr&&!b)nz=nr*(.4*Math.pow(Math.max(0,z/PB),3)-.04)}
   let nx=nr*ex,ny=nr*ey,l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;
-  if(cap&&rad>9){const e=.012,b0=bump(x,y),bx=(bump(x+e,y)-b0)/e,by=(bump(x,y+e)-b0)/e;nx-=bx*nz;ny-=by*nz;l=Math.hypot(nx,ny,nz);nx/=l;ny/=l;nz/=l}
+  if(cap&&rad>9){const e=.012,b0=bump(x,y),bx=(bump(x+e,y)-b0)/e,by=(bump(x,y+e)-b0)/e;nx-=bx*nz*2.1;ny-=by*nz*2.1;l=Math.hypot(nx,ny,nz);nx/=l;ny/=l;nz/=l}
   /* the mirrored line of sight, and how much lamp it catches */
   const dn=ny*ce-nz*se,rx=-2*dn*nx,ry=ce-2*dn*ny,rz=-se-2*dn*nz,s1=Math.max(0,rx*L1[0]+ry*L1[1]+rz*L1[2]),s2=Math.max(0,rx*L2[0]+ry*L2[1]+rz*L2[2]),s3=Math.max(0,rx*L3[0]+ry*L3[1]+rz*L3[2]);
   let R0,G0,B0;const ao=Math.min(1,.35+z*2.6);
   if(cap){/* glossy plastic: its own colour lit by the lamps, with sharp highlights and a paler rim where it turns away from the eye */
-   const df=.34+.62*Math.max(0,nx*L1[0]+ny*L1[1]+nz*L1[2])+.18*Math.max(0,nx*L2[0]+ny*L2[1]+nz*L2[2]),hole=r<CAPR?.45+.55*Math.min(1,Math.max(0,(z-PB)/CAPB)):.6+.4*Math.min(1,Math.max(0,(z-PB)/CAPB*1.6)),k=df*hole*1.06,sp=(Math.pow(s1,70)*230+Math.pow(s2,90)*170+Math.pow(s3,90)*120+Math.pow(s1,9)*22)*hole,fr=Math.pow(1-Math.min(1,Math.abs(dn)),4)*46*hole;
+   const df=.34+.62*Math.max(0,nx*L1[0]+ny*L1[1]+nz*L1[2])+.18*Math.max(0,nx*L2[0]+ny*L2[1]+nz*L2[2]),hole=r<CAPR?.45+.55*Math.min(1,Math.max(0,(z-PB)/CAPB)):.6+.4*Math.min(1,Math.max(0,(z-PB)/CAPB*1.6)),k=df*hole*1.06,sp=(Math.pow(s1,42)*250+Math.pow(s2,60)*190+Math.pow(s3,60)*140+Math.pow(s1,9)*22)*hole,fr=Math.pow(1-Math.min(1,Math.abs(dn)),4)*46*hole;
    R0=cr*k+sp+fr;G0=cg*k+sp*.97+fr*.95;B0=cb*k+sp*.93+fr*.92}
   else{/* polished steel: it shows the pale board below, the dim room at eye level and the ceiling lamps above */
    const az=Math.atan2(ry,rx)-la;let R1,G1,B1;
@@ -1183,8 +1184,8 @@ function paint(tc,zm,flat){const tx=tc.getContext('2d');
   const sideH=top-ti,len=r-l;
   /* one even bed of tan sand all the way round, thin enough for the carpet to show through, with ripples and patches where hands and pucks have pushed it about */
   const wE=l-gi,Ht=bo-ti,Ws=go-gi,aS=2*Ws*sideH,aE=2*wE*(Ht-2*sideH),spot=()=>{if(rnd()*(aS+aE)<aS)return[gi+rnd()*Ws,rnd()<.5?ti+rnd()*sideH:bo-rnd()*sideH,0];return[rnd()<.5?gi+rnd()*wE:go-rnd()*wE,top+rnd()*(bot-top),1]};
-  x.save();x.beginPath();x.rect(gi,ti,Ws,Ht);x.rect(l,top,len,bot-top);x.clip('evenodd');x.fillStyle='rgba(198,160,112,.6)';x.fillRect(gi,ti,Ws,Ht);
-  for(let k=0,n=Math.min(700,Math.round((aS+aE)/(sideH*sideH)*5));k<n;k++){const wt=k%2,[px,py,e]=spot(),lg=sideH*(.3+rnd()*.7),sh=sideH*(.08+rnd()*.14);x.save();x.translate(px,py);x.rotate((rnd()-.5)*.8);x.scale(e?sh:lg,e?lg:sh);const q=x.createRadialGradient(0,0,0,0,0,1);q.addColorStop(0,wt?'rgba(244,238,226,.42)':'rgba(142,98,56,.26)');q.addColorStop(1,wt?'rgba(244,238,226,0)':'rgba(142,98,56,0)');x.fillStyle=q;x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore()}
+  x.save();x.beginPath();x.rect(gi,ti,Ws,Ht);x.rect(l,top,len,bot-top);x.clip('evenodd');x.fillStyle='rgba(190,144,92,.7)';x.fillRect(gi,ti,Ws,Ht);
+  for(let k=0,n=Math.min(700,Math.round((aS+aE)/(sideH*sideH)*5));k<n;k++){const wt=k%2,[px,py,e]=spot(),lg=sideH*(.3+rnd()*.7),sh=sideH*(.08+rnd()*.14);x.save();x.translate(px,py);x.rotate((rnd()-.5)*.8);x.scale(e?sh:lg,e?lg:sh);const q=x.createRadialGradient(0,0,0,0,0,1);q.addColorStop(0,wt?'rgba(240,226,200,.15)':'rgba(132,86,44,.14)');q.addColorStop(1,wt?'rgba(244,238,226,0)':'rgba(142,98,56,0)');x.fillStyle=q;x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore()}
   x.restore();
   /* the white beads roll on and gather in a wavering line along the foot of the wall */
   {const m=sideH*.13,n=Math.min(9000,(len+BH)*2.4),W2=go-gi-2*m,H2=bo-ti-2*m,P2=2*(W2+H2),ph=[rnd()*7,rnd()*7,rnd()*7];for(let i=0;i<n;i++){let t=rnd()*P2;const u=t/P2*2*Math.PI,wv=sideH*(.05*Math.sin(u*9+ph[0])+.035*Math.sin(u*23+ph[1])),den=.55+.45*Math.sin(u*7+ph[2]);if(rnd()>den+.25)continue;const o=wv+(rnd()+rnd()-1)*sideH*.11;let X,Y;if(t<W2){X=gi+m+t;Y=ti+m+o}else if((t-=W2)<H2){X=go-m-o;Y=ti+m+t}else if((t-=H2)<W2){X=go-m-t;Y=bo-m-o}else{t-=W2;X=gi+m+o;Y=bo-m-t}x.globalAlpha=.35+rnd()*.5;x.fillStyle=BEAD[(rnd()*4)|0];const z=Math.max(.6,g.sx*.0012)*(.6+rnd()*.8);x.fillRect(X,Y,z,z)}x.globalAlpha=1}
@@ -1198,17 +1199,17 @@ function paint(tc,zm,flat){const tx=tc.getContext('2d');
    x.fillRect(u>0?l:l-k,top,r-l+k,bot-top+k)}
   x.restore()}
  x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=6*d;x.shadowOffsetY=2*d;x.shadowOffsetX=0;x.fillStyle='#d9b583';x.fillRect(l,top,r-l,bot-top);x.restore();
- /* pale maple butcher-block playfield as in the photos: fourteen narrow glued strips (about 2.7 cm each) with short staggered pieces, each with its own tone and grain: fine wavy lines, darker streaks and the odd flame */
- const ns=14,sh=(bot-top)/ns,tones=['#ead3a9','#e3c798','#efdcb8','#dcbd8e','#e8cfa2','#f0deba','#e0c294','#e9d2a8','#e5ca9c','#d9b888','#ecd8b0','#e2c597','#ead4ab','#dec092'],len=r-l;
+ /* pale maple butcher-block playfield as in the photos: eighteen narrow glued strips (about 2 cm each) with short staggered pieces, each with its own tone and grain: fine wavy lines, darker streaks and the odd flame */
+ const ns=18,sh=(bot-top)/ns,TN=['#e4c793','#e0c18b','#e8cd9c','#dab981','#e3c591','#ead0a1','#dfc08a','#e5c996','#e1c38e','#d8b67d','#e7cc9a','#dfc089','#e5c895','#dcbc85'],tones=[...Array(ns)].map((_,i)=>TN[i*5%14]),len=r-l;
  for(let i=0;i<ns;i++){const y0=top+i*sh;x.save();x.beginPath();x.rect(l,y0,len,sh+.5);x.clip();
   const sg=x.createLinearGradient(0,y0,0,y0+sh);sg.addColorStop(0,tones[i]);sg.addColorStop(.5,shade(tones[i],-.03));sg.addColorStop(1,tones[i]);x.fillStyle=sg;x.fillRect(l,y0,len,sh+.5);
   const nl=Math.max(3,Math.round(sh/3.2));for(let k=0;k<nl;k++){const yy=y0+sh*(k+rnd())/nl,amp=.3+rnd()*1.2,wl=60+rnd()*220,ph=rnd()*7;x.strokeStyle=`rgba(${rnd()<.75?'140,88,40':'255,240,215'},${.05+rnd()*.12})`;x.lineWidth=.4+rnd()*.7;x.beginPath();for(let X=l;X<=r+8;X+=8){const Y=yy+amp*Math.sin(X/wl+ph)+amp*.4*Math.sin(X/(wl*.37)+ph*2);X==l?x.moveTo(X,Y):x.lineTo(X,Y)}x.stroke()}
   /* butt joints: pieces 60 to 170 cm long, the odd one a shade darker */
   for(let jx=l+rnd()*len*.3;jx<r-4;){const nx=Math.min(r,jx+g.sx*(.6+rnd()*1.1));/* every piece comes from another part of the tree: its own stretch of grain, a little lighter or darker than its neighbours */
-   {const W=woodGrain(),pl=(nx-jx)/g.sx*1000,sw=Math.min(1000,pl),ph=86,tone=rnd();x.globalAlpha=.55+rnd()*.4;x.drawImage(W,rnd()*(1024-sw),rnd()*(384-ph),sw,ph,jx,y0,nx-jx,sh+.5);x.globalAlpha=1;x.fillStyle=tone<.5?`rgba(128,76,30,${(.5-tone)*(tone<.1?.6:.34)})`:`rgba(255,244,214,${(tone-.5)*.34})`;x.fillRect(jx,y0,nx-jx,sh+.5)}x.strokeStyle='rgba(110,68,30,.28)';x.lineWidth=1;x.beginPath();x.moveTo(jx,y0);x.lineTo(jx,y0+sh);x.stroke();jx=nx}
+   {const W=woodGrain(),pl=(nx-jx)/g.sx*1000,sw=Math.min(1000,pl),ph=86,tone=rnd();x.globalAlpha=.3+rnd()*.3;x.drawImage(W,rnd()*(1024-sw),rnd()*(384-ph),sw,ph,jx,y0,nx-jx,sh+.5);x.globalAlpha=1;x.fillStyle=tone<.5?`rgba(140,84,34,${(.5-tone)*(tone<.1?.42:.26)})`:`rgba(255,240,206,${(tone-.5)*.26})`;x.fillRect(jx,y0,nx-jx,sh+.5)}x.strokeStyle='rgba(110,68,30,.28)';x.lineWidth=1;x.beginPath();x.moveTo(jx,y0);x.lineTo(jx,y0+sh);x.stroke();jx=nx}
   x.restore();x.strokeStyle='rgba(110,68,30,.28)';x.lineWidth=.8;x.beginPath();x.moveTo(l,y0);x.lineTo(r,y0);x.stroke()}
  /* lacquer: a broad soft reflection of the room light along the board, and a slight darkening towards the edges */
- const gl=x.createLinearGradient(0,top,0,bot);gl.addColorStop(0,'rgba(255,255,255,.3)');gl.addColorStop(.18,'rgba(255,255,255,.06)');gl.addColorStop(.42,'rgba(255,255,255,0)');gl.addColorStop(.85,'rgba(120,70,30,.06)');gl.addColorStop(1,'rgba(90,50,20,.16)');x.fillStyle=gl;x.fillRect(l,top,len,bot-top);
+ const gl=x.createLinearGradient(0,top,0,bot);gl.addColorStop(0,'rgba(255,250,236,.2)');gl.addColorStop(.18,'rgba(255,250,236,.05)');gl.addColorStop(.42,'rgba(255,255,255,0)');gl.addColorStop(.85,'rgba(120,70,30,.06)');gl.addColorStop(1,'rgba(90,50,20,.16)');x.fillStyle=gl;x.fillRect(l,top,len,bot-top);
  for(const[c0,w0]of[[.22,.14],[.63,.09]]){const sp=x.createLinearGradient(l+len*(c0-w0),0,l+len*(c0+w0),0);sp.addColorStop(0,'rgba(255,255,255,0)');sp.addColorStop(.5,'rgba(255,255,255,.1)');sp.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=sp;x.fillRect(l+len*(c0-w0),top,len*w0*2,bot-top)}
  /* a light dusting of sand: tiny white beads and fewer brown nutshell flecks, fine enough not to look like dirt */
  const ar=len*(bot-top);
@@ -1217,7 +1218,7 @@ function paint(tc,zm,flat){const tx=tc.getContext('2d');
  x.fillStyle='rgba(120,74,38,.35)';for(let i=0;i<Math.min(1200,ar/320);i++){const s=.45+rnd()*.6;x.fillRect(l+rnd()*len,top+rnd()*(bot-top),s,s*(.5+rnd()*.6))}
  x.strokeStyle='rgba(70,40,18,.55)';x.lineWidth=1;x.strokeRect(l+.5,top+.5,len-1,bot-top-1);
  /* pools of light from three lamps hung over the table, falling off between them and towards the edges */
- {x.save();x.beginPath();x.rect(l,top,len,bot-top);x.clip();x.globalCompositeOperation='multiply';const q=x.createLinearGradient(l,0,r,0);LAMPX.forEach((k,i)=>{q.addColorStop(k,'#ffffff');if(i)q.addColorStop((k+LAMPX[i-1])/2,'#ddd0be')});q.addColorStop(0,'#cdbda6');q.addColorStop(1,'#d4c5ae');x.fillStyle=q;x.fillRect(l,top,len,bot-top);
+ {x.save();x.beginPath();x.rect(l,top,len,bot-top);x.clip();x.globalCompositeOperation='multiply';const q=x.createLinearGradient(l,0,r,0);LAMPX.forEach((k,i)=>{q.addColorStop(k,'#ffffff');if(i)q.addColorStop((k+LAMPX[i-1])/2,'#ebdfc9')});q.addColorStop(0,'#dccbae');q.addColorStop(1,'#e0d0b4');x.fillStyle=q;x.fillRect(l,top,len,bot-top);
   x.globalCompositeOperation='soft-light';LAMPX.forEach(k=>{x.save();x.translate(l+len*k,(top+bot)/2);x.scale(len*.17,(bot-top)*.62);const c=x.createRadialGradient(0,0,0,0,0,1);c.addColorStop(0,'rgba(255,250,232,.6)');c.addColorStop(1,'rgba(255,250,232,0)');x.fillStyle=c;x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore()});x.restore();
   if(!flat)[.3,.68].forEach(k=>{x.globalAlpha=.3;x.drawImage(glare(),l+len*k-g.sx*.26,H/2-(PL?-1:1)*g.sx*.09-g.sx*.07,g.sx*.52,g.sx*.14);x.globalAlpha=1});
   /* the playfield's rounded edge: bright on the lamp's side, dark on the other */
