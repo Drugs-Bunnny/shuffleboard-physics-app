@@ -250,13 +250,15 @@ html[data-view=game] .hero{min-height:calc(100svh - 50px)}
 html[data-game=on]{overflow:hidden}html[data-game=on] #nav,html[data-game=on] .stage>:not(#glFig,#altFig){display:none!important}
 html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixed;inset:0;z-index:30;width:100%;height:100vh;height:100dvh;margin:0;border-radius:0;box-shadow:none}html[data-game=on] :is(#gl,#alt){touch-action:none;cursor:grab;outline:0;user-select:none;-webkit-user-select:none}
 #gTop{position:fixed;inset:0;z-index:31;pointer-events:none;padding:calc(10px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;align-items:flex-start}
-#gBack{pointer-events:auto;position:absolute;left:12px;width:46px;height:46px;padding:0;border-radius:50%;border:0;background:#0009;color:#fff;font-size:22px;line-height:1}#gBack:hover{background:#000c}
+#gBack,#gSet{pointer-events:auto;position:absolute;left:12px;width:46px;height:46px;padding:0;border-radius:50%;border:0;background:#0009;color:#fff;font-size:22px;line-height:1}#gSet{left:auto;right:12px}:is(#gBack,#gSet):hover{background:#000c}@media(max-width:385px){#gTop #score:not([hidden]){gap:5px}#gTop .sc{padding:2px 8px!important;gap:5px!important;font-size:14px!important}}
 #gTop #score:not([hidden]){display:flex!important;gap:8px}#gTop .sc{display:flex;align-items:center;gap:7px;min-height:46px;padding:2px 14px;border-radius:23px;border:2px solid transparent;color:#fff;font-size:15px}#gTop .sc b{font:600 26px/1 Oswald,sans-serif;flex:none}#gTop .sc.r{background:#a81f2d}#gTop .sc.b{background:#2347a8}#gTop .sc.g0{background:#000a}#gTop .sc.on{border-color:#fff}
 #gTop #scT{position:absolute;left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));margin:0 auto;width:fit-content;max-width:min(92%,560px);padding:9px 16px;border-radius:14px;background:#000a;color:#fff;font-size:17px;line-height:1.35;text-align:center}#gTop #scT:empty{display:none}#gTop #scN:not([hidden]){pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));min-width:200px;min-height:52px;font-size:19px}#gTop #score:has(#scN:not([hidden])) #scT{bottom:calc(84px + env(safe-area-inset-bottom))}
 .gsp{pointer-events:auto;position:absolute;bottom:calc(104px + env(safe-area-inset-bottom));width:60px;height:60px;padding:0;border-radius:50%;border:2px solid transparent;background:#000a;color:#fff;font-size:26px;line-height:1;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.gsp:hover{background:#000c}#gSpL{left:max(12px,calc(50% - 330px))}#gSpR{right:max(12px,calc(50% - 330px))}.gsp small{display:block;font:600 12px/1 "Source Sans 3",sans-serif;margin-top:3px}.gsp.on{background:#a81f2a;border-color:#fff}
 @media(orientation:landscape){#gTop{justify-content:flex-start;padding-left:70px}}/* clear of the far end of the table */
 #gHome h2{color:#fff;margin:4px 0 14px}.gcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gc{background:#00000030;border:1px solid #ffffff24;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start}.gc h3{margin:0 0 4px;font-size:22px;color:#fff}.gc p{margin:0 0 12px;font-size:16px;line-height:1.35;color:#e3cfb2}.gc .gb{color:var(--maple);font-weight:600;margin:10px 0 0;font-size:15px}.gc .seg{margin-bottom:12px;gap:6px}.gc .seg button{padding:6px 12px;min-height:42px}.gc>.primary{width:100%;margin-top:auto}
 .glv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}.glv button{padding:4px 2px;min-height:52px;font:600 20px/1.1 Oswald,sans-serif}.glv small{display:block;font:400 13px/1.2 "Source Sans 3",sans-serif;color:var(--maple)}.glv button.primary small{color:#fff}
+.ghh{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}.ghh button{min-height:40px;padding:4px 12px}#gHome .ghh h2{margin:0}
+#gOpt{width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;padding:16px 18px;border:1px solid #ffffff30;border-radius:16px;background:#3a150f;color:#fff}#gOpt::backdrop{background:#0008}#gOpt h3{margin:0 0 10px;font-size:24px;color:#fff}.go{margin-bottom:14px}.go b,.go label{display:block;margin-bottom:6px;font:600 16px/1.3 "Source Sans 3",sans-serif;color:#fff}.go output{color:#e3cfb2;font-weight:400}.go .seg{display:flex;flex-wrap:wrap;gap:6px}.go .seg button{flex:1 1 auto;padding:6px 4px;min-height:42px;font-size:15px}.go input{width:100%;margin:0}#gOpt p{margin:0 0 12px;font-size:15px;line-height:1.35;color:#e3cfb2}.gob{display:flex;gap:10px}.gob button{flex:1;min-height:46px}
 #gCont{width:100%;margin-bottom:12px;font-size:18px}
 @media(max-width:600px){.gc{padding:12px}.gc.w{grid-column:1/-1}.gc .seg{width:100%;flex-wrap:nowrap}.gc .seg button{flex:1 1 auto;padding:6px 4px;font-size:15px}html[data-view=game] .hero{padding-bottom:16px}}
 </style></head><body>
@@ -270,7 +272,15 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 <h1>Shuffleboard shot physics<span class="bnum" id="bnum"></span></h1>
 <p class="lede">Your 12 ft Nordic Standard, drawn to scale. Set a throw and press <b>Shoot</b>.</p>
 <div id="gHome" data-in="game" hidden></div>
-<div id="gTop" data-in="game" hidden><button id="gBack" aria-label="Back to the games">‹</button><button class="gsp" id="gSpL" data-s="1"></button><button class="gsp" id="gSpR" data-s="-1"></button></div>
+<div id="gTop" data-in="game" hidden><button id="gBack" aria-label="Back to the games">‹</button><button class="gsp" id="gSpL" data-s="1"></button><button class="gsp" id="gSpR" data-s="-1"></button><button id="gSet" data-gset aria-label="Table and shot options">⚙</button></div>
+<dialog id="gOpt" data-in="game" aria-labelledby="gOptH"><h3 id="gOptH">Table and shot</h3>
+<div class="go"><b id="goS">Sand</b><div class="seg" id="goSand" role="group" aria-labelledby="goS"></div></div>
+<div class="go"><label for="goCrown">Board curve <output id="goCrownO"></output></label><input id="goCrown" type="range" min="-3" max="3" step="0.05"></div>
+<div class="go"><b id="goP">The same flick goes</b><div class="seg" id="goPw" role="group" aria-labelledby="goP"><button data-w="-1">Shorter</button><button data-w="0">Normal</button><button data-w="1">Longer</button></div></div>
+<div class="go"><label for="goRel">Let go <output id="goRelO"></output></label><input id="goRel" type="range" min="5" max="45" step="1"></div>
+<div class="go"><b id="goN">Sound</b><div class="seg" id="goSnd" role="group" aria-labelledby="goN"><button data-n="1">On</button><button data-n="0">Off</button></div></div>
+<p>The table and shot settings are for games only. Play keeps its own.</p>
+<div class="gob"><button id="goRs">Reset</button><button class="primary" id="goOk">Done</button></div></dialog>
 <div class="viewrow" id="viewRow"><div class="seg vseg" id="viewSeg" role="group" aria-label="Table view"><button data-v="top" aria-pressed="true">Top down</button><button data-v="3d" aria-pressed="false">3D</button><button data-v="shoot" aria-pressed="false">Shooter's eye</button><button data-v="curve" aria-pressed="false">Curve, exaggerated</button></div>
 <button id="vwMore" aria-expanded="false" aria-controls="viewRow">More ▾</button>
 <div class="seg vseg" id="dirSeg" role="group" aria-label="Which way the table lies in Top down"><button data-d="h" aria-pressed="true">↔ Horizontal</button><button data-d="v" aria-pressed="false">↕ Vertical</button></div></div>
@@ -617,7 +627,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="166" data-d="2026-12-26">Build 166 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="168" data-d="2026-12-26">Build 168 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -3786,7 +3796,7 @@ function shFromHash(){const h=decodeURIComponent(location.hash||'');if(!/^#setup
 window.addEventListener('hashchange',()=>{if(/^#setup/i.test(location.hash)&&!$('shCode').value.endsWith(location.hash.slice(1))){pageShow('play');shFromHash()}});
 /* ---------- remember settings in this browser ---------- */
 const SL=['v','y0','rel','push','spin','crown','sag','ed','edL','beta','lh','hoff','rerr'],SK='sb-settings';
-function save(){try{localStorage.setItem(SK,JSON.stringify({sl:{...Object.fromEntries(SL.map(id=>[id,+$(id).value])),...(PW?PW.sl:{})},sand:$('sand').value,shot:PW?PW.shot:shot,rev,lumpy,lumpSeed,hs,addCol,rndFront,cloud:cloudShow,ghost:ghostShow,nrg:nrgShow,hb:hbShow,rp:rpShow,wy:wyShow,zoom:zoomOn,board:PW?PW.BOARD:BOARD,gm:PW?PW.GM:GM}))}catch(e){}if(inG)gSave()}
+function save(){try{localStorage.setItem(SK,JSON.stringify({sl:{...Object.fromEntries(SL.map(id=>[id,+$(id).value])),...(PW?PW.sl:{})},sand:PW?PW.sand:$('sand').value,shot:PW?PW.shot:shot,rev,lumpy,lumpSeed,hs,addCol,rndFront,cloud:cloudShow,ghost:ghostShow,nrg:nrgShow,hb:hbShow,rp:rpShow,wy:wyShow,zoom:zoomOn,board:PW?PW.BOARD:BOARD,gm:PW?PW.GM:GM}))}catch(e){}if(inG)gSave()}
 /* a game read back from storage, checked field by field */
 const gmRead=g=>{const num=v=>typeof v=='number'&&isFinite(v);return g&&g.on===true&&g.sc&&num(g.sc.r)&&num(g.sc.b)&&g.left&&num(g.left.r)&&num(g.left.b)&&['r','b'].includes(g.turn)&&['r','b'].includes(g.first)&&num(g.round)?{on:true,sc:{r:g.sc.r,b:g.sc.b},left:{r:g.left.r,b:g.left.b},turn:g.turn,first:g.first,round:g.round,roundOver:!!g.roundOver,over:!!g.over,busy:false,msg:typeof g.msg=='string'?g.msg:'',last:['r','b'].includes(g.last)?g.last:null,to:g.to==21?21:15,cpu:g.cpu===true,log:Array.isArray(g.log)?g.log.slice(-200):[],rounds:Array.isArray(g.rounds)?g.rounds.slice(-100):[]}:null};
 function load(){let d;try{d=JSON.parse(localStorage.getItem(SK))}catch(e){}if(!d||typeof d!='object')return;
@@ -3842,12 +3852,12 @@ const GLV=[
  {b:[[38,-15.5]],n:3,p:1},{b:[[7,12],[20,-3],[36,-12]],n:5,p:3},{b:[[10,-4]],r:[[42,-4]],n:3,p:1},{b:[[12,2.9],[12,-2.9]],n:3,p:1},{b:[[2,-13],[12,0],[25,12],[39,-6]],n:6,p:4}];
 const GCP={easy:['Easy',3],medium:['Medium',1.8],hard:['Hard',1]};
 const GN={clear:'Clear the table',eight:'Eight pucks',mark:'Hit the mark'};
-let GS={stars:GLV.map(()=>0),eight:{best:null,n:0},mark:{best:null,n:0},match:{easy:[0,0],medium:[0,0],hard:[0,0]},op:'easy'},GW=null,gMenu=true,gPend=null,gP={x:.3,y:0},gF=null,gCamN='aim',gCamT=0;
+let GS={stars:GLV.map(()=>0),eight:{best:null,n:0},mark:{best:null,n:0},match:{easy:[0,0],medium:[0,0],hard:[0,0]},op:'easy',sand:null,crown:null,pw:0},GW=null,gMenu=true,gPend=null,gP={x:.3,y:0},gF=null,gCamN='aim',gCamT=0;
 function gLoad(){let d;try{d=JSON.parse(localStorage.getItem(GSK))}catch(e){}if(!d||typeof d!='object')return;const int=(v,hi)=>Number.isInteger(v)&&v>=0?Math.min(v,hi):0,num=v=>typeof v=='number'&&isFinite(v);
  if(Array.isArray(d.stars))GS.stars=GLV.map((_,i)=>int(d.stars[i],3));
  ['eight','mark'].forEach(k=>{const q=d[k];if(q&&q.n>0)GS[k]={best:int(q.best,k=='eight'?32:9999),n:int(q.n,1e6)}});
  if(d.match)Object.keys(GCP).forEach(k=>{const q=d.match[k];if(Array.isArray(q))GS.match[k]=[int(q[0],1e6),int(q[1],1e6)]});
- if(d.op=='two'||GCP[d.op])GS.op=d.op;
+ if(d.op=='two'||GCP[d.op])GS.op=d.op;if(SAND[d.sand]||d.sand=='my')GS.sand=d.sand;if(num(d.crown)&&Math.abs(d.crown)<=3)GS.crown=d.crown;if([-1,0,1].includes(d.pw))GS.pw=d.pw;
  const w=d.now,g=w&&gmRead(w.gm);if(!w||!w.sl)return;
  GW={BOARD:[],GM:{on:false},UNDO:[],runs:[],T:0,shot:0,flick:false,view:VIEW,sl:Object.fromEntries(GSL.map(i=>[i,num(w.sl[i])?w.sl[i]:$(i).defaultValue]))};
  if(!g)return;const x=w.gm;
@@ -3861,9 +3871,22 @@ function gFlush(){if(!gPend)return;const p=gPend;gPend=null;clearTimeout(p.t);p.
 function gSwap(on){gSettle();if(aimMode)$('aimOn').click();ahPickSet(false);drag=null;FL=null;clearTimeout(pv.to);pv.a=0;pv.hold=false;pv.tgt=null;MC.tok++;MC.adv=null;MC.cpuGo=false;
  const now={BOARD,GM,UNDO:UNDO.slice(),runs,T,shot,flick,view:VIEW,sl:Object.fromEntries(GSL.map(i=>[i,+$(i).value]))};
  let w;if(on){PW=now;w=GW||{BOARD:[],GM:{on:false},UNDO:[],runs:[],T:0,shot:0,flick:false,view:VIEW,sl:Object.fromEntries(GSL.map(i=>[i,$(i).defaultValue]))}}else{GW=now;w=PW;PW=null}
+ if(on){PW.sand=$('sand').value;PW.sl.crown=+$('crown').value;gTable()}else{$('sand').value=w.sand;$('crown').value=w.sl.crown;if($('gOpt').open)$('gOpt').close()}
  inG=on;gMenu=true;BOARD=w.BOARD;GM=w.GM;UNDO.length=0;UNDO.push(...w.UNDO);runs=w.runs;T=w.T;shot=w.shot;GSL.forEach(i=>$(i).value=w.sl[i]);[...$('shot').children].forEach(k=>k.setAttribute('aria-pressed',+k.dataset.s==shot));
  if(VIEW!=w.view)setView(w.view);if(flick!=w.flick)flSet(w.flick);sideOn=null;sideUI();gF=null;clearTimeout(gCamT);if(!on&&W3)g3View('shoot',true);
  clrOut();bdChanged(false);gameUI();refresh();if(!on)slowCalc();if(runs.length)report();gUI();if(on)save();if(GM.on&&!on)mcBefore()}
+/* the table in games: Play's sand and curve, unless the options say otherwise */
+function gTable(){const o=GS.sand&&[...$('sand').options].some(q=>q.value==GS.sand);$('sand').value=o?GS.sand:PW.sand;$('crown').value=GS.crown??PW.sl.crown}
+function goUI(){const c=+$('crown').value,on=(id,k,v)=>[...$(id).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset[k]==v));
+ $('goSand').innerHTML=[...$('sand').options].map(o=>`<button data-v="${o.value}">${o.value=='my'?'Mine':o.value=='mf'?'Medium-fast':o.textContent}</button>`).join('');on('goSand','v',$('sand').value);on('goPw','w',GS.pw);on('goSnd','n',sndOn?1:0);
+ $('goCrown').value=c;$('goCrownO').textContent=Math.abs(c)<.001?'flat':`${Math.abs(c).toFixed(2)} mm ${c<0?'low':'high'} in the middle`;$('goRel').value=$('rel').value;$('goRelO').textContent=`${$('rel').value} cm from your end`}
+/* an option changed: the waiting puck, the picture and the computer's plan follow */
+function goSet(){gTable();refresh();gP={x:X0(),y:gP.y};goUI();drawT();save();if(GM.on&&!GM.busy&&!gMenu){MC.adv=null;MC.cpuGo=false;mcBefore()}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-gset]')&&inG){goUI();$('gOpt').showModal()}});
+$('goSand').onclick=e=>{const b=e.target.closest('button');if(b){GS.sand=b.dataset.v;goSet();$('goSand').querySelector(`[data-v=${GS.sand}]`).focus()}};
+$('goCrown').oninput=e=>{GS.crown=+e.target.value;goSet()};$('goRel').oninput=e=>{$('rel').value=e.target.value;goSet()};
+$('goPw').onclick=e=>{const b=e.target.closest('button');if(b){GS.pw=+b.dataset.w;goSet()}};$('goSnd').onclick=e=>{const b=e.target.closest('button');if(b){if((b.dataset.n=='1')!=sndOn)$('sndBar').click();goUI()}};
+$('goRs').onclick=()=>{GS.sand=GS.crown=null;GS.pw=0;$('rel').value=$('rel').defaultValue;goSet()};$('goOk').onclick=()=>$('gOpt').close();$('gOpt').onclick=e=>{if(e.target==$('gOpt')){const q=$('gOpt').getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)$('gOpt').close()}};
 /* what the tab shows: the menu, or the game in progress */
 function gUI(){const h=document.documentElement;if(!inG){delete h.dataset.game;return}const home=gMenu||!GM.on;h.dataset.game=home?'home':'on';$('gHome').hidden=!home;$('gTop').hidden=home;
  if(home){gHomeDraw();return}
@@ -3871,7 +3894,7 @@ function gUI(){const h=document.documentElement;if(!inG){delete h.dataset.game;r
 const gTitle=()=>GM.k?GN[GM.k]+(GM.k=='clear'?`, level ${GM.lv+1}`:''):GM.g=='two'?'Match for two':`Match, ${(GCP[GM.g]||['the'])[0].toLowerCase()} computer`;
 const gStars=n=>'★'.repeat(n)+'☆'.repeat(3-n),gOpen=i=>i==0||GS.stars[i-1]>0;
 function gHomeDraw(){const next=GS.stars.findIndex(n=>!n),rec=GS.match[GS.op],live=GM.on&&!GM.over;
- $('gHome').innerHTML=`<h2>Pick a game</h2>${live?`<button id="gCont" class="primary">Continue: ${gTitle()}</button>`:''}<div class="gcs">
+ $('gHome').innerHTML=`<div class="ghh"><h2>Pick a game</h2><button data-gset>⚙ Options</button></div>${live?`<button id="gCont" class="primary">Continue: ${gTitle()}</button>`:''}<div class="gcs">
  <div class="gc w"><h3>Match</h3><p>First to 15, with four pucks each.</p>
  <div class="seg" id="gOp" role="group" aria-label="Who plays Blue">${[...Object.entries(GCP).map(([k,v])=>[k,v[0]]),['two','A friend']].map(([k,n])=>`<button data-o="${k}" aria-pressed="${GS.op==k}">${n}</button>`).join('')}</div>
  <button class="primary" data-g="match">Play</button>${rec&&rec[0]+rec[1]?`<p class="gb">Won ${rec[0]}, lost ${rec[1]}</p>`:''}</div>
@@ -3880,12 +3903,12 @@ function gHomeDraw(){const next=GS.stars.findIndex(n=>!n),rec=GS.match[GS.op],li
  <div class="gc"><h3>Eight pucks</h3><p>Every puck in the zones counts.</p><button class="primary" data-g="eight">Play</button>${GS.eight.n?`<p class="gb">Best: ${GS.eight.best}</p>`:''}</div>
  <div class="gc"><h3>Hit the mark</h3><p>Stop in the ring. Three misses.</p><button class="primary" data-g="mark">Play</button>${GS.mark.n?`<p class="gb">Best: ${GS.mark.best}</p>`:''}</div>
  </div>`}
-$('gHome').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+$('gHome').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.gset!=null)return;const d=b.dataset;
  if(b.id=='gCont')gPlay();else if(d.g)gStart(d.g);else if(d.l)gStart('clear',+d.l);else{GS.op=d.o;gHomeDraw();$('gOp').querySelector(`[data-o=${d.o}]`).focus()}};
 function gGoHome(){gSettle();gMenu=true;MC.tok++;gUI();scrollTo(0,0);save()}
 /* back to, or into, the game on the table */
 function gPlay(){gMenu=false;gUI();const v=g3No?'shoot':'3d';if(VIEW!=v)setView(v);gameUI();scrollTo(0,0);/* a look at the scoring end first, when there is something there to see */gCam('aim',true);if(BOARD.length||GM.tg)gCam('far',true);drawT();mcBefore()}
-$('gBack').onclick=gGoHome;document.addEventListener('keydown',e=>{if(e.key=='Escape'&&inG&&!gMenu&&GM.on)gGoHome()});
+$('gBack').onclick=gGoHome;document.addEventListener('keydown',e=>{if(e.key=='Escape'&&inG&&!$('gOpt').open&&!gMenu&&GM.on)gGoHome()});
 /* where the camera stands: behind the waiting puck with the whole board ahead, or close over the scoring end, from where it goes back by itself unless the round is over */
 const GCAM={aim:()=>g3Wide()?{t:[.98,0,0],az:Math.PI,el:.54,d:2.35}:{t:[1.12,0,0],az:Math.PI,el:.7,d:2.75},far:()=>({t:[L-.3,0,0],az:Math.PI,el:.8,d:g3Wide()?1.2:1.5})};
 function gCam(k,snap){clearTimeout(gCamT);gCamN=k;if(k=='far'&&!GM.roundOver)gCamT=setTimeout(()=>{if(inG&&!GM.busy&&!GM.roundOver)gCam('aim')},1500);if(W3&&g3Cam&&VIEW=='3d')g3Go(GCAM[k](),snap)}
@@ -3903,7 +3926,7 @@ const GFP=.3;
   let k=S.length-1;while(k>0&&S[k-1][2]-S[k][2]>.2*sp*(S[k][0]-S[k-1][0])/1000)k--;
   const go=e.type=='pointerup'&&W.length>1&&e.timeStamp-z[0]<=60&&up>0&&Math.abs(ang)<=1&&sp>=2*FLMIN,y=at(S[go?k:S.length-1][1]);gF=null;gP={x:X0(),y};if(go)gToss(sp,ang-lean(y),y);else drawT()};
  for(const c of[glC,altC]){c.addEventListener('pointerdown',down);c.addEventListener('pointermove',move);c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);c.addEventListener('touchstart',e=>{if(inG)e.preventDefault()},{passive:false})}}
-function gToss(sp,ang,y){const v=Math.max(1,Math.min(2.6,FLV*Math.pow(sp/FLS,GFP)));gOne(v,-y*IN,-Math.max(-10,Math.min(10,v*Math.tan(ang*FLA)*100)))}
+function gToss(sp,ang,y){const v=Math.max(1,Math.min(2.6,FLV*(1+.08*GS.pw)*Math.pow(sp/FLS,GFP)));gOne(v,-y*IN,-Math.max(-10,Math.min(10,v*Math.tan(ang*FLA)*100)))}
 /* throw with a given speed, start and wrist push, in the sliders' units */
 function gOne(v,y0,push){const n=isCpu(GM.turn)?0:gSpin[gWho()],w=$('spin').value;$('v').value=v.toFixed(3);$('y0').value=y0.toFixed(1);$('push').value=push.toFixed(1);
  shot=Math.sign(n);if(n)$('spin').value=Math.abs(n)*GSTEP;refresh();one();shot=0;$('spin').value=w;refresh()}
