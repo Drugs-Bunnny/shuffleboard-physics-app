@@ -244,22 +244,20 @@ nav .sub{display:none}html[data-view=learn],html[data-view=calibrate]{scroll-pad
 .lgrid .card .lpic{grid-column:1;grid-row:1;width:92px}.lgrid .card.pic{grid-template-columns:92px minmax(0,1fr) auto}.lgrid .card.pic>h3{grid-column:2}.lgrid .card.pic>.btns{grid-column:3}
 .lgrid{gap:10px}.lgrid .card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px}.lgrid .card>*{grid-column:1/-1;margin:0}.lgrid .card>h3{grid-column:1}.lgrid .card>.btns{grid-column:2;grid-row:1}
 }
-/* the Game tab: the same table without the study tools. The menu first, then one game with its score and nothing else */
-html[data-view=game] :is(.lede,.panel,#gameTxt,#mc,#lesson,#ch,#legend,#handRow,#flSlot,#cmp,#reset,#scaleMore,#phone,#glMore,#gmNext,#thMore,#zoomCap,#altCap){display:none!important}
-html[data-game=home] :is(.viewrow,.stage,#gTop){display:none!important}html:not([data-view=game]) [data-in=game],#gHome[hidden],#gTop[hidden],#gNote:empty{display:none!important}
-html[data-view=game] :is(.hero h1){display:none}html[data-view=game] .hero{min-height:calc(100svh - 50px)}
-html[data-view=game] body.flick :is(#go,#throw,#yBox,#dockV){display:none!important}html[data-view=game] body.flick .bar{border:0;padding-bottom:0}
-#gTop{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}#gTop>b{font:600 22px/1.1 Oswald,sans-serif;flex:1}#gTop button{min-height:40px;padding:4px 12px;font-size:15px}#gTop .seg{gap:6px;flex-wrap:nowrap}#gTop #score{flex-basis:100%}
-@media(min-width:601px){html[data-view=game] #score:not([hidden]){display:grid!important;grid-template-columns:150px 150px minmax(0,1fr) auto;gap:10px;align-items:center}html[data-view=game] #score p{grid-column:auto;margin:0;font-size:18px;color:var(--maple);max-width:none}html[data-view=game] #score button{font-size:17px}
-html[data-view=game] .sc{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:8px;border:2px solid transparent;color:#fff;font-size:15px}html[data-view=game] .sc b{font:600 30px/1 Oswald,sans-serif;flex:none}html[data-view=game] .sc.r{background:#a81f2d}html[data-view=game] .sc.b{background:#2347a8}html[data-view=game] .sc.on{border-color:var(--maple)}}
-.sc.g0{background:#ffffff1f!important}
-#gHome h2{color:#fff;margin:4px 0 14px}.gcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.gc{background:#00000030;border:1px solid #ffffff24;border-radius:12px;padding:16px 18px}.gc h3{margin:0 0 4px;font-size:22px;color:#fff}.gc p{margin:0 0 12px;font-size:16px;color:#e3cfb2}.gc .gb{color:var(--maple);font-weight:600;margin:12px 0 0;font-size:15px}.gc label{margin:0 0 4px}.gc .seg{margin-bottom:12px;gap:6px}.gc .seg button{padding:6px 12px;min-height:42px}
-.glv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.glv button{padding:4px 2px;min-height:54px;font:600 20px/1.1 Oswald,sans-serif}.glv small{display:block;font:400 13px/1.2 "Source Sans 3",sans-serif;letter-spacing:.06em;color:var(--maple)}.glv button.primary small{color:#fff}
-#gCont{width:100%;margin-bottom:14px;font-size:18px}.gfoot{font-size:14px;color:#c9b498;margin:14px 0 0;max-width:90ch}
-@media(max-width:700px){.gcs{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){#gTop{gap:8px}#gTop>b{font-size:17px}#gTop button{padding:4px 9px;min-height:38px}html[data-view=game] .stage.side .tablecol{--th:max(330px,min(200vw,100svh - 312px))}html[data-view=game] body.flick .stage.side .tablecol{--th:max(330px,min(200vw,100svh - 262px))}html[data-view=game] body.flick .stage.side .tablefig{height:100%}
-html[data-view=game] .stage.side .sidecol{--used:112px}html[data-view=game] .stage.side .sidecol:has(#scN:not([hidden])){--used:200px}html[data-view=game] body:not(.flick) .stage.side .sidecol:not(:has(#scN:not([hidden]))){--used:178px}
-html[data-view=game] body.flick #dockRow{grid-template-columns:1fr}.gc{padding:14px}html[data-view=game] #scT{min-height:40px;font-size:15px}html[data-view=game] .hero{padding-bottom:0}}
+/* the Game tab: a menu, then the 3D table over the whole screen with only the score, one line of text and the way back */
+html:not([data-view=game]) [data-in=game],#gHome[hidden],#gTop[hidden],html[data-view=game] :is(.hero h1,.lede,.viewrow,#phone),html[data-game=home] .stage{display:none!important}
+html[data-view=game] .hero{min-height:calc(100svh - 50px)}
+html[data-game=on]{overflow:hidden}html[data-game=on] #nav,html[data-game=on] .stage>:not(#glFig,#altFig){display:none!important}
+html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixed;inset:0;z-index:30;width:100%;height:100vh;height:100dvh;margin:0;border-radius:0;box-shadow:none}html[data-game=on] :is(#gl,#alt){touch-action:none;cursor:grab;outline:0;user-select:none;-webkit-user-select:none}
+#gTop{position:fixed;inset:0;z-index:31;pointer-events:none;padding:calc(10px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;align-items:flex-start}
+#gBack{pointer-events:auto;position:absolute;left:12px;width:46px;height:46px;padding:0;border-radius:50%;border:0;background:#0009;color:#fff;font-size:22px;line-height:1}#gBack:hover{background:#000c}
+#gTop #score:not([hidden]){display:flex!important;gap:8px}#gTop .sc{display:flex;align-items:center;gap:7px;min-height:46px;padding:2px 14px;border-radius:23px;border:2px solid transparent;color:#fff;font-size:15px}#gTop .sc b{font:600 26px/1 Oswald,sans-serif;flex:none}#gTop .sc.r{background:#a81f2d}#gTop .sc.b{background:#2347a8}#gTop .sc.g0{background:#000a}#gTop .sc.on{border-color:#fff}
+#gTop #scT{position:absolute;left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));margin:0 auto;width:fit-content;max-width:min(92%,560px);padding:9px 16px;border-radius:14px;background:#000a;color:#fff;font-size:17px;line-height:1.35;text-align:center}#gTop #scT:empty{display:none}#gTop #scN:not([hidden]){pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));min-width:200px;min-height:52px;font-size:19px}#gTop #score:has(#scN:not([hidden])) #scT{bottom:calc(84px + env(safe-area-inset-bottom))}
+@media(orientation:landscape){#gTop{justify-content:flex-start;padding-left:70px}}/* clear of the far end of the table */
+#gHome h2{color:#fff;margin:4px 0 14px}.gcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gc{background:#00000030;border:1px solid #ffffff24;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start}.gc h3{margin:0 0 4px;font-size:22px;color:#fff}.gc p{margin:0 0 12px;font-size:16px;line-height:1.35;color:#e3cfb2}.gc .gb{color:var(--maple);font-weight:600;margin:10px 0 0;font-size:15px}.gc .seg{margin-bottom:12px;gap:6px}.gc .seg button{padding:6px 12px;min-height:42px}.gc>.primary{width:100%;margin-top:auto}
+.glv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}.glv button{padding:4px 2px;min-height:52px;font:600 20px/1.1 Oswald,sans-serif}.glv small{display:block;font:400 13px/1.2 "Source Sans 3",sans-serif;color:var(--maple)}.glv button.primary small{color:#fff}
+#gCont{width:100%;margin-bottom:12px;font-size:18px}
+@media(max-width:600px){.gc{padding:12px}.gc.w{grid-column:1/-1}.gc .seg{width:100%;flex-wrap:nowrap}.gc .seg button{flex:1 1 auto;padding:6px 4px;font-size:15px}html[data-view=game] .hero{padding-bottom:16px}}
 </style></head><body>
 
 <nav class="top" id="nav" aria-label="Parts of the page"><div class="vtabs" id="vtabs"><button data-pv="play" aria-current="page">Play</button><button data-pv="game">Game</button><button data-pv="learn">Learn</button><button data-pv="calibrate">Calibrate</button></div>
@@ -271,7 +269,7 @@ html[data-view=game] body.flick #dockRow{grid-template-columns:1fr}.gc{padding:1
 <h1>Shuffleboard shot physics<span class="bnum" id="bnum"></span></h1>
 <p class="lede">Your 12 ft Nordic Standard, drawn to scale. Set a throw and press <b>Shoot</b>.</p>
 <div id="gHome" data-in="game" hidden></div>
-<div id="gTop" data-in="game" hidden><button id="gBack">◂ Games</button><b id="gName"></b><div class="seg" id="gHand" role="group" aria-label="How you throw"><button data-f="1" aria-pressed="true">Flick</button><button data-f="0" aria-pressed="false">Sliders</button></div></div>
+<div id="gTop" data-in="game" hidden><button id="gBack" aria-label="Back to the games">‹</button></div>
 <div class="viewrow" id="viewRow"><div class="seg vseg" id="viewSeg" role="group" aria-label="Table view"><button data-v="top" aria-pressed="true">Top down</button><button data-v="3d" aria-pressed="false">3D</button><button data-v="shoot" aria-pressed="false">Shooter's eye</button><button data-v="curve" aria-pressed="false">Curve, exaggerated</button></div>
 <button id="vwMore" aria-expanded="false" aria-controls="viewRow">More ▾</button>
 <div class="seg vseg" id="dirSeg" role="group" aria-label="Which way the table lies in Top down"><button data-d="h" aria-pressed="true">↔ Horizontal</button><button data-d="v" aria-pressed="false">↕ Vertical</button></div></div>
@@ -282,13 +280,12 @@ html[data-view=game] body.flick #dockRow{grid-template-columns:1fr}.gc{padding:1
 <div class="seg vseg" id="camSeg" role="group" aria-label="Where to look from in 3D" hidden><button data-c="shoot">Shooter</button><button data-c="side">Side</button><button data-c="far">Far end</button><button data-c="top">Above</button><button data-c="close">Close</button><button id="camFol" aria-pressed="true" title="The camera goes with your puck during a shot">Follow puck</button></div>
 <p class="note" id="glNote" role="status" hidden></p>
 <div id="flSlot"></div>
-<div id="ySlot"><div id="score" hidden><div class="sc r"><b id="scR"></b><span id="scRl"></span></div><div class="sc b"><b id="scB"></b><span id="scBl"></span></div><p id="scT"></p><button id="scN" class="primary" hidden>Next round</button></div></div>
+<div id="ySlot"><div id="score" hidden><div class="sc r"><b id="scR"></b><span id="scRl"></span></div><div class="sc b"><b id="scB"></b><span id="scBl"></span></div><p id="scT" aria-live="polite"></p><button id="scN" class="primary" hidden>Next round</button></div></div>
 <p class="note" id="flTxt" aria-live="polite" hidden></p>
 <p class="note" id="altCap" hidden></p>
 <details id="glMore" hidden><summary>More about the 3D view</summary><p class="note">The same pucks, shots, score and settings as Top down, your calibrations included. With Follow puck on, the camera goes with your puck, and you can still turn it. A double tap or double click looks closer at that spot. Drag pucks, tap to aim, and see the landing cloud, ghost stops and labels in Top down; flick to shoot in Top down or Shooter's eye. The room, the lamps, the height of the rails and how a puck drops into the gutter are chosen for the picture, not measured.</p></details>
 <div class="legend" id="legend"></div>
 <p class="readout" id="out" aria-live="polite"></p>
-<p class="note" id="gNote" data-in="game" aria-live="polite" hidden></p>
 <p class="note" id="why" aria-live="polite"></p>
 <div class="lesson" id="lesson" hidden><div class="lhead"><span class="k" id="lsK"></span><a class="back" href="#techniques">All lessons</a><button id="lsEnd" title="Close the lesson; the settings it made stay, and Undo puts the board back">End lesson</button></div>
 <h3 id="lsT" aria-live="polite"></h3><div id="lsB"></div><div class="btns" id="lsA"></div><p class="readout" id="lsOut" aria-live="polite"></p>
@@ -619,7 +616,7 @@ html[data-view=game] body.flick #dockRow{grid-template-columns:1fr}.gc{padding:1
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="162" data-d="2026-12-26">Build 162 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="164" data-d="2026-12-26">Build 164 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -1251,7 +1248,6 @@ function paint(tc,zm,flat){const tx=tc.getContext('2d');
  tracks(x,(a,b)=>[g.px(a),g.py(b)]);
  gTarget(x,(a,b)=>[g.px(a),g.py(b)]);
  lastG={g,pr};LBL=[];drawBoard(x,g,pr);
- {const q=zm?null:gReady();if(q){const X=g.px(q.x),Y=g.py(q.y),k=$('push').value/IN/+$('v').value;x.setLineDash([6,5]);x.lineWidth=2;x.strokeStyle='rgba(60,25,12,.6)';x.beginPath();x.moveTo(X,Y);x.lineTo(g.px(q.x+.6),g.py(q.y-.6*k));x.stroke();x.setLineDash([]);puck(x,X,Y,pr,q.c,0);shotRing(x,X,Y,pr)}}
  runs.forEach(run=>{
   const P=run.res.P,fi=T/run.res.dtR,n=Math.min(P.length-1,Math.floor(fi)),ex=run.res.ex,gone=ex&&T>=ex.t;let p=at(P,fi),s=0;
   if(gone){const q=at(P,ex.t/run.res.dtR);p=[ex.x,ex.y,q[2]]}
@@ -1509,8 +1505,8 @@ const flZone=e=>{if(!flick||!flViews.includes(VIEW)||flEye()&&!ALTCM||!lastG||fl
 const FLHINT='Flick to shoot is on: put a finger (or the mouse) on the light patch at your end and flick up the table. The faster you flick, the harder the throw.';
 function flSet(v){flick=v;sideUI();FL=null;FLH=[];$('flOn').setAttribute('aria-pressed',v);$('flTxt').hidden=!v;$('flTxt').textContent=v?FLHINT:'';$('flLine').textContent='Flick up the table from the light patch';
  document.body.classList.toggle('flick',v);if(v){if(aimMode)$('aimOn').click();ahPickSet(false);if(!flViews.includes(VIEW))setView('top')}drawT()}
-/* the Game tab: inG is true while it shows. gReady is the puck waiting at the shooter's end when the sliders set the throw; gTarget the ring to stop in */
-const gReady=()=>inG&&GM.on&&!flick&&!flBusy()?{x:X0(),y:-$('y0').value/IN,c:PCOL[GM.turn]}:null;
+/* the Game tab: inG is true while it shows. gReady is the puck waiting to be flicked; gTarget the ring to stop in */
+const gReady=()=>inG&&GM.on&&!flBusy()?{x:gP.x,y:gP.y,c:PCOL[GM.turn]}:null;
 function gTarget(x,pj){if(!inG||!GM.tg)return;const t=GM.tg,P=[];for(let i=0;i<48;i++){const a=i/24*Math.PI;P.push(pj(t.x+t.r*Math.cos(a),t.y+t.r*Math.sin(a)))}
  onBoard(x,pj,()=>{pPath(x,P);x.fillStyle='rgba(30,140,70,.3)';x.fill();x.lineWidth=5;x.strokeStyle='rgba(255,250,240,.9)';x.stroke();x.lineWidth=2.5;x.strokeStyle='#12783a';x.stroke();const c=pj(t.x,t.y);x.fillStyle='#12783a';x.beginPath();x.arc(c[0],c[1],3,0,7);x.fill()})}
 const flShow=()=>flick&&!flBusy()&&(FL||!runs.length||T>=Math.max(...runs.map(r=>r.res.t))),flHeld=()=>({x:Math.max(.03,Math.min(X0(),FL.x)),y:FL.y,c:GM.on?PCOL[GM.turn]:COL[shot]});
@@ -1536,7 +1532,7 @@ function flUp(e){const S=FL.S,last=S[S.length-1],W=S.filter(q=>last[0]-q[0]<=80)
  let k=S.length-1;while(k>0&&(S[k][1]-S[k-1][1])>.2*sp*(S[k][0]-S[k-1][0])/1000)k--;
  flShoot(sp,ang-flLean(Math.min(X0(),S[k][4]),flY(S[k][3])),flY(S[k][3]))}
 function flShoot(sp,ang,y){const m=flMap(sp,ang);$('v').value=m.v.toFixed(3);$('push').value=(-m.push).toFixed(1);/* the sliders count right as positive, the board's y counts left */
- $('y0').value=(-y*100).toFixed(1);pv.a=0;pv.hold=false;refresh();FLH.push(m.v);if(FLH.length>10)FLH.shift();$('flLine').textContent=m.v.toFixed(2)+' m/s';flHand=true;try{one()}finally{flHand=false}
+ $('y0').value=(-y*100).toFixed(1);pv.a=0;pv.hold=false;refresh();FLH.push(m.v);if(FLH.length>10)FLH.shift();$('flLine').textContent=m.v.toFixed(2)+' m/s';one();
  const n=FLH.length,av=FLH.reduce((p,q)=>p+q,0)/n,sd=n>1?Math.sqrt(FLH.reduce((p,q)=>p+(q-av)**2,0)/(n-1))/av*100:0;
  $('flTxt').textContent=`Your flick: ${Math.round(sp)} pixels a second, thrown at ${m.v.toFixed(2)} m/s${m.v==1||m.v==2.6?' (the limit)':''}, wrist push ${$('pushO').textContent}. `+(n<3?`${3-n} more and you see how steady your hand is.`:`Your last ${n} flicks vary by ±${sd.toFixed(1)}% in speed, which is about ±${(2*sd).toFixed(0)}% in distance, because distance grows with speed squared.`)}
 tc.addEventListener('pointerdown',e=>{if(e.button)return;if(!FL&&flZone(e)){e.preventDefault();try{tc.setPointerCapture(e.pointerId)}catch(q){}flDown(e);return}if(GM.on)return;const i=grab(e);if(i<0)return;e.preventDefault();snap();drag={i,from:{...BOARD[i]}};tc.setPointerCapture(e.pointerId);tc.style.cursor='grabbing';cancelAnimationFrame(raf);runs=[];clrOut();keepUI();drawT()});
@@ -1589,7 +1585,7 @@ const other=c=>c=='r'?'b':'r';
 /* o: what a match in the Game tab sets for itself (who plays Blue, how steady, points to win) */
 function newGame(o){UNDO.length=0;GM={on:true,sc:{r:0,b:0},first:'r',turn:'r',left:{r:4,b:4},round:1,roundOver:false,over:false,busy:false,msg:'',last:null,to:MO.to,cpu:MO.cpu,log:[],rounds:[],...o};MC.adv=null;BOARD=[];runs=[];clrOut();bdChanged(false);gameUI();drawT();mcBefore()}
 function gameAfter(run){
- if(GM.k){gAfter(run);return}if(inG)gRel();
+ if(GM.k){gAfter(run);return}if(inG)gCam('far');
  const t=GM.turn,nb=run.res.others.map((o,i)=>o.end=='stop'&&inPlay(o.x)?{x:o.x,y:o.y,c:BOARD[i].c}:null).filter(Boolean);
  const lost=run.res.others.length-nb.length;
  if(run.res.end=='stop'&&inPlay(run.res.x))nb.push({x:run.res.x,y:run.res.y,c:t});
@@ -1623,7 +1619,7 @@ function gameUI(){
  $('legend').innerHTML=`<span><i style="background:${PCOL.r}"></i>Red</span><span><i style="background:${PCOL.b}"></i>Blue</span>`;
 }
 $('gmGo').onclick=()=>{if(GM.on){GM={on:false};MC.tok++;MC.adv=null;UNDO.length=0;BOARD=[];runs=[];bdChanged(false);gameUI();all()}else newGame()};
-$('gmNext').onclick=()=>GM.over?newGame(GM.g?gMatchOpts(GM.g,GM.to):undefined):nextRound();
+$('gmNext').onclick=()=>GM.over?newGame(GM.g?gMatchOpts(GM.g):undefined):nextRound();
 
 /* ---------- hit-and-stick helper: knock a puck off, keep the shooter in play ---------- */
 const zl=p=>p==4?'hanger':p+' zone';
@@ -1901,14 +1897,14 @@ function mcBefore(){if(!GM.on||GM.roundOver||GM.over){mcRender();return}
   mcRender();if(isCpu(turn))mcCpu()},40)}
 /* the computer: the advisor's pick, with a random release error like a steady player's */
 function mcCpu(){const tok=MC.tok;setTimeout(()=>{if(tok!=MC.tok||!isCpu(GM.turn)||GM.busy||GM.roundOver)return;
- /* in the Game tab an easier computer has a shakier hand, and the easiest also picks its second choice half the time */const mine=inG?[$('v').value,$('y0').value,$('push').value,shot]:null;if(AD&&AD.C.length)adSet(GM.g=='easy'&&AD.C.length>1&&Math.random()<.5?1:0);const em=GM.em||1,E={v:relErr().v*em,p:relErr().p*em},g=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
+ /* in the Game tab an easier computer has a shakier hand, and the easiest also picks its second choice half the time */if(AD&&AD.C.length)adSet(GM.g=='easy'&&AD.C.length>1&&Math.random()<.5?1:0);const em=GM.em||1,E={v:relErr().v*em,p:relErr().p*em},g=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
  $('v').value=Math.max(1,Math.min(2.6,+$('v').value*(1+E.v/100*g()))).toFixed(3);$('push').value=Math.max(-10,Math.min(10,+$('push').value+E.p*g())).toFixed(1);refresh();
- MC.cpuGo=true;one();/* your own throw comes back to the sliders */if(mine){[$('v').value,$('y0').value,$('push').value,shot]=mine;[...$('shot').children].forEach(k=>k.setAttribute('aria-pressed',+k.dataset.s==shot));pv.a=0;pv.hold=false;refresh()}},reduce?150:900)}
+ MC.cpuGo=true;one();},reduce?150:900)}
 /* after a throw: what it did to the score, against the coach's pick */
 function mcAfter(run,t){if(!GM.log)GM.log=[];const a=MC.adv&&!MC.adv.wait&&MC.adv.turn==t?MC.adv:null,now1=adScore(BOARD.map(b=>({...b,end:'stop'})),t),r=run.res;
  const res=r.end=='stop'&&inPlay(r.x)?`stayed in play, ${zone(r)}`:r.end=='stop'?'stopped short of the 1 zone and was removed':zone(r);
  const knocked=r.others.filter((o,i)=>o.moved>.002).length;
- const e={rd:GM.round,who:t,cpu:isCpu(t)||!!(GM.cpu&&t=='b'),res,knocked,now0:a?a.now:null,now1,pick:a&&a.C[0]?{name:a.C[0].name,mean:a.C[0].mean,aim:a.C[0].aim,why:a.C[0].why}:null};
+ const e={rd:GM.round,who:t,short:gWhere(r).toLowerCase(),cpu:isCpu(t)||!!(GM.cpu&&t=='b'),res,knocked,now0:a?a.now:null,now1,pick:a&&a.C[0]?{name:a.C[0].name,mean:a.C[0].mean,aim:a.C[0].aim,why:a.C[0].why}:null};
  GM.log.push(e);MC.adv=null}
 function mcRevHtml(e){if(!e)return'';const nm=e.cpu?`The computer's throw for ${PNAME[e.who]}`:`${PNAME[e.who]}'s throw`,p=e.pick;
  const s=`<p><b>${nm}:</b> the puck ${e.res}${e.knocked?`, and moved ${e.knocked} puck${e.knocked>1?'s':''} on the board`:''}. As the board stands: ${mcSc(e.now1,e.who)}${e.now0!=null?` (before: ${mcSc(e.now0,e.who)})`:''}.</p>`;
@@ -2214,7 +2210,7 @@ function shapeOverlay(x,g,top,bot,l,r){
  x.restore();
 }
 function pathOverlay(x,g,pr){
- if(pv.a<=0||!pv.res||inG)return;/* in a game nobody is shown where the puck will stop */
+ if(pv.a<=0||!pv.res)return;
  const P=pv.res.P,c=shot==0?'#1a1f24':COL[shot];
  x.globalAlpha=pv.a;x.setLineDash([7,6]);x.strokeStyle='#fff';x.lineWidth=4;x.beginPath();P.forEach((p,i)=>i?x.lineTo(g.px(p[0]),g.py(p[1])):x.moveTo(g.px(p[0]),g.py(p[1])));x.stroke();
  x.strokeStyle=c;x.lineWidth=2;x.stroke();x.setLineDash([]);
@@ -2265,6 +2261,7 @@ function bdTxt(r){const o=r.res.others;if(!o.length)return'';
  const hit=o.map((b,i)=>b.moved>.002?`${GM.on&&BOARD[i]?`a ${PNAME[BOARD[i].c].toLowerCase()} puck`:`puck ${i+1}`} ${b.end=='stop'?`knocked ${(b.moved*IN).toFixed(0)} cm, ${zone(b)}`:zone(b)}`:'').filter(Boolean);
  return hit.length?`; ${hit.join('; ')}`:'; no board puck touched'}
 function report(){
+ if(inG)return;/* a game has its own line of text */
  nrgUpdate();hbUpdate();rpUpdate();wyUpdate();whyLine();const done=runs.every(r=>T>=r.res.t);if(!done){clrOut();anaUI();if(LS)$('lsOut').textContent='';return}
  cloudTxt();ghostTxt();$('out').textContent=runs.map(r=>(r.name?r.name+': ':runs.length>1?NAME[r.s]+': ':'')+(r.res.end=='stop'?`${((L-r.res.x)*IN).toFixed(1)} cm from the end, ${side(r.res.y)}, ${zone(r.res)}`:`${zone(r.res)} after ${((r.res.x-r.res.P[0][0])*FT).toFixed(2)} m`)+(runs.length==1?`, ${r1(r.res.t)} s`:'')+bdTxt(r)).join(runs.length>1?'  ·  ':'');
  if(LS)$('lsOut').textContent=$('out').textContent;anaUI();
@@ -2275,10 +2272,10 @@ function play(list){FMS=16;pv.hold=false;pv.tgt=null;pv.a=0;runs=list;T=0;last=p
  const end=Math.max(...list.map(r=>r.res.tEnd??r.res.t));
  const fin=()=>{if(flick&&list.length==1)$('flLine').textContent=`${(+$('v').value).toFixed(2)} m/s: ${zone(list[0].res)}`;if(GM.on&&GM.busy)gameAfter(list[0]);keepUI()};
  if(reduce){T=end;drawT();report();fin();return}
- const step=now=>{const pT=T;T+=Math.max(0,Math.min(.05,(now-last)/1000))*(slow?.3:1);FMS+=(Math.min(200,now-last)-FMS)*.15;last=now;if(T>=end)T=end;if(sndOn){list.forEach(r=>(r.res.hits||[]).forEach(h=>{if(h.t>pT&&h.t<=T)clack(h.vn)}));sndFrame(list,T)}ANIM=T<end;drawT();ANIM=false;report();if(T<end)raf=requestAnimationFrame(step);else{sndStop();fin()}};raf=requestAnimationFrame(step);
+ const step=now=>{const pT=T;T+=Math.max(0,Math.min(.05,(now-last)/1000))*(slow&&!inG?.3:1);FMS+=(Math.min(200,now-last)-FMS)*.15;last=now;if(T>=end)T=end;if(sndOn){list.forEach(r=>(r.res.hits||[]).forEach(h=>{if(h.t>pT&&h.t<=T)clack(h.vn)}));sndFrame(list,T)}ANIM=T<end;drawT();ANIM=false;report();if(T<end)raf=requestAnimationFrame(step);else{sndStop();fin()}};raf=requestAnimationFrame(step);
 }
-const one=()=>{let kick=null;if(inG&&!GM.on)return;/* thrown with the sliders in a game, your hand is never quite exact: the same release error as in Where it could land */if(inG&&!flHand&&!MC.cpuGo&&!GM.busy&&!GM.roundOver){const E=relErr(),g=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());kick={v:1+E.v/100*g(),p:E.p/100*g()}}if(GM.on){if(GM.busy||GM.roundOver)return;if(isCpu(GM.turn)&&!MC.cpuGo){$('out').textContent='The computer is throwing for Blue.';return}MC.cpuGo=false;GM.busy=true}else lastMode='one';
- if(inG)gThrow(kick);const p=params(shot);if(kick){p.v0*=kick.v;p.push+=kick.p}const res=sim({...p,others:BOARD});
+const one=()=>{if(inG&&!GM.on)return;if(GM.on){if(GM.busy||GM.roundOver)return;if(isCpu(GM.turn)&&!MC.cpuGo){$('out').textContent='The computer is throwing for Blue.';return}MC.cpuGo=false;GM.busy=true}else lastMode='one';
+ if(inG)gThrow();const res=sim({...params(shot),others:BOARD});
  play([{s:shot,c:GM.on?PCOL[GM.turn]:COL[shot],name:GM.on?PNAME[GM.turn]+', '+NAME[shot].toLowerCase():null,res,cloud:cloudShow&&!GM.on?cloudRuns(shot):null,ghost:ghostShow&&!GM.on?ghostRuns(shot,res):null}])};
 const reshoot=()=>{if(!GM.on)runs.length>1?all():one()};
 const all=()=>{if(inG)return;lastMode='all';play([0,1,-1].map(s=>({s,c:COL[s],res:sim({...params(s),others:BOARD})})))};
@@ -2312,16 +2309,16 @@ $('sndBar').onclick=()=>{setSnd(!sndOn);if(sndOn&&ac())sndP&&sndP.then(()=>clack
 setSnd(sndOn);
 /* Top down on a phone, with the table standing: the close-up, the score and the start position go beside it. In the other views, and while flicking (which wants the whole width), they go under the picture */
 var sideOK=false,sideOn=null;
-/* inG: the Game tab is showing; PW: Play's own board, throw and match, kept while it is; flHand: this throw is a flick */
-var inG=false,PW=null,flHand=false;
-function sideUI(){if(!sideOK)return;/* in 3D the picture's own buttons and text come first */(VIEW=='3d'?$('glMore'):$('flSlot')).after($('ySlot'));const ph=DIRQ.matches,on=ph&&VIEW=='top'&&DIR!='h'&&(!flick||inG);if(on===sideOn)return;sideOn=on;$('stage').classList.toggle('side',on);if(!ph){(inG?$('gTop'):$('ySlot')).append($('score'));return}
+/* inG: the Game tab is showing; PW: Play's own board, throw and match, kept while it is */
+var inG=false,PW=null;
+function sideUI(){if(!sideOK)return;if(inG){sideOn=null;$('gTop').append($('score'));return}/* in 3D the picture's own buttons and text come first */(VIEW=='3d'?$('glMore'):$('flSlot')).after($('ySlot'));const ph=DIRQ.matches,on=ph&&VIEW=='top'&&DIR!='h'&&!flick;if(on===sideOn)return;sideOn=on;$('stage').classList.toggle('side',on);if(!ph){$('ySlot').append($('score'));return}
  const zw=$('zoomWrap');if(on){$('sideCol').append(zw,$('score'),$('yBox'))}else{$('lesson').before(zw);$('ySlot').append($('score'),$('yBox'))}}
 /* the score on a phone, where the sentence with it is below the first screen */
 function scUI(){$('score').hidden=!GM.on;['r','b'].forEach(c=>document.querySelector('.sc.'+c).classList.toggle('g0',!!GM.k&&(c=='r'?GM.k=='clear':GM.k!='clear')));if(!GM.on)return;if(GM.k){gScore();return}const live=!GM.roundOver&&!GM.over;
  [['r','scR'],['b','scB']].forEach(([c,id])=>{$(id).textContent=GM.sc[c];$(id+'l').textContent=live?`${PNAME[c]} · ${GM.left[c]} left`:PNAME[c];$(id).parentElement.classList.toggle('on',live&&GM.turn==c)});
- $('scT').textContent=GM.over?`${PNAME[GM.sc.r>GM.sc.b?'r':'b']} wins the match`:GM.roundOver&&inG?GM.msg:GM.roundOver?`Round ${GM.round} is over`:`${PNAME[GM.turn]}${isCpu(GM.turn)?' (computer)':''} to throw · round ${GM.round}, to ${GM.to||15}`;
- $('scN').hidden=live;$('scN').textContent=GM.over?'New game':'Next round'}
-$('scN').onclick=()=>GM.k?gAgain():$('gmNext').click();
+ $('scT').textContent=GM.over?`${PNAME[GM.sc.r>GM.sc.b?'r':'b']} wins the match`:GM.roundOver?`Round ${GM.round} is over`:`${PNAME[GM.turn]}${isCpu(GM.turn)?' (computer)':''} to throw · round ${GM.round}, to ${GM.to||15}`;
+ if(inG)$('scT').textContent=gLine();$('scN').hidden=live;$('scN').textContent=GM.over?'New game':'Next round'}
+$('scN').onclick=()=>{if(GM.k){gAgain();return}$('gmNext').click();if(inG){gP={x:X0(),y:0};gPlay()}};
 function setZoom(on){zoomOn=on;$('zoomWrap').hidden=!on;$('zoomSeg').setAttribute('aria-pressed',on)}
 $('zoomSeg').onclick=()=>{setZoom(!zoomOn);drawT()};
 $('bend').onclick=e=>{const b=e.target.closest('button');if(!b)return;rev=b.dataset.r=='1';[...$('bend').children].forEach(k=>k.setAttribute('aria-pressed',k==b));refresh();slowCalc();if(reduce)drawS(performance.now());reshoot()};
@@ -2604,12 +2601,13 @@ const g3Press=v=>[...$('camSeg').children].forEach(b=>b.dataset.c&&b.setAttribut
 function g3Go(o,snap){g3G.t=[...o.t];g3G.el=o.el;g3G.d=o.d;g3G.az=o.az+2*Math.PI*Math.round((g3N.az-o.az)/(2*Math.PI));if(snap||reduce)Object.assign(g3N,{t:[...g3G.t],az:g3G.az,el:g3G.el,d:g3G.d});g3Kick()}
 function g3View(k,snap){g3Press(k);g3Go(G3VIEWS[k](),snap)}
 const g3Kick=()=>{g3Dirty=2;if(!g3Raf&&W3)g3Raf=requestAnimationFrame(g3Frame)};
-function g3Give(txt){W3=null;g3R=null;try{localStorage.removeItem('sb-3d-try')}catch(e){}if(VIEW=='3d')setView('shoot');$('glNote').textContent=txt;$('glNote').hidden=false}
+let g3No=false;/* 3D failed here, or broke off last time: a game then uses Shooter's eye */
+function g3Give(txt){g3No=true;W3=null;g3R=null;try{localStorage.removeItem('sb-3d-try')}catch(e){}if(VIEW=='3d')setView('shoot');$('glNote').textContent=txt;$('glNote').hidden=false}
 async function g3Start(){if(g3Busy||W3)return;g3Busy=true;$('glMsg').hidden=false;/* noted while it starts: if the phone's browser gives up half-way, the next visit opens Top down instead of trying again */try{localStorage.setItem('sb-3d-try','1')}catch(e){}
  await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));
  try{if(!window.makeWorld3){window.APP={L,WH,GUT,R,Z,woodGrain,carpet};window.makeWorld3=window.start3();const T=window.THREE3=window.THREE;T.ShaderChunk.tonemapping_pars_fragment=T.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }','vec3 CustomToneMapping(vec3 color){color*=toneMappingExposure;float x=min(color.r,min(color.g,color.b));color-=min(x*.45,.014);float p=max(color.r,max(color.g,color.b));if(p<.76)return color;float d=.24,n=1.-d*d/(p+d-.76);color*=n/p;return mix(color,vec3(n),1.-1./(.15*(p-n)+1.));}');}
   const T=window.THREE3;if(!g3Ren){g3Ren=new T.WebGLRenderer({canvas:glC,antialias:true,powerPreference:'high-performance'});g3Ren.toneMapping=T.CustomToneMapping;g3Ren.shadowMap.enabled=true;g3Ren.shadowMap.type=T.PCFSoftShadowMap}
-  g3Cam=new T.PerspectiveCamera(42,1,.02,40);W3=window.makeWorld3(g3Ren);W3.pucks.forEach(p=>p.show(false));W3.setAim(null);g3Size();g3R=null;g3Beads=0;g3View('shoot',true);g3Hush=true;g3Sync();g3Hush=false;g3Paint();$('glMsg').hidden=true;try{localStorage.removeItem('sb-3d-try')}catch(e){}g3Draw()}
+  g3Cam=new T.PerspectiveCamera(42,1,.02,40);W3=window.makeWorld3(g3Ren);W3.pucks.forEach(p=>p.show(false));W3.setAim(null);g3Size();g3R=null;g3Beads=0;inG?gCam(gCamN,true):g3View('shoot',true);g3Hush=true;g3Sync();g3Hush=false;g3Paint();$('glMsg').hidden=true;try{localStorage.removeItem('sb-3d-try')}catch(e){}g3Draw()}
  catch(e){console.warn('3D view:',e.message);g3Give('3D could not start on this device or browser, so this is Shooter\'s eye instead. All the other views work as before.')}
  g3Busy=false}
 glC.addEventListener('webglcontextlost',e=>{e.preventDefault();if(W3)g3Give('The device took back the memory the 3D view was using, so this is Shooter\'s eye instead. Reload the page to try 3D again.')});
@@ -2621,16 +2619,16 @@ function g3Count(ms,t){if(ms>1500||t<g3Settle){g3FT=[];return}g3FT.push(ms);cons
 function g3Sync(){const live=runs.length&&!runs[0].kept&&runs[0].res.Q.length==BOARD.length,many=runs.length>1;let k=0;const put=(c,shot)=>{W3.need(k+1);const p=W3.pucks[k++];p.show(true);p.set(capCol(c));p.mark.visible=!!shot;return p};
  if(runs!==g3R){g3R=runs;W3.clearTracks();g3Lines=[];runs.forEach(run=>{const r=run.res;[r.P,...r.Q].forEach((P,i)=>{const o=i?r.others[i-1]:null;if(i&&(!o.hit||r.Q.length!=BOARD.length))return;g3Lines.push({run,ex:i?o.ex:r.ex,from:i?o.hit.t:0,n:P.length-1,i,track:W3.addTrack(P),line:W3.addLine(P,many||!i?run.c:PCOL[BOARD[i-1].c])})})});
   /* a new throw: the camera drops in behind the puck */
-  if(!g3Hush&&g3Follow&&!reduce&&live&&!many&&T<runs[0].res.t){g3Press();const P=runs[0].res.P[0];g3Go({t:[P[0]+.1,.01,-P[1]],az:Math.PI,el:.4,d:g3Wide()?.8:.95})}}
+  if(!g3Hush&&(g3Follow||inG)&&!reduce&&live&&!many&&T<runs[0].res.t){g3Press();clearTimeout(gCamT);const P=runs[0].res.P[0];g3Go({t:[P[0]+.1,.01,-P[1]],az:Math.PI,el:.4,d:g3Wide()?.8:.95})}}
  const show=(p,P,ex,dt)=>{const a=at(P,Math.min(P.length-1,T/dt));ex&&T>=ex.t?p.fall(ex,a[2],Math.min(1,(T-ex.t)/DROP)):p.at(a[0],a[1],a[2]);return p};
  if(!live)BOARD.forEach(b=>put(PCOL[b.c]).at(b.x,b.y,0));else runs.forEach(run=>run.res.Q.forEach((q,i)=>show(put(PCOL[BOARD[i].c]),q,run.res.others[i].ex,run.res.dtR)));
  let lead=null;runs.forEach(run=>{if(!run.kept){const p=show(put(run.c,1),run.res.P,run.res.ex,run.res.dtR);if(!many)lead=p}});
- {const q=gReady();if(q)put(q.c,1).at(q.x,q.y,0);const t=inG&&GM.tg,TH=window.THREE3;if(t&&!W3.tg){W3.tg=new TH.Mesh(new TH.RingGeometry(.9,1,64),new TH.MeshBasicMaterial({color:0x12783a,transparent:true,opacity:.9,depthWrite:false}));W3.tg.rotation.x=-Math.PI/2;W3.scene.add(W3.tg)}if(W3.tg){W3.tg.visible=!!t;if(t){W3.tg.position.set(t.x,.0006,-t.y);W3.tg.scale.setScalar(t.r)}}}
+ {const q=gReady();if(q)put(q.c,1).at(q.x,q.y,0);const t=inG&&GM.tg,TH=window.THREE3;if(t&&!W3.tg){W3.tg=new TH.Mesh(new TH.RingGeometry(.9,1,64),new TH.MeshBasicMaterial({color:0x12783a,transparent:true,opacity:.9,depthWrite:false}));W3.tg.add(new TH.Mesh(new TH.CircleGeometry(.9,64),new TH.MeshBasicMaterial({color:0x1e9e50,transparent:true,opacity:.38,depthWrite:false})));W3.tg.rotation.x=-Math.PI/2;W3.scene.add(W3.tg)}if(W3.tg){W3.tg.visible=!!t;if(t){W3.tg.position.set(t.x,.0006,-t.y);W3.tg.scale.setScalar(t.r)}}}
  for(let i=k;i<W3.pucks.length;i++)W3.pucks[i].show(false);
  g3Lines.forEach(l=>{const t=Math.min(T,l.ex?l.ex.t:1e9),n=T<l.from?0:Math.min(l.n,Math.round(t/l.run.res.dtR)),c=6*n;l.track.geometry.setDrawRange(0,l.run.kept?0:c);l.line.forEach(q=>q.geometry.setDrawRange(0,c))});
  W3.setGlows(reduce?[]:runs.flatMap(r=>(r.kept?[]:r.res.hits||[]).filter(h=>T>=h.t&&T<h.t+.2).map(h=>({x:(h.pa[0]+h.pb[0])/2,y:(h.pa[1]+h.pb[1])/2,f:(T-h.t)/.2}))));
- W3.setRel(X0());const b=beadKey();if(b!==g3Beads){g3Beads=b;W3.setBeads(beadN())}
- if(g3Follow&&lead&&!reduce&&T>0&&T<(runs[0].res.tEnd??runs[0].res.t)){const g=lead.g.position;g3G.t=[Math.min(L-.05,g.x+.1),g.y+.01,g.z]}
+ W3.setRel(inG?null:X0());const b=beadKey();if(b!==g3Beads){g3Beads=b;W3.setBeads(beadN())}
+ if((g3Follow||inG)&&lead&&!reduce&&T>0&&T<(runs[0].res.tEnd??runs[0].res.t)){const g=lead.g.position;g3G.t=[Math.min(L-.05,g.x+.1),g.y+.01,g.z]}
  return k}
 function g3Paint(){const c=g3N,s=Math.cos(c.el),e=[c.t[0]+c.d*s*Math.cos(c.az),Math.max(-.72,c.t[1]+c.d*Math.sin(c.el)),c.t[2]+c.d*s*Math.sin(c.az)];if(e[0]>-.2&&e[0]<L+.2&&Math.abs(e[2])<.34&&e[1]>-.25)e[1]=Math.max(.035,e[1]);/* the eye stays out of the wood and off the floor */
  g3Cam.position.set(...e);const t={x:c.t[0],y:c.t[1],z:c.t[2]};g3Cam.lookAt(t.x,t.y,t.z);W3.draw(g3Cam,t,g3Lvl>2?3:2)}
@@ -2645,15 +2643,15 @@ $('camSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=
  const turn=(a,b)=>{g3G.az+=a;g3N.az+=a*.6;g3G.el=g3Clamp(g3G.el+b,-.25,1.55);g3N.el=g3Clamp(g3N.el+b*.6,-.25,1.55);g3Press();g3Kick()},zoom=k=>{g3G.d=g3Clamp(g3G.d*k,.16,9);g3Press();g3Kick()},
  /* move along the floor: right on the screen is right, up is away */slide=(dx,dy)=>{const k=2*g3N.d*Math.tan(g3Cam.fov*Math.PI/360)/glC.clientHeight,s=Math.sin(g3N.az),c=Math.cos(g3N.az);[g3G,g3N].forEach(o=>{o.t[0]=g3Clamp(o.t[0]-(dx*s+dy*c)*k,-1,L+1);o.t[2]=g3Clamp(o.t[2]+(dx*c-dy*s)*k,-1,1)});g3Press();g3Kick()},
  closer=e=>{const b=glC.getBoundingClientRect(),V=window.THREE3.Vector3,p=new V((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2,.5).unproject(g3Cam),o=g3Cam.position,y=p.y-o.y;if(y>-1e-5)return;const t=-o.y/y,x=o.x+(p.x-o.x)*t,z=o.z+(p.z-o.z)*t;if(o.y<0||Math.abs(z)>1.2||x<-1||x>L+1)return;g3G.t=[x,.005,z];g3G.d=Math.max(.3,g3N.d*.45);g3Press();g3Kick()};
- glC.addEventListener('pointerdown',e=>{if(!W3)return;try{glC.setPointerCapture(e.pointerId)}catch(q){}PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size>1||e.button){tap=null;return}if(tap&&e.timeStamp-tap[0]<320&&Math.hypot(e.clientX-tap[1],e.clientY-tap[2])<30){tap=null;closer(e)}else tap=[e.timeStamp,e.clientX,e.clientY]});
+ glC.addEventListener('pointerdown',e=>{if(!W3||inG)return;try{glC.setPointerCapture(e.pointerId)}catch(q){}PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size>1||e.button){tap=null;return}if(tap&&e.timeStamp-tap[0]<320&&Math.hypot(e.clientX-tap[1],e.clientY-tap[2])<30){tap=null;closer(e)}else tap=[e.timeStamp,e.clientX,e.clientY]});
  glC.addEventListener('pointermove',e=>{const p=PT.get(e.pointerId);if(!p||!W3)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];if(!dx&&!dy)return;
   if(PT.size==1)e.buttons&2||e.shiftKey?slide(dx,dy):turn(dx*.0065,dy*.0055);else if(PT.size==2){const o=[...PT].find(q=>q[0]!=e.pointerId)[1],a=Math.hypot(p[0]-o[0],p[1]-o[1]),b=Math.hypot(e.clientX-o[0],e.clientY-o[1]);if(a>10&&b>10)zoom(a/b);slide(dx/2,dy/2)}p[0]=e.clientX;p[1]=e.clientY});
  const up=e=>PT.delete(e.pointerId);glC.addEventListener('pointerup',up);glC.addEventListener('pointercancel',up);glC.addEventListener('contextmenu',e=>e.preventDefault());
  /* the wheel zooms only once the picture has been clicked, so scrolling past it still scrolls the page */
- glC.addEventListener('wheel',e=>{if(!W3||document.activeElement!=glC)return;e.preventDefault();zoom(Math.exp(g3Clamp(e.deltaY,-120,120)*.0014))},{passive:false});
- glC.addEventListener('keydown',e=>{if(!W3)return;const k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(k)turn(...k);else if(e.key=='+'||e.key=='=')zoom(.85);else if(e.key=='-')zoom(1.18);else return;e.preventDefault()});
- new ResizeObserver(()=>{if(W3&&VIEW=='3d'&&glC.clientWidth){g3Size();g3Paint();g3Kick()}else if(VIEW=='3d')drawT()}).observe(glC)}
-try{const v=localStorage.getItem('sb-view');if(VIEWS[v])VIEW=v;if(localStorage.getItem('sb-3d-try')){localStorage.removeItem('sb-3d-try');if(VIEW=='3d'){VIEW='top';localStorage.removeItem('sb-view')}}}catch(e){}
+ glC.addEventListener('wheel',e=>{if(!W3||inG||document.activeElement!=glC)return;e.preventDefault();zoom(Math.exp(g3Clamp(e.deltaY,-120,120)*.0014))},{passive:false});
+ glC.addEventListener('keydown',e=>{if(!W3||inG)return;const k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(k)turn(...k);else if(e.key=='+'||e.key=='=')zoom(.85);else if(e.key=='-')zoom(1.18);else return;e.preventDefault()});
+ new ResizeObserver(()=>{if(W3&&VIEW=='3d'&&glC.clientWidth){g3Size();if(inG&&!GM.busy)gCam(gCamN,true);g3Paint();g3Kick()}else if(VIEW=='3d')drawT()}).observe(glC)}
+try{const v=localStorage.getItem('sb-view');if(VIEWS[v])VIEW=v;if(localStorage.getItem('sb-3d-try')){g3No=true;localStorage.removeItem('sb-3d-try');if(VIEW=='3d'){VIEW='top';localStorage.removeItem('sb-view')}}}catch(e){}
 /* which way the table lies in Top down: the screen decides (upright on phones, side-on elsewhere) until you pick the other way */
 const DIRQ=matchMedia('(max-width:600px)'),dirAuto=()=>DIRQ.matches?'v':'h';let DIR=null;
 try{const v=localStorage.getItem('sb-dir');if(v=='h'||v=='v')DIR=v}catch(e){}
@@ -2669,7 +2667,7 @@ function vwMore(on){$('viewRow').classList.toggle('more',on);$('vwMore').setAttr
 $('vwMore').onclick=()=>vwMore(!$('viewRow').classList.contains('more'));
 function setView(v){if(!VIEWS[v])v='top';VIEW=v;FL=null;dirUI();if(flick&&!flViews.includes(v))flSet(false);[...$('viewSeg').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));
  document.querySelector('.tablefig').classList.toggle('off',v!='top');$('altCap').hidden=v=='top';$('altFig').hidden=v=='top'||v=='3d';$('glFig').hidden=$('camSeg').hidden=$('glMore').hidden=v!='3d';$('stage').classList.toggle('on3d',v=='3d');$('stage').classList.toggle('ontop',v=='top');vwMore(false);if(v!='shoot')$('glNote').hidden=true;
- try{v=='top'?localStorage.removeItem('sb-view'):localStorage.setItem('sb-view',v)}catch(e){}drawT()}
+ if(!inG)try{v=='top'?localStorage.removeItem('sb-view'):localStorage.setItem('sb-view',v)}catch(e){}drawT()}
 $('viewSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;setView(b.dataset.v);/* on a phone, bring the 3D picture up under the menu, so its buttons and text fit above the bar at the bottom */if(VIEW=='3d'&&innerWidth<=600)scrollTo({top:glC.getBoundingClientRect().top+scrollY-$('nav').offsetHeight-6,behavior:reduce?'auto':'smooth'})});
 /* flicking in Shooter's eye uses the same steps as on the top-down table */
 {const up=e=>{if(FL&&e.pointerId==FL.id)flUp(e)};
@@ -3831,7 +3829,8 @@ document.querySelectorAll('[data-tabset]').forEach(root=>{const set=root.dataset
 anaOn=true;anaUI();
 /* ---------- Play, Learn, Calibrate: one part of the page shows at a time. A reload keeps the part; a new visit opens on Play ---------- */
 /* ---------- the Game tab: a match and three solo games on the simulator's table ----------
-   It shows the same table as Play with the study tools put away. Its board, throw and game are its own: gSwap keeps Play's aside while the tab shows
+   One picture (3D, or Shooter's eye where 3D can't run) and one control: move the puck sideways with a finger, then flick it up the table.
+   Its board, throw and game are its own: gSwap keeps Play's aside while the tab shows
    and puts them back after, so neither changes the other. The sand, the board's curve and the calibrations are shared: a game is played on your table.
    GM.k names a solo game (clear, eight, mark); without it GM is a match, as in Play. Levels, stars, ring sizes and how shaky the computer's hand is are choices for playability. */
 const GSK='sb-game',GSL=['v','y0','push','spin','rel'];
@@ -3841,71 +3840,91 @@ const GLV=[
  {b:[[38,-15.5]],n:3,p:1},{b:[[7,12],[20,-3],[36,-12]],n:5,p:3},{b:[[10,-4]],r:[[42,-4]],n:3,p:1},{b:[[12,2.9],[12,-2.9]],n:3,p:1},{b:[[2,-13],[12,0],[25,12],[39,-6]],n:6,p:4}];
 const GCP={easy:['Easy',3],medium:['Medium',1.8],hard:['Hard',1]};
 const GN={clear:'Clear the table',eight:'Eight pucks',mark:'Hit the mark'};
-let GS={stars:GLV.map(()=>0),eight:{best:null,n:0},mark:{best:null,n:0},match:{easy:[0,0],medium:[0,0],hard:[0,0]},op:'easy',to:15},GW=null,gMenu=true,gPend=null,gKick=null;
+let GS={stars:GLV.map(()=>0),eight:{best:null,n:0},mark:{best:null,n:0},match:{easy:[0,0],medium:[0,0],hard:[0,0]},op:'easy'},GW=null,gMenu=true,gPend=null,gP={x:.3,y:0},gF=null,gCamN='aim',gCamT=0;
 function gLoad(){let d;try{d=JSON.parse(localStorage.getItem(GSK))}catch(e){}if(!d||typeof d!='object')return;const int=(v,hi)=>Number.isInteger(v)&&v>=0?Math.min(v,hi):0,num=v=>typeof v=='number'&&isFinite(v);
  if(Array.isArray(d.stars))GS.stars=GLV.map((_,i)=>int(d.stars[i],3));
  ['eight','mark'].forEach(k=>{const q=d[k];if(q&&q.n>0)GS[k]={best:int(q.best,k=='eight'?32:9999),n:int(q.n,1e6)}});
  if(d.match)Object.keys(GCP).forEach(k=>{const q=d.match[k];if(Array.isArray(q))GS.match[k]=[int(q[0],1e6),int(q[1],1e6)]});
- if(d.op=='two'||GCP[d.op])GS.op=d.op;GS.to=d.to==21?21:15;
+ if(d.op=='two'||GCP[d.op])GS.op=d.op;
  const w=d.now,g=w&&gmRead(w.gm);if(!w||!w.sl)return;
- GW={BOARD:[],GM:{on:false},UNDO:[],runs:[],T:0,shot:[0,1,-1].includes(w.shot)?w.shot:0,flick:w.flick!==false,view:VIEW,sl:Object.fromEntries(GSL.map(i=>[i,num(w.sl[i])?w.sl[i]:$(i).defaultValue]))};
+ GW={BOARD:[],GM:{on:false},UNDO:[],runs:[],T:0,shot:0,flick:false,view:VIEW,sl:Object.fromEntries(GSL.map(i=>[i,num(w.sl[i])?w.sl[i]:$(i).defaultValue]))};
  if(!g)return;const x=w.gm;
  if(GN[x.k]){g.k=x.k;g.lv=int(x.lv,GLV.length-1);g.n=int(x.n,9);if(x.k=='mark')g.tg=x.tg&&num(x.tg.x)&&num(x.tg.y)&&num(x.tg.r)?{x:x.tg.x,y:x.tg.y,r:x.tg.r}:gSpot(g.sc.r);g.won=int(x.won,3)}
- else if(x.g=='two'||GCP[x.g])Object.assign(g,gMatchOpts(x.g,g.to));else return;
+ else if(x.g=='two'||GCP[x.g])Object.assign(g,gMatchOpts(x.g));else return;
  GW.GM=g;if(Array.isArray(w.board))GW.BOARD=w.board.filter(b=>b&&num(b.x)&&num(b.y)&&b.x>=0&&b.x<L&&Math.abs(b.y)<=WH&&(b.c=='r'||b.c=='b')).slice(0,BMAX).map(b=>({x:b.x,y:b.y,c:b.c}))}
-const gSave=()=>{try{localStorage.setItem(GSK,JSON.stringify({...GS,now:{board:BOARD,gm:GM,shot,flick,sl:Object.fromEntries(GSL.map(i=>[i,+$(i).value]))}}))}catch(e){}};
+const gSave=()=>{try{localStorage.setItem(GSK,JSON.stringify({...GS,now:{board:BOARD,gm:GM,sl:Object.fromEntries(GSL.map(i=>[i,+$(i).value]))}}))}catch(e){}};
 /* finish a throw that is still sliding, and anything waiting for it */
 function gSettle(){if(runs.length){const end=Math.max(...runs.map(r=>r.res.tEnd??r.res.t));cancelAnimationFrame(raf);sndStop();T=end;if(GM.on&&GM.busy&&!gPend)gameAfter(runs[0])}gFlush()}
 function gFlush(){if(!gPend)return;const p=gPend;gPend=null;clearTimeout(p.t);p.f()}
 function gSwap(on){gSettle();if(aimMode)$('aimOn').click();ahPickSet(false);drag=null;FL=null;clearTimeout(pv.to);pv.a=0;pv.hold=false;pv.tgt=null;MC.tok++;MC.adv=null;MC.cpuGo=false;
  const now={BOARD,GM,UNDO:UNDO.slice(),runs,T,shot,flick,view:VIEW,sl:Object.fromEntries(GSL.map(i=>[i,+$(i).value]))};
- let w;if(on){PW=now;w=GW||{BOARD:[],GM:{on:false},UNDO:[],runs:[],T:0,shot:0,flick:true,view:'top',sl:{...Object.fromEntries(GSL.map(i=>[i,$(i).defaultValue])),v:1.5,y0:0}}}else{GW=now;w=PW;PW=null}
+ let w;if(on){PW=now;w=GW||{BOARD:[],GM:{on:false},UNDO:[],runs:[],T:0,shot:0,flick:false,view:VIEW,sl:Object.fromEntries(GSL.map(i=>[i,$(i).defaultValue]))}}else{GW=now;w=PW;PW=null}
  inG=on;gMenu=true;BOARD=w.BOARD;GM=w.GM;UNDO.length=0;UNDO.push(...w.UNDO);runs=w.runs;T=w.T;shot=w.shot;GSL.forEach(i=>$(i).value=w.sl[i]);[...$('shot').children].forEach(k=>k.setAttribute('aria-pressed',+k.dataset.s==shot));
- if(VIEW!=w.view)setView(w.view);if(flick!=w.flick)flSet(w.flick);sideOn=null;sideUI();$('gNote').textContent='';
+ if(VIEW!=w.view)setView(w.view);if(flick!=w.flick)flSet(w.flick);sideOn=null;sideUI();gF=null;clearTimeout(gCamT);if(!on&&W3)g3View('shoot',true);
  clrOut();bdChanged(false);gameUI();refresh();if(!on)slowCalc();if(runs.length)report();gUI();if(on)save();if(GM.on&&!on)mcBefore()}
 /* what the tab shows: the menu, or the game in progress */
-function gUI(){const h=document.documentElement;if(!inG){delete h.dataset.game;return}const home=gMenu||!GM.on;h.dataset.game=home?'home':'on';$('gHome').hidden=!home;$('gTop').hidden=home;$('gNote').hidden=home;
+function gUI(){const h=document.documentElement;if(!inG){delete h.dataset.game;return}const home=gMenu||!GM.on;h.dataset.game=home?'home':'on';$('gHome').hidden=!home;$('gTop').hidden=home;
  if(home){gHomeDraw();return}
- $('gName').textContent=gTitle();[...$('gHand').children].forEach(b=>b.setAttribute('aria-pressed',(b.dataset.f=='1')==flick))}
+ sideUI()}
 const gTitle=()=>GM.k?GN[GM.k]+(GM.k=='clear'?`, level ${GM.lv+1}`:''):GM.g=='two'?'Match for two':`Match, ${(GCP[GM.g]||['the'])[0].toLowerCase()} computer`;
 const gStars=n=>'★'.repeat(n)+'☆'.repeat(3-n),gOpen=i=>i==0||GS.stars[i-1]>0;
-function gHomeDraw(){const tot=GS.stars.reduce((a,b)=>a+b,0),next=GS.stars.findIndex(n=>!n),rec=GS.match[GS.op],live=GM.on&&!GM.over;
+function gHomeDraw(){const next=GS.stars.findIndex(n=>!n),rec=GS.match[GS.op],live=GM.on&&!GM.over;
  $('gHome').innerHTML=`<h2>Pick a game</h2>${live?`<button id="gCont" class="primary">Continue: ${gTitle()}</button>`:''}<div class="gcs">
- <div class="gc"><h3>Match</h3><p>Red against Blue, four pucks each a round. Only the side with the furthest puck scores.</p>
- <label id="gOpL">Your opponent</label><div class="seg" id="gOp" role="group" aria-labelledby="gOpL">${[...Object.entries(GCP).map(([k,v])=>[k,v[0]]),['two','A friend']].map(([k,n])=>`<button data-o="${k}" aria-pressed="${GS.op==k}">${n}</button>`).join('')}</div>
- <label id="gToL">Play to</label><div class="seg" id="gTo" role="group" aria-labelledby="gToL">${[15,21].map(n=>`<button data-t="${n}" aria-pressed="${GS.to==n}">${n} points</button>`).join('')}</div>
- <button class="primary" data-g="match">Start match</button><p class="gb">${!rec?'Take turns on this screen: Red throws first.':rec[0]+rec[1]?`Against ${GCP[GS.op][0].toLowerCase()}: won ${rec[0]}, lost ${rec[1]}`:'Not played yet at this level'}</p></div>
- <div class="gc"><h3>Clear the table</h3><p>Knock every blue puck off in as few throws as you can. A level opens when you clear the one before.</p>
- <div class="glv">${GLV.map((l,i)=>`<button data-l="${i}"${gOpen(i)?'':' disabled'}${i==next?' class="primary"':''} aria-label="Level ${i+1}, ${gOpen(i)?`${GS.stars[i]} of 3 stars`:'locked'}">${i+1}<small>${gOpen(i)?gStars(GS.stars[i]):'locked'}</small></button>`).join('')}</div><p class="gb">${tot} of ${3*GLV.length} stars</p></div>
- <div class="gc"><h3>Eight pucks</h3><p>Eight throws, and every puck still in the zones at the end counts. A hanger is worth 4.</p><button class="primary" data-g="eight">Start</button><p class="gb">${GS.eight.n?`Best: ${GS.eight.best} of 32`:'No score yet'}</p></div>
- <div class="gc"><h3>Hit the mark</h3><p>Stop your puck in the green ring. It moves and shrinks after every hit, and three misses end the game.</p><button class="primary" data-g="mark">Start</button><p class="gb">${GS.mark.n?`Best: ${GS.mark.best} hit${GS.mark.best==1?'':'s'}`:'No score yet'}</p></div>
- </div><p class="gfoot">Played on the table you have set in Play, with your sand and curve. With the sliders, your hand varies a little on every throw (${relTxt()}, ${rcOn()?'measured from your own lags':'an estimate'}).</p>`}
+ <div class="gc w"><h3>Match</h3><p>First to 15, with four pucks each.</p>
+ <div class="seg" id="gOp" role="group" aria-label="Who plays Blue">${[...Object.entries(GCP).map(([k,v])=>[k,v[0]]),['two','A friend']].map(([k,n])=>`<button data-o="${k}" aria-pressed="${GS.op==k}">${n}</button>`).join('')}</div>
+ <button class="primary" data-g="match">Play</button>${rec&&rec[0]+rec[1]?`<p class="gb">Won ${rec[0]}, lost ${rec[1]}</p>`:''}</div>
+ <div class="gc w"><h3>Clear the table</h3><p>Knock every blue puck off.</p>
+ <div class="glv">${GLV.map((l,i)=>`<button data-l="${i}"${gOpen(i)?'':' disabled'}${i==next?' class="primary"':''} aria-label="Level ${i+1}, ${gOpen(i)?`${GS.stars[i]} of 3 stars`:'locked'}">${i+1}${gOpen(i)?`<small>${gStars(GS.stars[i])}</small>`:''}</button>`).join('')}</div></div>
+ <div class="gc"><h3>Eight pucks</h3><p>Every puck in the zones counts.</p><button class="primary" data-g="eight">Play</button>${GS.eight.n?`<p class="gb">Best: ${GS.eight.best}</p>`:''}</div>
+ <div class="gc"><h3>Hit the mark</h3><p>Stop in the ring. Three misses.</p><button class="primary" data-g="mark">Play</button>${GS.mark.n?`<p class="gb">Best: ${GS.mark.best}</p>`:''}</div>
+ </div>`}
 $('gHome').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(b.id=='gCont')gPlay();else if(d.g)gStart(d.g);else if(d.l)gStart('clear',+d.l);else{const id=b.parentElement.id;if(d.o)GS.op=d.o;if(d.t)GS.to=+d.t;gHomeDraw();const n=[...$(id).children].find(k=>k.dataset.o==d.o&&k.dataset.t==d.t);if(n)n.focus()}};
+ if(b.id=='gCont')gPlay();else if(d.g)gStart(d.g);else if(d.l)gStart('clear',+d.l);else{GS.op=d.o;gHomeDraw();$('gOp').querySelector(`[data-o=${d.o}]`).focus()}};
 function gGoHome(){gSettle();gMenu=true;MC.tok++;gUI();scrollTo(0,0);save()}
 /* back to, or into, the game on the table */
-function gPlay(){gMenu=false;gUI();sideOn=null;sideUI();gameUI();scrollTo(0,0);drawT();mcBefore();if(!runs.length)$('flTxt').textContent=flick?FLHINT:''}
-$('gBack').onclick=gGoHome;
-$('gHand').onclick=e=>{const b=e.target.closest('button');if(!b||GM.busy)return;flSet(b.dataset.f=='1');gUI();gameUI()};
-/* choosing a view that cannot be flicked in turns flicking off, so the switch follows */
-$('viewSeg').addEventListener('click',()=>{if(inG)gUI()});
-const gMatchOpts=(g,to)=>({g,cpu:g!='two',em:GCP[g]?GCP[g][1]:1,to});
+function gPlay(){gMenu=false;gUI();const v=g3No?'shoot':'3d';if(VIEW!=v)setView(v);gameUI();scrollTo(0,0);/* a look at the scoring end first, when there is something there to see */gCam('aim',true);if(BOARD.length||GM.tg)gCam('far',true);drawT();mcBefore()}
+$('gBack').onclick=gGoHome;document.addEventListener('keydown',e=>{if(e.key=='Escape'&&inG&&!gMenu&&GM.on)gGoHome()});
+/* where the camera stands: behind the waiting puck with the whole board ahead, or close over the scoring end, from where it goes back by itself unless the round is over */
+const GCAM={aim:()=>g3Wide()?{t:[.98,0,0],az:Math.PI,el:.54,d:2.35}:{t:[1.12,0,0],az:Math.PI,el:.7,d:2.75},far:()=>({t:[L-.3,0,0],az:Math.PI,el:.8,d:g3Wide()?1.2:1.5})};
+function gCam(k,snap){clearTimeout(gCamT);gCamN=k;if(k=='far'&&!GM.roundOver)gCamT=setTimeout(()=>{if(inG&&!GM.busy&&!GM.roundOver)gCam('aim')},1500);if(W3&&g3Cam&&VIEW=='3d')g3Go(GCAM[k](),snap)}
+/* the one control. A finger or the mouse anywhere on the picture holds the waiting puck: sideways moves it across, and letting go in a stroke up the table throws it.
+   FLS px/s is FLV m/s as in Flick to shoot, squeezed a little more (GFP), so a puck is easier to place. That is a choice for playability */
+const GFP=.3;
+{const HX=.3,/* metres on the board per pixel, where the puck waits */
+ mpp=()=>{if(VIEW!='3d')return .2/Math.abs(ALTCM.pj(HX,-.1,0)[0]-ALTCM.pj(HX,.1,0)[0]);const c=GCAM.aim(),D=Math.hypot(c.t[0]-c.d*Math.cos(c.el)-HX,c.d*Math.sin(c.el));return 2*D*Math.tan(g3Cam.fov*Math.PI/360)/glC.clientHeight},
+ lean=y=>{if(VIEW!='3d')return flLean(HX,y);const V=window.THREE3.Vector3,p=x=>{const v=new V(x,0,-y).project(g3Cam);return[v.x*glC.clientWidth/2,-v.y*glC.clientHeight/2]},a=p(HX),b=p(HX+.3);return Math.atan2(a[0]-b[0],a[1]-b[1])},
+ down=e=>{if(!inG||gMenu||e.button||gF||flBusy()||!GM.on||(VIEW=='3d'?!W3:!ALTCM))return;e.preventDefault();try{e.currentTarget.setPointerCapture(e.pointerId)}catch(q){}if(gCamN!='aim')gCam('aim');gF={id:e.pointerId,y0:gP.y,k:mpp(),S:[[e.timeStamp,e.clientX,e.clientY]]}},
+ at=x=>flY(gF.y0-(x-gF.S[0][1])*gF.k),
+ move=e=>{if(!gF||e.pointerId!=gF.id)return;const E=e.getCoalescedEvents&&e.getCoalescedEvents();for(const q of E&&E.length?E:[e])gF.S.push([q.timeStamp,q.clientX,q.clientY]);gP={x:Math.max(.06,Math.min(X0(),X0()-(e.clientY-gF.S[0][2])*gF.k)),y:at(e.clientX)};drawT()},
+ up=e=>{if(!gF||e.pointerId!=gF.id)return;const S=gF.S,z=S[S.length-1],W=S.filter(q=>z[0]-q[0]<=80),a=W[0],dt=(z[0]-a[0])/1000,up=a[2]-z[2],side=z[1]-a[1],sp=dt>.003?Math.hypot(up,side)/dt:0,ang=Math.atan2(-side,up);
+  /* where the stroke began sets where the puck starts */
+  let k=S.length-1;while(k>0&&S[k-1][2]-S[k][2]>.2*sp*(S[k][0]-S[k-1][0])/1000)k--;
+  const go=e.type=='pointerup'&&W.length>1&&e.timeStamp-z[0]<=60&&up>0&&Math.abs(ang)<=1&&sp>=2*FLMIN,y=at(S[go?k:S.length-1][1]);gF=null;gP={x:X0(),y};if(go)gToss(sp,ang-lean(y),y);else drawT()};
+ for(const c of[glC,altC]){c.addEventListener('pointerdown',down);c.addEventListener('pointermove',move);c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);c.addEventListener('touchstart',e=>{if(inG)e.preventDefault()},{passive:false})}}
+function gToss(sp,ang,y){const v=Math.max(1,Math.min(2.6,FLV*Math.pow(sp/FLS,GFP)));gOne(v,-y*IN,-Math.max(-10,Math.min(10,v*Math.tan(ang*FLA)*100)))}
+/* throw with a given speed, start and wrist push, in the sliders' units */
+function gOne(v,y0,push){$('v').value=v.toFixed(3);$('y0').value=y0.toFixed(1);$('push').value=push.toFixed(1);refresh();one()}
+const gMatchOpts=g=>({g,cpu:g!='two',em:GCP[g]?GCP[g][1]:1,to:15});
 /* a ring somewhere in the zones; it starts 36 cm across and ends at 8 */
 const gSpot=hits=>({x:L-.08-Math.random()*.34,y:(Math.random()*2-1)*.11,r:Math.max(.04,.18-.012*hits)});
-function gStart(k,lv=0){gFlush();cancelAnimationFrame(raf);sndStop();MC.tok++;MC.adv=null;MC.cpuGo=false;UNDO.length=0;gKick=null;$('gNote').textContent='';
- if(k=='match')newGame(gMatchOpts(GS.op,GS.to));
+function gStart(k,lv=0){gFlush();cancelAnimationFrame(raf);sndStop();MC.tok++;MC.adv=null;MC.cpuGo=false;UNDO.length=0;shot=0;gF=null;gP={x:X0(),y:0};
+ if(k=='match')newGame(gMatchOpts(GS.op));
  else{const l=GLV[lv],n=k=='clear'?l.n:k=='eight'?8:3,at=(c,q)=>({x:L-q[0]/IN,y:q[1]/IN,c});
   GM={on:true,k,lv,n,sc:{r:0,b:0},first:'r',turn:'r',left:{r:n,b:0},round:1,roundOver:false,over:false,busy:false,last:null,to:15,cpu:false,log:[],rounds:[],won:0,
-   msg:k=='clear'?`${l.b.length>1?`Knock off all ${l.b.length} blue pucks`:'Knock off the blue puck'}. ${l.p==1?'One throw':l.p+' throws'} for three stars.`:k=='eight'?'Every puck in the zones counts at the end.':'Stop with the middle of your puck in the green ring.'};
+   msg:k=='clear'?`Knock off ${l.b.length>1?`all ${l.b.length} blue pucks`:'the blue puck'} with a flick.`:k=='eight'?'Flick your puck up the table.':'Flick your puck into the ring.'};
   if(k=='mark')GM.tg=gSpot(0);runs=[];T=0;clrOut();BOARD=k=='clear'?[...l.b.map(q=>at('b',q)),...(l.r||[]).map(q=>at('r',q))]:[];bdChanged(false);gameUI()}
  gPlay();save()}
 /* once more, or the next level after a win */
 function gAgain(){if(!GM.k)return;gStart(GM.k,GM.k=='clear'?Math.min(GLV.length-1,GM.lv+(GM.won?1:0)):0)}
 /* just before a throw. Hit the mark starts every throw on an empty board */
-function gThrow(kick){gKick=kick;if(GM.k=='mark')BOARD=[];$('gNote').textContent=''}
-const gRel=()=>{if(!gKick)return;const dv=(gKick.v-1)*100,p=gKick.p*100;$('gNote').textContent=`Your hand: ${Math.abs(dv)<.05?'the speed you set':`${Math.abs(dv).toFixed(1)}% ${dv>0?'faster':'slower'} than you set`}${Math.abs(p)<.05?'':`, pushed ${Math.abs(p).toFixed(1)} cm/s to the ${p>0?'left':'right'}`}.`};
+function gThrow(){if(GM.k=='mark')BOARD=[]}
+/* where a puck ended, in a few words */
+const gWhere=r=>r.end=='gutter'?'In the gutter':r.end=='off'?'Off the end':!inPlay(r.x)?'Too short':pts(r.x)==4?'A hanger':`${pts(r.x)} zone`;
+/* the line of text in a match: the last throw, then whose turn it is */
+function gLine(){if(GM.over)return GM.msg||'';if(GM.roundOver)return GM.msg;const l=(GM.log||[]).filter(e=>e.rd==GM.round).pop(),cpu=isCpu(GM.turn);
+ return`${l?`${GM.cpu?l.who=='b'?'Computer':'You':PNAME[l.who]}: ${l.short||''}. `:''}${cpu?'The computer is thinking…':GM.cpu?l?'Your throw.':'Flick your puck up the table.':PNAME[GM.turn]+' to throw.'}`}
 /* after a throw in one of the solo games */
-function gAfter(run){const r=run.res,stop=r.end=='stop',mine=stop&&inPlay(r.x);gRel();run.kept=true;
+function gAfter(run){const r=run.res,stop=r.end=='stop',mine=stop&&inPlay(r.x);run.kept=true;
  if(GM.k=='mark'){gMark(run);return}
  const blue=BOARD.filter(b=>b.c=='b').length,nb=r.others.map((o,i)=>o.end=='stop'&&inPlay(o.x)?{x:o.x,y:o.y,c:BOARD[i].c}:null).filter(Boolean);if(mine)nb.push({x:r.x,y:r.y,c:'r'});
  BOARD=nb;GM.left.r--;GM.busy=false;const end=GM.left.r==0;
@@ -3915,14 +3934,14 @@ function gAfter(run){const r=run.res,stop=r.end=='stop',mine=stop&&inPlay(r.x);g
   if(!left){GM.won=used<=l.p?3:used==l.p+1?2:1;GM.roundOver=GM.over=true;GS.stars[GM.lv]=Math.max(GS.stars[GM.lv],GM.won);GM.msg=`Cleared in ${used} throw${used>1?'s':''}: ${gStars(GM.won)}${GM.lv==GLV.length-1?' That was the last level.':''}`}
   else if(end){GM.roundOver=GM.over=true;GM.msg=`Out of throws with ${left} blue puck${left>1?'s':''} left.`}
   else GM.msg=out?`${out>1?out+' pucks':'One'} off, ${left} to go.`:r.hit0?'You hit, but nothing went off.':stop&&!mine?'Too short to reach.':'Missed.'}
- bdChanged(false);gameUI();drawT();save()}
+ bdChanged(false);gameUI();gCam('far');drawT();save()}
 /* the ring: hit or miss, and by how much. Distance grows with speed squared, so the speed was off by about half as much as the distance */
 function gMark(run){const r=run.res,t=GM.tg,stop=r.end=='stop',d=stop?Math.hypot(r.x-t.x,r.y-t.y):9,hit=d<=t.r;BOARD=stop&&r.x>0?[{x:r.x,y:r.y,c:'r'}]:[];
  if(hit){GM.sc.r++;GM.msg=`Hit, ${(d*IN).toFixed(0)} cm from the middle.`}
  else{GM.left.r--;const dx=r.x-t.x,dy=r.y-t.y,run0=t.x-X0();GM.msg=r.end=='gutter'?'In the gutter.':r.end=='off'?'Off the end: too hard.':Math.abs(dx)>Math.abs(dy)?`${(Math.abs(dx)*IN).toFixed(0)} cm too ${dx>0?'long':'short'}: about ${(Math.abs(Math.sqrt((r.x-X0())/run0)-1)*100).toFixed(1)}% too ${dx>0?'fast':'slow'}.`:`${(Math.abs(dy)*IN).toFixed(0)} cm too far ${dy>0?'left':'right'}.`}
  if(GM.left.r==0){const s=GM.sc.r,best=GS.mark.best;GM.busy=false;GM.roundOver=GM.over=true;GS.mark={best:Math.max(best??0,s),n:GS.mark.n+1};GM.msg+=` ${s} hit${s==1?'':'s'} in all. ${best==null?'Your first score.':s>best?`A new best, up from ${best}!`:`Your best is ${best}.`}`}
  else{const f=()=>{GM.busy=false;if(hit)GM.tg=gSpot(GM.sc.r);gameUI();drawT();save()};if(reduce)GM.busy=false,hit&&(GM.tg=gSpot(GM.sc.r));else gPend={f,t:setTimeout(gFlush,1100)}}
- bdChanged(false);gameUI();drawT();save()}
+ bdChanged(false);gameUI();gCam('far');drawT();save()}
 function gMatchOver(){if(GCP[GM.g])GS.match[GM.g][GM.sc.r>GM.sc.b?0:1]++}
 /* the two score boxes, the line under them and the button at the end */
 function gScore(){const k=GM.k,n=GM.left.r,blue=BOARD.filter(b=>b.c=='b').length,set=(a,al,b,bl)=>{$('scR').textContent=a;$('scRl').textContent=al;$('scB').textContent=b;$('scBl').textContent=bl};
@@ -4030,7 +4049,7 @@ if(AP.host||APPURL){
  const upd=()=>{const t=short();if(res.textContent!=t)res.textContent=t;$('legend').classList.toggle('one',$('legend').children.length==1)};
  new MutationObserver(upd).observe($('out'),{childList:true,characterData:true,subtree:true});new MutationObserver(upd).observe($('legend'),{childList:true});upd()}
 /* read-only hook for tests/run.js */
-window.SB={game:{start:gStart,home:gGoHome,st:()=>JSON.parse(JSON.stringify(GS)),lv:GLV,again:gAgain,end:gFlush,kick:()=>gKick,one:(v,y0,push)=>{$('v').value=v;$('y0').value=y0;$('push').value=push;refresh();flHand=true;try{one()}finally{flHand=false}},set:gLoad},st:{get:()=>JSON.parse(JSON.stringify(ST)),set:d=>{stSel=-1;stSet(stClean({...ST,...d}))},plan:()=>stPlan(),run:()=>{stRun();stShow='both';stUI();const S=STR;return S&&{m:S.A.C.indexOf(S.m),gap:S.gap,se:S.se,C:S.A.C.map(c=>({k:c.k,j:c.j,name:c.name,mine:!!c.mine,aim:c.aim,mean:c.mc.mean,end:c.la.mean,parts:stParts(c),o:c.o,s:c.s,n:c.mc.S.length}))}},open:()=>!!STR,at:(x,y)=>{stDraw();const b=$('stc').getBoundingClientRect(),{g,PORT:P}=stG,X=g.px(x),Y=g.py(y);return P?{x:b.left+Y,y:b.top+b.height-X}:{x:b.left+X,y:b.top+Y}}},gl:{ready:()=>!!W3&&$('glMsg').hidden,lose:()=>g3Ren.forceContextLoss(),now:g3N,goal:g3G,follow:()=>g3Follow,lvl:()=>g3Lvl,pucks:()=>W3.pucks.filter(p=>p.g.visible).map(p=>({x:p.g.position.x,y:-p.g.position.z,h:p.g.position.y,ring:p.mark.visible})),T:()=>T,shot:c=>{if(c)g3Go(c,1);g3Paint();return glC.toDataURL('image/jpeg',.92)},view:k=>{g3View(k,1);g3Paint()}},reveal,flick:{on:()=>flick,map:flMap,n:()=>FLH.length,at:(x,y)=>{drawT();const b=altC.getBoundingClientRect(),q=ALTCM.pj(x,y,0),u=ALTCM.un(q[0],q[1]);return{x:b.left+q[0],y:b.top+q[1],u}}},beads:beadN,setScore:(r,b)=>{GM.sc={r,b};gameUI();drawT()},page:{show:pageShow,now:()=>PAGE},mc:{adv:()=>MC.adv&&JSON.parse(JSON.stringify(MC.adv)),log:()=>JSON.parse(JSON.stringify(GM.log||[])),rounds:()=>JSON.parse(JSON.stringify(GM.rounds||[])),txt:()=>$('mc').hidden?null:{ad:$('mcAd').textContent,rev:$('mcRev').textContent,sc:$('mcSc').textContent},opts:()=>({...MO})},wy:()=>WY&&!$('wy').hidden?{rows:WY.st.map(q=>({k:q.k,dF:q.dF,dS:q.dS})),fin:{x:WY.fin.x,y:WY.fin.y},res:{x:WY.res.x,y:WY.res.y,end:WY.res.end},x0:WY.P.x0,y0:WY.P.y0,txt:$('wyBody').textContent}:null,tips:Object.keys(TIPS),ph:()=>PH,ap:()=>({host:AP.host,app:AP.app,ask:!!AP.ask,wait:!!AP.wait,ready:AP.ready}),tab:tabShow,ls:{start:lsStart,go:lsGo,end:lsEnd,keys:LESSONS.map(l=>l.k),state:()=>LS&&{k:LS.l.k,i:LS.i,n:LS.l.steps.length,d:LS.d,t:$('lsT').textContent,b:$('lsB').textContent},act:j=>LS.l.steps[LS.i].a[j][1](LS.d),runs:()=>runs.map(r=>({name:r.name,end:r.res.end,x:r.res.x,y:r.res.y,hit0:r.res.hit0,others:r.res.others}))},aimAt,aimSolve,ah:{solve:ahSolve,run:ahRun,shot:()=>shot,last:()=>AH&&{ok:AH.ok,err:AH.err,miss:AH.miss,ctl:AH.ctl,first:AH.first}},sim,params,zone,L,R,Z,FOUL,G,SAND,WH,view:()=>{drawT();return{...lastG,PORT}},vw:{set:setView,get:()=>VIEW,at:(x,y)=>ALTCM.pj(x,y,0),info:()=>{drawT();return altInfo},names:Object.keys(VIEWS)},zoom:()=>{drawT();return zoomWin&&{sx:zoomWin[1],from:zoomWin[0]}},state:()=>JSON.parse(JSON.stringify({BOARD,GM})),grip:()=>MUC,bounce:()=>EC,setBoard:b=>{BOARD=b.map(q=>({x:q.x,y:q.y,c:q.c||'a'}));bdChanged(false)},share:{encode:shEncode,decode:shDecode},ad:{run:me=>{const A=adRun(me);$('adOut').innerHTML=adText(A);return{me:A.me,now:A.now,C:A.C.map(c=>({k:c.k,j:c.j,name:c.name,s:c.s,o:c.o,aim:c.aim,mean:c.mc.mean,sd:c.mc.sd,win:c.mc.win,worse:c.mc.worse,S:c.mc.S,la:c.la})),seq:A.seq,ham:A.ham}},left:n=>{adLeft=n;$('adL').value=n},quick:(B,q,c)=>qThrow(B,q,c,adQ()),plan:(B,me,last)=>adPlan(B,me,last,adQ()),set:i=>adSet(i),score:(list,me)=>adScore(list,me),txt:()=>$('adOut').textContent,cands:me=>adCands(me).map(c=>c.name)},ch:{keys:CHS.map(c=>c.k),start:chStart,pick:i=>{if(CH&&!CH.done){CH.pick=i;chRender()}},run:()=>chRun(),own:()=>{const o=chOwn();return o&&{ok:o.ok}},state:()=>CH&&{k:CH.c.k,pick:CH.pick,done:CH.done,right:CH.right||null,n:CH.d.ch.length,T:CH.d.T.map(t=>({s:t.s,...t.o})),out:$('chOut').textContent,runs:runs.map(r=>({end:r.res.end,x:r.res.x,y:r.res.y,hit0:r.res.hit0,others:r.res.others}))}},rp:{state:()=>RP&&!$('rp').hidden?{n:RP.fr.length,i:RP.cur,hi:RP.hi,hits:RP.res.hits.length,contact:RP.i,kind:RP.fr[RP.cur].kind,t:RP.fr[RP.cur].t,txt:$('rpTxt').textContent,e:$('rpE').textContent,h:RP.h,p:RP.fr[RP.cur].p}:null,go:i=>rpGo(i),hit:k=>RP&&rpLoad(RP.run,k)},rc:{fit:rows=>{const F=rcFit(rows);return{n:F.n,off:F.off,ok:F.ok,v:F.v,p:F.p,d:F.d}},err:()=>relErr(),on:rcOn,lag:rcLag,best:rcBest,set:r=>{RL.r=r;rcSave();rcRender()}},lg:{set:(r,f)=>{LG.r=r.map(q=>({s:0,y:'19',rel:'30',t:'',x:'',w:'',an:false,sp:1.5,d:0,m:null,...q}));if(f)Object.assign(LG.f,f);lgSave();lgRender()},n:()=>LG.r.length,fit:()=>{const F=lgFit();return{V:Object.fromEntries(F.V.map(v=>[v.k,{...v}])),x:F.x,sd:F.sd,mu:F.S.mu,muSe:F.muSe,mx:F.mx,mx1:F.mx1,my:F.my,my1:F.my1}},use:lgUse,back:lgBack,row:lgRow,pred:q=>{const o=lgPred(lgRow(q));return{...o}}},pr:{shots:PSH.map(s=>s.k),plan:()=>PRP&&PRP.key==prKey()?JSON.parse(JSON.stringify(PRP.R)):null,lag:(k,c,E)=>prLag(PSH.find(s=>s.k==k),c,E),groups:()=>{const g=prGroups();return Object.fromEntries(Object.entries(g).map(([k,a])=>[k,a.map(q=>q.s.k)]))},rate:prRate,state:()=>JSON.parse(JSON.stringify(PR))},cg:{sw:()=>({run:!!CGW.t0,last:CGW.last,msg:CGW.msg}),prog:()=>$('cgProg').textContent,go:cgGo,set:(a,b)=>{if(a)CG.s=a;if(b)CG.b=b;cgSave();cgRender()},sand:()=>cgFitSand(),bnc:()=>cgFitBnc(),apply:cgApply,defaults:cgDefaults,result:()=>{const X=cgResult();return{mu0:X.mu0,mu1:X.mu1,e0:X.e0,e1:X.e1,v0:X.v0,v1:X.v1,x0:X.r0.x,x1:X.r1.x,s0:X.h0.s,s1:X.h1.s}}},hb:()=>{const r=pv.a>0&&pv.res?pv.res:runs.length==1?runs[0].res:null,d=r&&hbData(r,BOARD);return d&&{send:d.send,edge:d.edge,full:d.full,cut:d.cut,vT:d.h.vT,j:d.h.j}},nrg:()=>runs.length==1?(({E0,slide,spin,others,sand,hits,gutter,slope})=>({E0,slide,spin,others,sand,hits,gutter,slope}))(nrgAt(runs[0].res,T)):null,wi:(k,i)=>{const w=wiRun(k,i);return w&&{k:w.k,lab:w.lab,a:{x:w.ra.x,y:w.ra.y,end:w.ra.end,x0:w.A.x0},b:{x:w.rb.x,y:w.rb.y,end:w.rb.end,x0:w.B.x0},txt:$('wiOut').textContent}},wiOpts:k=>wiOpts(k).map(o=>o[0]),snd:{on:()=>sndOn,ready:()=>!!SBUF,log:()=>({...SLOG,hits:[...SLOG.hits],live:SV.length}),clear:()=>{SLOG={hits:[],voices:0,peak:0}},clips:Object.keys(SNDS)},ghost:()=>ghostOn()?runs[0].ghost.map(d=>({n:d.n,eff:d.eff,who:d.who,cal:!!d.cal})):null};
+window.SB={game:{start:gStart,home:gGoHome,st:()=>JSON.parse(JSON.stringify(GS)),lv:GLV,again:gAgain,end:gFlush,one:(v,y0=0,push=0)=>gOne(v,y0,push),cam:()=>gCamN,puck:()=>({...gP}),set:gLoad},st:{get:()=>JSON.parse(JSON.stringify(ST)),set:d=>{stSel=-1;stSet(stClean({...ST,...d}))},plan:()=>stPlan(),run:()=>{stRun();stShow='both';stUI();const S=STR;return S&&{m:S.A.C.indexOf(S.m),gap:S.gap,se:S.se,C:S.A.C.map(c=>({k:c.k,j:c.j,name:c.name,mine:!!c.mine,aim:c.aim,mean:c.mc.mean,end:c.la.mean,parts:stParts(c),o:c.o,s:c.s,n:c.mc.S.length}))}},open:()=>!!STR,at:(x,y)=>{stDraw();const b=$('stc').getBoundingClientRect(),{g,PORT:P}=stG,X=g.px(x),Y=g.py(y);return P?{x:b.left+Y,y:b.top+b.height-X}:{x:b.left+X,y:b.top+Y}}},gl:{ready:()=>!!W3&&$('glMsg').hidden,lose:()=>g3Ren.forceContextLoss(),now:g3N,goal:g3G,follow:()=>g3Follow,lvl:()=>g3Lvl,pucks:()=>W3.pucks.filter(p=>p.g.visible).map(p=>({x:p.g.position.x,y:-p.g.position.z,h:p.g.position.y,ring:p.mark.visible})),T:()=>T,shot:c=>{if(c)g3Go(c,1);g3Paint();return glC.toDataURL('image/jpeg',.92)},view:k=>{g3View(k,1);g3Paint()}},reveal,flick:{on:()=>flick,map:flMap,n:()=>FLH.length,at:(x,y)=>{drawT();const b=altC.getBoundingClientRect(),q=ALTCM.pj(x,y,0),u=ALTCM.un(q[0],q[1]);return{x:b.left+q[0],y:b.top+q[1],u}}},beads:beadN,setScore:(r,b)=>{GM.sc={r,b};gameUI();drawT()},page:{show:pageShow,now:()=>PAGE},mc:{adv:()=>MC.adv&&JSON.parse(JSON.stringify(MC.adv)),log:()=>JSON.parse(JSON.stringify(GM.log||[])),rounds:()=>JSON.parse(JSON.stringify(GM.rounds||[])),txt:()=>$('mc').hidden?null:{ad:$('mcAd').textContent,rev:$('mcRev').textContent,sc:$('mcSc').textContent},opts:()=>({...MO})},wy:()=>WY&&!$('wy').hidden?{rows:WY.st.map(q=>({k:q.k,dF:q.dF,dS:q.dS})),fin:{x:WY.fin.x,y:WY.fin.y},res:{x:WY.res.x,y:WY.res.y,end:WY.res.end},x0:WY.P.x0,y0:WY.P.y0,txt:$('wyBody').textContent}:null,tips:Object.keys(TIPS),ph:()=>PH,ap:()=>({host:AP.host,app:AP.app,ask:!!AP.ask,wait:!!AP.wait,ready:AP.ready}),tab:tabShow,ls:{start:lsStart,go:lsGo,end:lsEnd,keys:LESSONS.map(l=>l.k),state:()=>LS&&{k:LS.l.k,i:LS.i,n:LS.l.steps.length,d:LS.d,t:$('lsT').textContent,b:$('lsB').textContent},act:j=>LS.l.steps[LS.i].a[j][1](LS.d),runs:()=>runs.map(r=>({name:r.name,end:r.res.end,x:r.res.x,y:r.res.y,hit0:r.res.hit0,others:r.res.others}))},aimAt,aimSolve,ah:{solve:ahSolve,run:ahRun,shot:()=>shot,last:()=>AH&&{ok:AH.ok,err:AH.err,miss:AH.miss,ctl:AH.ctl,first:AH.first}},sim,params,zone,L,R,Z,FOUL,G,SAND,WH,view:()=>{drawT();return{...lastG,PORT}},vw:{set:setView,get:()=>VIEW,at:(x,y)=>ALTCM.pj(x,y,0),info:()=>{drawT();return altInfo},names:Object.keys(VIEWS)},zoom:()=>{drawT();return zoomWin&&{sx:zoomWin[1],from:zoomWin[0]}},state:()=>JSON.parse(JSON.stringify({BOARD,GM})),grip:()=>MUC,bounce:()=>EC,setBoard:b=>{BOARD=b.map(q=>({x:q.x,y:q.y,c:q.c||'a'}));bdChanged(false)},share:{encode:shEncode,decode:shDecode},ad:{run:me=>{const A=adRun(me);$('adOut').innerHTML=adText(A);return{me:A.me,now:A.now,C:A.C.map(c=>({k:c.k,j:c.j,name:c.name,s:c.s,o:c.o,aim:c.aim,mean:c.mc.mean,sd:c.mc.sd,win:c.mc.win,worse:c.mc.worse,S:c.mc.S,la:c.la})),seq:A.seq,ham:A.ham}},left:n=>{adLeft=n;$('adL').value=n},quick:(B,q,c)=>qThrow(B,q,c,adQ()),plan:(B,me,last)=>adPlan(B,me,last,adQ()),set:i=>adSet(i),score:(list,me)=>adScore(list,me),txt:()=>$('adOut').textContent,cands:me=>adCands(me).map(c=>c.name)},ch:{keys:CHS.map(c=>c.k),start:chStart,pick:i=>{if(CH&&!CH.done){CH.pick=i;chRender()}},run:()=>chRun(),own:()=>{const o=chOwn();return o&&{ok:o.ok}},state:()=>CH&&{k:CH.c.k,pick:CH.pick,done:CH.done,right:CH.right||null,n:CH.d.ch.length,T:CH.d.T.map(t=>({s:t.s,...t.o})),out:$('chOut').textContent,runs:runs.map(r=>({end:r.res.end,x:r.res.x,y:r.res.y,hit0:r.res.hit0,others:r.res.others}))}},rp:{state:()=>RP&&!$('rp').hidden?{n:RP.fr.length,i:RP.cur,hi:RP.hi,hits:RP.res.hits.length,contact:RP.i,kind:RP.fr[RP.cur].kind,t:RP.fr[RP.cur].t,txt:$('rpTxt').textContent,e:$('rpE').textContent,h:RP.h,p:RP.fr[RP.cur].p}:null,go:i=>rpGo(i),hit:k=>RP&&rpLoad(RP.run,k)},rc:{fit:rows=>{const F=rcFit(rows);return{n:F.n,off:F.off,ok:F.ok,v:F.v,p:F.p,d:F.d}},err:()=>relErr(),on:rcOn,lag:rcLag,best:rcBest,set:r=>{RL.r=r;rcSave();rcRender()}},lg:{set:(r,f)=>{LG.r=r.map(q=>({s:0,y:'19',rel:'30',t:'',x:'',w:'',an:false,sp:1.5,d:0,m:null,...q}));if(f)Object.assign(LG.f,f);lgSave();lgRender()},n:()=>LG.r.length,fit:()=>{const F=lgFit();return{V:Object.fromEntries(F.V.map(v=>[v.k,{...v}])),x:F.x,sd:F.sd,mu:F.S.mu,muSe:F.muSe,mx:F.mx,mx1:F.mx1,my:F.my,my1:F.my1}},use:lgUse,back:lgBack,row:lgRow,pred:q=>{const o=lgPred(lgRow(q));return{...o}}},pr:{shots:PSH.map(s=>s.k),plan:()=>PRP&&PRP.key==prKey()?JSON.parse(JSON.stringify(PRP.R)):null,lag:(k,c,E)=>prLag(PSH.find(s=>s.k==k),c,E),groups:()=>{const g=prGroups();return Object.fromEntries(Object.entries(g).map(([k,a])=>[k,a.map(q=>q.s.k)]))},rate:prRate,state:()=>JSON.parse(JSON.stringify(PR))},cg:{sw:()=>({run:!!CGW.t0,last:CGW.last,msg:CGW.msg}),prog:()=>$('cgProg').textContent,go:cgGo,set:(a,b)=>{if(a)CG.s=a;if(b)CG.b=b;cgSave();cgRender()},sand:()=>cgFitSand(),bnc:()=>cgFitBnc(),apply:cgApply,defaults:cgDefaults,result:()=>{const X=cgResult();return{mu0:X.mu0,mu1:X.mu1,e0:X.e0,e1:X.e1,v0:X.v0,v1:X.v1,x0:X.r0.x,x1:X.r1.x,s0:X.h0.s,s1:X.h1.s}}},hb:()=>{const r=pv.a>0&&pv.res?pv.res:runs.length==1?runs[0].res:null,d=r&&hbData(r,BOARD);return d&&{send:d.send,edge:d.edge,full:d.full,cut:d.cut,vT:d.h.vT,j:d.h.j}},nrg:()=>runs.length==1?(({E0,slide,spin,others,sand,hits,gutter,slope})=>({E0,slide,spin,others,sand,hits,gutter,slope}))(nrgAt(runs[0].res,T)):null,wi:(k,i)=>{const w=wiRun(k,i);return w&&{k:w.k,lab:w.lab,a:{x:w.ra.x,y:w.ra.y,end:w.ra.end,x0:w.A.x0},b:{x:w.rb.x,y:w.rb.y,end:w.rb.end,x0:w.B.x0},txt:$('wiOut').textContent}},wiOpts:k=>wiOpts(k).map(o=>o[0]),snd:{on:()=>sndOn,ready:()=>!!SBUF,log:()=>({...SLOG,hits:[...SLOG.hits],live:SV.length}),clear:()=>{SLOG={hits:[],voices:0,peak:0}},clips:Object.keys(SNDS)},ghost:()=>ghostOn()?runs[0].ghost.map(d=>({n:d.n,eff:d.eff,who:d.who,cal:!!d.cal})):null};
 }
 </script>
 </body></html>
