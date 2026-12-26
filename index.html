@@ -260,6 +260,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 .gsp{pointer-events:auto;position:absolute;bottom:calc(104px + env(safe-area-inset-bottom));width:60px;height:60px;padding:0;border-radius:50%;border:2px solid transparent;background:#000a;color:#fff;font-size:26px;line-height:1;touch-action:manipulation}.gsp:hover{background:#000c}#gSpL{left:max(12px,calc(50% - 330px))}#gSpR{right:max(12px,calc(50% - 330px))}.gsp small{display:block;font:600 12px/1 "Source Sans 3",sans-serif;margin-top:3px}.gsp.on{background:#a81f2a;border-color:#fff}
 @media(orientation:landscape){#gTop{justify-content:flex-start;padding-left:70px}}@media(orientation:landscape) and (max-height:520px){#gTop #scT{right:auto;max-width:28%;text-align:left}.gsp{bottom:calc(50% - 40px)}}/* clear of the far end of the table */
 #gHome h2{color:#fff;margin:4px 0 14px}.gcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gc{background:#00000030;border:1px solid #ffffff24;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start}.gc h3{margin:0 0 4px;font-size:22px;color:#fff}.gc p{margin:0 0 12px;font-size:16px;line-height:1.35;color:#e3cfb2}.gc .gb{color:var(--maple);font-weight:600;margin:10px 0 0;font-size:15px}button.gc{text-align:left;font:inherit;color:inherit;cursor:pointer}button.gc:hover{background:#00000055;border-color:#ffffff55}button.gc h3::after{content:' ›';color:var(--maple)}button.gc p{margin:0}button.gc .gb{margin-top:4px}.gc .seg{margin-bottom:12px;gap:6px}.gc>.ghh{width:100%;margin:0 0 8px}.gc>.ghh h3{margin:0}.gc .seg.sm{margin:0;width:auto!important;gap:4px}.gc .seg.sm button{min-height:36px;padding:3px 10px;font-size:14px;flex:none}.gc .seg button{padding:6px 12px;min-height:42px}.gc>.primary{width:100%;margin-top:auto}
+.gcp{list-style:none;display:flex;gap:4px;width:100%;margin:0 0 12px;padding:0}.gcp li{flex:1 1 auto;text-align:center;padding:6px 3px;border-radius:8px;background:#ffffff14;color:#e3cfb2;font-size:14px;line-height:1.2}.gcp li.won{color:var(--maple)}.gcp li[aria-current]{background:var(--maple);color:#2a120b;font-weight:600}.gcp i{font-style:normal}.ghh .gb{margin:0}
 .glv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}.glv button{padding:4px 2px;min-height:52px;font:600 20px/1.1 Oswald,sans-serif}.glv small{display:block;font:400 13px/1.2 "Source Sans 3",sans-serif;color:var(--maple)}.glv button.primary small{color:#fff}
 .ghh{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}.ghh button{min-height:40px;padding:4px 12px}#gHome .ghh h2{margin:0}
 #gOpt{width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;padding:16px 18px;border:1px solid #ffffff30;border-radius:16px;background:#3a150f;color:#fff}#gOpt::backdrop{background:#0008}#gOpt h3{margin:0 0 10px;font-size:24px;color:#fff}.go{margin-bottom:14px}.go b,.go label{display:block;margin-bottom:6px;font:600 16px/1.3 "Source Sans 3",sans-serif;color:#fff}.go output{color:#e3cfb2;font-weight:400}.go .seg{display:flex;flex-wrap:wrap;gap:6px}.go .seg button{flex:1 1 auto;padding:6px 4px;min-height:42px;font-size:15px}.go input{width:100%;margin:0}#gOpt p{margin:0 0 12px;font-size:15px;line-height:1.35;color:#e3cfb2}.gsw{display:flex;gap:6px;margin:4px 0 14px}.gsw button{flex:1 1 auto;padding:6px 4px;min-height:42px;font-size:15px}.gsw button::before{content:'○ '}.gsw button[aria-pressed=true]::before{content:'✓ '}.gob{display:flex;gap:10px}.gob button{flex:1;min-height:46px}
@@ -644,7 +645,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="236" data-d="2026-12-26">Build 236 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="238" data-d="2026-12-26">Build 238 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -910,7 +911,7 @@ function mkPuck(){const g=new THREE.Group(),b=new THREE.Group();b.scale.setScala
  const mark=new THREE.Mesh(shotG,ringM);mark.position.y=.03;mark.visible=false;mark.renderOrder=4;b.add(mark);/* a white ring marks the puck being shot */
  pucks.push({g,b,cap,shade:s,mark,set(c){cap.material=capOf(c)},show(v){g.visible=s.visible=v},
   /* x, y as in the simulator; th its turn; h height of the foot above the playfield; tilt about the horizontal line across (tx, ty) */
-  at(x,y,th,h=0,tilt=0,tx=1,ty=0){/* one lying in the gutter is never mirrored in the board, so it is left out of that picture */const lo=h<-DEP+.012;if(lo!=low){low=lo;lay.forEach(m=>lo?m.layers.disable(1):m.layers.enable(1))}g.position.set(x,h,-y);if(tilt){AX.set(-ty,0,-tx).normalize();g.quaternion.setFromAxisAngle(AX,tilt)}else g.quaternion.identity();b.rotation.y=th;s.position.set(x,(h>-.004?0:-DEP)+.0005,-y);s.visible=g.visible&&(h>-.004||h<-DEP+.012)},
+  at(x,y,th,h=0,tilt=0,tx=1,ty=0){/* one lying in the gutter is never mirrored in the board, so it is left out of that picture */const lo=h<-DEP+.012;if(lo!=low){low=lo;lay.forEach(m=>lo?m.layers.disable(1):m.layers.enable(1))}g.position.set(x,h,-y);if(tilt){AX.set(-ty,0,-tx).normalize();g.quaternion.setFromAxisAngle(AX,tilt)}else g.quaternion.identity();b.rotation.y=th;s.position.set(x,(h>-.004?0:-DEP)+.0005,-y);s.visible=g.visible&&(h>-.004||h<-DEP+.03)},
   /* a puck that has left the board follows the path that land() in the app worked out for it. ex: where and how it left, s: 0 to 1 */
   fall(ex,th,s){if(!ex.path)ex.to=APP.land(ex,[]);const P=ex.path,q=Math.max(0,Math.min(1,s))*(P.length-1),i=Math.min(P.length-2,Math.floor(q)),f=q-i,v=k=>P[i][k]+(P[i+1][k]-P[i][k])*f,side=Math.abs(ex.y)>=WH;this.at(v(0),v(1),th+v(4),v(2),v(3),side?0:1,side?Math.sign(ex.y):0)}})}
 need(9);
@@ -1558,26 +1559,35 @@ const FLHINT='Flick to shoot is on: put a finger (or the mouse) on the light pat
 function flSet(v){flick=v;sideUI();FL=null;FLH=[];$('flOn').setAttribute('aria-pressed',v);$('flTxt').hidden=!v;$('flTxt').textContent=v?FLHINT:'';$('flLine').textContent='Flick up the table from the light patch';
  document.body.classList.toggle('flick',v);if(v){if(aimMode)$('aimOn').click();ahPickSet(false);if(!flViews.includes(VIEW))setView('top')}drawT()}
 /* the Game tab: inG is true while it shows. gReady is the puck waiting to be flicked; gTarget the ring to stop in */
-/* a puck that leaves the board, followed until it lies still: it tips over the edge, falls 5 cm at g, knocks against the carpeted wall if it is fast enough, and the sand and carpet stop it, clear of the pucks already lying there.
-   The simulator stops at the edge; this part is for looks, and how springy the wall is and how hard the sand grips there (.25 and .5) are chosen, not measured. The path is kept in ex.path, 120 steps a second: x, y, height, tilt, extra turn */
-function land(ex,taken){const side=Math.abs(ex.y)>=WH,sg=side?Math.sign(ex.y):1,D=.05,dt=1/120,n=Math.round(DROP/dt),P=ex.path=[],lim=(v,a,b)=>Math.max(a,Math.min(b,v)),xm=L+.13-R,ym=WH+GUT-R;
- let x=ex.x,y=ex.y,u=ex.vx,v=ex.vy,w=ex.w||0,h=0,fall=0,th=0;
- for(let i=0;i<=n;i++){const o=side?sg*y-WH:x-L;P.push([x,y,h,h>-D+.001&&h<0?.6*Math.sin(Math.PI*Math.min(1,-h/D)):0,th]);
-  /* over the edge: it can't be lower than its own tipping lets it, and it slides off outwards */
-  if(o<R*1.02){if(side)v=sg*Math.max(sg*v,.35);else u=Math.max(u,.35)}
-  fall+=G*dt;h=Math.min(h,Math.max(-D,o<R?-D*(Math.max(0,o)/R)**2:-D,h-fall*dt));
-  if(h<=-D+1e-6){const s=Math.hypot(u,v),k=Math.max(0,1-.5*G*dt/Math.max(s,1e-6));u*=k;v*=k;w*=Math.max(0,1-60*dt/Math.max(Math.abs(w),1e-6))}
-  x+=u*dt;y+=v*dt;th+=w*dt;
-  if(Math.abs(y)>ym){y=Math.sign(y)*ym;v*=-.25;u*=.8}if(x>xm){x=xm;u*=-.25;v*=.8}if(x<-.13+R){x=-.13+R;u*=-.25}
-  if(h<-.01){/* down in the gutter the side of the board holds it out, and one that came down on another slides off it, a few millimetres a step */if(h<-D*.9){if(side&&x<L+R&&sg*y<WH+R){y+=sg*Math.min(.004,WH+R-sg*y);v=Math.abs(v)*.2*sg}else if(!side&&x<L+R){x+=Math.min(.004,L+R-x);u=Math.abs(u)*.2}}
-   for(const q of taken){const a=x-q.x,b=y-q.y,d=Math.hypot(a,b);if(d<2*R+.0006&&d>1e-6){const k=Math.min(.004,2*R+.0006-d)/d,vn=(u*a+v*b)/d;x+=a*k;y+=b*k;if(vn<0){u-=1.25*vn*a/d;v-=1.25*vn*b/d}}}}}
+/* a puck that leaves the board, followed until it lies still: a stiff disc seen from the side, with gravity and springy, rubbing touches at its rims. So a slow one tips over the edge and slides down the side of the board, a fast one flies level into the carpeted wall, and both knock and settle, clear of the pucks already lying there.
+   The simulator stops at the edge; this part is for looks. How springy and how rough the edge (.12), the floor (.55) and the wall (.25) are is chosen, not measured. The path is kept in ex.path, 120 steps a second: x, y, height, tilt, extra turn */
+const LCOR=[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>[a*R,b*.0115]);
+function land(ex,taken){const side=Math.abs(ex.y)>=WH,sg=side?Math.sign(ex.y):1,D=.05,n=Math.round(DROP*120),m=50,dt=1/120/m,P=ex.path=[],lim=(v,a,b)=>Math.max(a,Math.min(b,v)),xm=L+.13-R,ym=WH+GUT-R,HB=.0115,I=R*R/4+HB*HB/3,W=side?GUT:.13;
+ /* s, z: the puck's middle, out from the edge and up from the board; f its tilt; a where it is along the edge */
+ let s=side?sg*ex.y-WH:ex.x-L,z=HB,f=0,u=Math.max(.08,side?sg*ex.vy:ex.vx),w=0,q=0,a=side?ex.x:ex.y,va=side?ex.vx:ex.vy,sp=ex.w||0,th=0;const a0=side?-.13+R:-ym,a1=side?xm:ym,
+  xy=()=>{const o=s-HB*Math.sin(f);return side?[a,sg*(WH+o)]:[L+o,a]};
+ for(let i=0;i<=n;i++){P.push([...xy(),z-HB*Math.cos(f),f,th]);let down=0;
+  for(let j=0;j<m;j++){let X=0,Y=-G,M=0;const S=Math.sin(f),C=Math.cos(f),
+    /* a touch at (px, pz), pushed out along (nx, nz) by its depth d, damped by c and rubbing with mu */
+    hit=(px,pz,nx,nz,d,mu,c)=>{const rx=px-s,rz=pz-z,vx=u+q*rz,vz=w-q*rx,N=Math.max(0,2.2e5*d-c*(vx*nx+vz*nz)),F=-lim(900*(vx*nz-vz*nx),-mu*N,mu*N),x=N*nx+F*nz,y=N*nz-F*nx;X+=x;Y+=y;M+=rz*x-rx*y;return N};
+   for(const[e,b]of LCOR){const x=s+e*C+b*S,y=z-e*S+b*C;if(y<-D)down+=hit(x,y,0,1,-D-y,.55,240)>0;if(x>W)hit(x,y,-1,0,x-W,.25,700);if(x<0&&y<0){if(y>x||y>-.004)hit(x,y,0,1,-y,.12,420);else hit(x,y,1,0,-x,.12,420)}}
+   {const e=z*S-s*C,b=-s*S-z*C+HB,d=R+e;/* the edge of the board against the puck's underside or its rim */if(d>0&&e<R&&b>0&&b<2*HB){if(b<=d)hit(0,0,S,C,b,.12,420);else hit(0,0,C,-S,d,.12,420)}}
+   /* a slow puck tips steeply but is kept from going right over onto its cap */
+   if(Math.abs(f)>.75)M-=I*(900*(f-Math.sign(f)*.75)+(f*q>0?26:0)*q);
+   u+=X*dt;w+=Y*dt;q+=M/I*dt;s+=u*dt;z+=w*dt;f+=q*dt}
+  const t=1/120,k=down/m;a+=va*t;th+=sp*t;va-=lim(va,-.5*G*t*k,.5*G*t*k);sp-=lim(sp,-60*t*k,60*t*k);if(a<a0||a>a1){a=lim(a,a0,a1);va*=-.25}
+  /* one that comes down on another slides off it, a few millimetres a step */
+  if(z<-.004)for(const o of taken){const[x,y]=xy(),dx=x-o.x,dy=y-o.y,d=Math.hypot(dx,dy);if(d<2*R+.0006&&d>1e-6){const k=Math.min(.004,2*R+.0006-d),e=(side?sg*dy:dx)/d,b=(side?dx:dy)/d,v=u*e+va*b;s+=e*k;a+=b*k;if(v<0){u-=1.25*v*e;va-=1.25*v*b}}}}
+ const[x,y]=xy();
  /* wedged between others, or not quite down: the nearest free place */
- const ok=(X,Y)=>Math.abs(Y)<=ym+1e-6&&X<=xm+1e-6&&X>=-.13+R&&(Math.abs(Y)>=WH+R*.97||X>=L+R*.97)&&taken.every(q=>Math.hypot(q.x-X,q.y-Y)>2*R+.0005);
+ const ok=(X,Y)=>Math.abs(Y)<=ym+.0005&&X<=xm+.0005&&X>=-.13+R&&(Math.abs(Y)>=WH+R*.97||X>=L+R*.97)&&taken.every(q=>Math.hypot(q.x-X,q.y-Y)>2*R+.0004);
  const still=[1,2,3,4,5,6].every(k=>Math.hypot(P[n-k][0]-x,P[n-k][1]-y)<.002);
  if(!ok(x,y)||!still){let to=null,best=9;const near=(X,Y)=>{const d=Math.hypot(X-x,Y-y);if(d<best&&ok(X,Y)){best=d;to=[X,Y]}};
   for(let a=-.1;a<=xm;a+=.004)for(const Y of[WH+GUT*.5,-WH-GUT*.5])near(a,Y);for(let b=-ym;b<=ym;b+=.004)for(const X of[L+R*1.05,L+.075,xm])near(X,b);
-  if(to){const m=Math.floor(n*.4);for(let q=m;q<=n;q++){const f=(q-m)/(n-m),e=f*f*(3-2*f);P[q][0]+=(to[0]-P[q][0])*e;P[q][1]+=(to[1]-P[q][1])*e}}}
- const Z1=P[n];Z1[2]=-D;Z1[3]=0;ex.dth=Z1[4];return[Z1[0],Z1[1]]}
+  if(to){const m=Math.floor(n*.5);for(let q=m;q<=n;q++){const f=(q-m)/(n-m),e=f*f*(3-2*f);P[q][0]+=(to[0]-P[q][0])*e;P[q][1]+=(to[1]-P[q][1])*e}}}
+ /* flat on the sand by the end */
+ for(let q=n-14;q<=n;q++){const e=(q-n+14)/14;P[q][3]*=1-e;P[q][2]+=(-D-P[q][2])*e}
+ const Z1=P[n];Z1[0]=lim(Z1[0],-.13+R,xm);Z1[1]=lim(Z1[1],-ym,ym);ex.dth=Z1[4];return[Z1[0],Z1[1]]}
 /* in a game the pucks that left the board stay in the gutter until the round is over, and the ones still to be thrown wait in the gutter beside the player: red on the left, blue on the right */
 const gGut=()=>inG&&GM.on&&GM.gut&&GM.gut.n==GM.round?GM.gut.a:[],gLies=()=>inG&&GM.on&&GM.k!='mark'&&GM.k!='test';let gGid=Date.now();
 function gWait(){if(!gLies()||GM.roundOver)return[];const A=[];for(const c of['r','b']){const n=GM.left[c]-(GM.turn==c?1:0);for(let i=0;i<n;i++)A.push({x:.4+.0585*i+.003*Math.sin(7*i+(c=='b'?2:0)),y:(c=='r'?1:-1)*(WH+GUT*.5+.004*Math.sin(5*i+(c=='b'?1:3))),c,th:i*2.4+(c=='b'?1:0)})}return A}
@@ -1995,20 +2005,20 @@ function mcBefore(){if(!GM.on||GM.roundOver||GM.over){mcRender();return}
 /* the computer: the advisor's pick, with a random release error like a steady player's */
 /* took: how long it has been thinking already, which counts towards the pause before it throws */
 function mcCpu(took=0){const tok=MC.tok;setTimeout(()=>{if(tok!=MC.tok||!isCpu(GM.turn)||GM.busy||GM.roundOver)return;
- /* in the Game tab an easier computer has a shakier hand, and the easiest also picks its second choice half the time */if(AD&&AD.C.length){const k=GM.g=='easy'&&AD.C.length>1&&Math.random()<.5?1:0;adSet(k);MC.sh=AD.C[k].k}const em=GM.em||1,E={v:relErr().v*em,p:relErr().p*em},g=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
+ /* in the Game tab an easier computer has a shakier hand, and the easiest also picks its second choice half the time */if(AD&&AD.C.length){const cp=GM.g=='cup'?CUP[GM.cu]:null,w=cp?cp.w:{},sc=c=>c.la.mean+(w[c.k]||0);let k=0;if(cp)AD.C.forEach((c,i)=>{if(sc(c)>sc(AD.C[k])+1e-9)k=i});if(AD.C.length>1&&Math.random()<(cp?cp.x||0:GM.g=='easy'?.5:0))k=k?0:1;adSet(k);MC.sh=AD.C[k].k}const em=GM.em||1,E={v:relErr().v*em,p:relErr().p*em},g=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
  $('v').value=Math.max(1,Math.min(2.6,+$('v').value*(1+E.v/100*g()))).toFixed(3);$('push').value=Math.max(-10,Math.min(10,+$('push').value+E.p*g())).toFixed(1);refresh();
  gHand(tok,()=>{MC.cpuGo=true;one()})},reduce?150:Math.max(150,900-took))}
 /* in a game the computer's puck is moved the way a hand does it: across to where it is thrown from, back, then pushed forward so that it reaches the release point at just the speed of the throw */
 function gHand(tok,go){const x1=X0(),x0=Math.min(x1,Math.max(.06,x1-.2)),y1=-$('y0').value/IN,v=+$('v').value,d=x1-x0;if(!inG||reduce||gMenu||d<.02){go();return}
  const was={...gP},A=.25+Math.min(.45,Math.abs(y1-was.y)*3),B=.4,C=2*d/v,ez=f=>f*f*(3-2*f);let t0=0;
- const step=now=>{if(tok!=MC.tok||!isCpu(GM.turn)||GM.busy||GM.roundOver)return;if(!t0){t0=now;$('scT').textContent='The computer is throwing.'}const t=(now-t0)/1000;
+ const step=now=>{if(tok!=MC.tok||!isCpu(GM.turn)||GM.busy||GM.roundOver)return;if(!t0){t0=now;$('scT').textContent=gFoeT()+' is throwing.'}const t=(now-t0)/1000;
   if(t>=A+B+C){gP=was;go();return}
   gP=t<A?{x:x1,y:was.y+(y1-was.y)*ez(t/A)}:t<A+B?{x:x1-d*ez((t-A)/B),y:y1}:{x:x0+d*((t-A-B)/C)**2,y:y1};drawT();requestAnimationFrame(step)};requestAnimationFrame(step)}
 /* after a throw: what it did to the score, against the coach's pick */
 function mcAfter(run,t){if(!GM.log)GM.log=[];const a=MC.adv&&!MC.adv.wait&&MC.adv.turn==t?MC.adv:null,now1=adScore(BOARD.map(b=>({...b,end:'stop'})),t),r=run.res;
  const res=r.end=='stop'?inPlay(r.x)?`stayed in play, ${zone(r)}`:'stopped short of halfway and was removed':zone(r);
  const knocked=r.others.filter((o,i)=>o.moved>.002).length;
- const e={rd:GM.round,who:t,short:gWhere(r).toLowerCase(),v:gV(),tip:isCpu(t)?'':gTip(r),sh:isCpu(t)?MC.sh:'',cpu:isCpu(t)||!!(GM.cpu&&t=='b'),res,knocked,now0:a?a.now:null,now1,pick:a&&a.C[0]?{name:a.C[0].name,mean:a.C[0].mean,aim:a.C[0].aim,why:a.C[0].why}:null};
+ const e={rd:GM.round,who:t,short:gWhere(r).toLowerCase(),v:gV(),sh:isCpu(t)?MC.sh:'',cpu:isCpu(t)||!!(GM.cpu&&t=='b'),res,knocked,now0:a?a.now:null,now1,pick:a&&a.C[0]?{name:a.C[0].name,mean:a.C[0].mean,aim:a.C[0].aim,why:a.C[0].why}:null};
  GM.log.push(e);MC.adv=null}
 function mcRevHtml(e){if(!e)return'';const nm=e.cpu?`The computer's throw for ${PNAME[e.who]}`:`${PNAME[e.who]}'s throw`,p=e.pick;
  const s=`<p><b>${nm}:</b> the puck ${e.res}${e.knocked?`, and moved ${e.knocked} puck${e.knocked>1?'s':''} on the board`:''}. As the board stands: ${mcSc(e.now1,e.who)}${e.now0!=null?` (before: ${mcSc(e.now0,e.who)})`:''}.</p>`;
@@ -2421,7 +2431,7 @@ function sideUI(){if(!sideOK)return;if(inG){sideOn=null;$('gTop').append($('scor
 function scUI(){if(inG)gSpUI();$('score').hidden=!GM.on;['r','b'].forEach(c=>document.querySelector('.sc.'+c).classList.toggle('g0',!!GM.k&&(c=='r'?GM.k=='clear':GM.k!='clear')));if(!GM.on)return;if(GM.k){gScore();return}const live=!GM.roundOver&&!GM.over;
  [['r','scR'],['b','scB']].forEach(([c,id])=>{$(id).textContent=GM.sc[c];$(id+'l').textContent=live?`${PNAME[c]} · ${GM.left[c]} left`:PNAME[c];$(id).parentElement.classList.toggle('on',live&&GM.turn==c)});
  $('scT').textContent=GM.over?`${PNAME[GM.sc.r>GM.sc.b?'r':'b']} wins the match`:GM.roundOver?`Round ${GM.round} is over`:`${PNAME[GM.turn]}${isCpu(GM.turn)?' (computer)':''} to throw · round ${GM.round}, to ${GM.to||15}`;
- if(inG){gSay(gLine());$('scL').hidden=true;[['r','scRl'],['b','scBl']].forEach(([c,id])=>{const n=GM.left[c],w=live&&BOARD.length?Math.max(0,adNow(c)):0;/* what the round would score as it stands */$(id).innerHTML=`${gName(c)}${live?`<i aria-label="${n} left${w?`, ${w} point${w>1?'s':''} as it stands`:''}">${'●'.repeat(n)}${'○'.repeat(4-n)}${w?`<em>+${w}</em>`:''}</i>`:''}`})}$('scN').hidden=live;$('scN').textContent=GM.over?'New game':'Next round'}
+ if(inG){gSay(gLine());$('scL').hidden=true;[['r','scRl'],['b','scBl']].forEach(([c,id])=>{const n=GM.left[c],w=live&&BOARD.length?Math.max(0,adNow(c)):0;/* what the round would score as it stands */$(id).innerHTML=`${gName(c)}${live?`<i aria-label="${n} left${w?`, ${w} point${w>1?'s':''} as it stands`:''}">${'●'.repeat(n)}${'○'.repeat(4-n)}${w?`<em>+${w}</em>`:''}</i>`:''}`})}$('scN').hidden=live;$('scN').textContent=!GM.over?'Next round':GM.g!='cup'?'New game':GS.cup.at?`Play ${CUP[GS.cup.at].n}`:'New cup'}
 /* from the end of the shot test to the lesson for the first shot that went wrong, on the table in Play */
 $('scL').onclick=()=>{const k=$('scL').dataset.le;gGoHome();pageShow('play',true);lsStart(k)};
 $('scN').onclick=()=>{gReStop();if(GM.k){gAgain();return}$('gmNext').click();if(inG){gP={x:X0(),y:0};gPlay()}};
@@ -3995,6 +4005,13 @@ const DAYN=4,dayKey=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+
 function dayBoard(key){let z=[...key].reduce((a,c)=>(a*31+c.charCodeAt(0))%2147483647,7);const rnd=()=>(z=z*48271%2147483647)/2147483647;for(let i=0;i<9;i++)rnd();
  const B=[];for(let t=0;t<900&&B.length<5;t++){const k=B.length,d=k==0?.035+rnd()*.075:.03+rnd()*(k<3?.4:.9),b={x:L-d,y:(rnd()*2-1)*.145,c:k==4?'r':'b'};if(B.every(q=>Math.hypot(q.x-b.x,q.y-b.y)>2*R+.015))B.push(b)}return B}
 const GCP={easy:['Easy',3],medium:['Medium',1.8],hard:['Hard',1]};
+/* the cup: five matches to 7 points against opponents who get better, each with a favourite kind of shot. em: how much shakier than a steady hand they throw. w: points added to a kind of shot when they pick one, so they play it more often than is wise. x: how often they take their second choice */
+const CUP=[
+ {n:'Rookie',d:'Still learning, and wild with the speed.',em:3.2,w:{},x:.5},
+ {n:'Wall',d:'Gets a puck in front, then blocks the way to it.',em:2.6,w:{guard:1.5,lag:.4}},
+ {n:'Cannon',d:'Knocks off everything you put down.',em:2.2,w:{take:1.5}},
+ {n:'Edge',d:'Goes for hangers, worth 4 points.',em:1.7,w:{hang:1.2}},
+ {n:'Champion',d:'A steady hand that finds the best shot every time.',em:1.2,w:{}}];
 const MTO=[7,15,21];
 const GN={clear:'Clear the table',eight:'Eight pucks',mark:'Hit the mark',day:"Today's board",test:'Shot test'};
 /* Shot test: the six techniques Learn teaches, two tries at each, 2 points for the first and 1 for the second. ls is how a shot is named in the result */
@@ -4006,17 +4023,18 @@ const GTR=.075,GT=[
  {n:'Go around',le:'around',ls:'go around',t:'reach the 3 zone without touching the blue guard.',b:[{x:L-.6,y:0,c:'b'}],ok:r=>r.end=='stop'&&pts(r.x)>=3&&r.others[0].moved<.002},
  {n:'Hanger',le:'hanger',ls:'hanger',t:'stop hanging over the far edge.',b:[],ok:r=>r.end=='stop'&&pts(r.x)==4}];
 const gTB=i=>GT[i].b.map(b=>({...b})),gTSay=()=>`Shot ${GM.i+1} of ${GT.length}. ${GT[GM.i].n}: ${GT[GM.i].t}`;
-let GS={stars:GLV.map(()=>0),eight:{best:null,n:0},mark:{best:null,n:0},day:{d:'',best:null,run:0},test:{best:null,n:0},to:15,match:{easy:[0,0],medium:[0,0],hard:[0,0]},op:'easy',sand:null,crown:null,pw:0,vib:true,line:true,did:false,peek:false,rep:false},GW=null,gMenu=true,gPend=null,gP={x:.3,y:0},gF=null,gCamN='aim',gCamT=0;
+let GS={stars:GLV.map(()=>0),cup:{at:0,won:0,best:0},eight:{best:null,n:0},mark:{best:null,n:0},day:{d:'',best:null,run:0},test:{best:null,n:0},to:15,match:{easy:[0,0],medium:[0,0],hard:[0,0]},op:'easy',sand:null,crown:null,pw:0,vib:true,line:true,did:false,peek:false,rep:false},GW=null,gMenu=true,gPend=null,gP={x:.3,y:0},gF=null,gCamN='aim',gCamT=0;
 function gLoad(){let d;try{d=JSON.parse(localStorage.getItem(GSK))}catch(e){}if(!d||typeof d!='object')return;const int=(v,hi)=>Number.isInteger(v)&&v>=0?Math.min(v,hi):0,num=v=>typeof v=='number'&&isFinite(v);
  if(Array.isArray(d.stars))GS.stars=GLV.map((_,i)=>int(d.stars[i],3));
  ['eight','mark','test'].forEach(k=>{const q=d[k];if(q&&q.n>0)GS[k]={best:int(q.best,k=='eight'?32:k=='test'?2*GT.length:9999),n:int(q.n,1e6)}});
- if(d.day&&/^\d{4}-\d\d-\d\d$/.test(d.day.d)&&num(d.day.best))GS.day={d:d.day.d,best:Math.round(d.day.best),run:int(d.day.run,1e6)};if(MTO.includes(d.to))GS.to=d.to;
+ if(d.day&&/^\d{4}-\d\d-\d\d$/.test(d.day.d)&&num(d.day.best))GS.day={d:d.day.d,best:Math.round(d.day.best),run:int(d.day.run,1e6)};if(MTO.includes(d.to))GS.to=d.to;if(d.cup)GS.cup={at:int(d.cup.at,CUP.length-1),won:int(d.cup.won,1e6),best:int(d.cup.best,CUP.length)};
  if(d.match)Object.keys(GCP).forEach(k=>{const q=d.match[k];if(Array.isArray(q))GS.match[k]=[int(q[0],1e6),int(q[1],1e6)]});
  if(d.op=='two'||GCP[d.op])GS.op=d.op;if(SAND[d.sand]||d.sand=='my')GS.sand=d.sand;if(num(d.crown)&&Math.abs(d.crown)<=3)GS.crown=d.crown;if([-1,0,1].includes(d.pw))GS.pw=d.pw;for(const k of['vib','line','did','peek','rep'])if(typeof d[k]=='boolean')GS[k]=d[k];
  const w=d.now,g=w&&gmRead(w.gm);if(!w||!w.sl)return;
  GW={BOARD:[],GM:{on:false},UNDO:[],runs:[],T:0,shot:0,flick:false,view:VIEW,sl:Object.fromEntries(GSL.map(i=>[i,num(w.sl[i])?w.sl[i]:$(i).defaultValue]))};
  if(!g)return;const x=w.gm;
  if(GN[x.k]){g.k=x.k;g.lv=int(x.lv,GLV.length-1);g.n=int(x.n,9);if(x.k=='mark')g.tg=x.tg&&num(x.tg.x)&&num(x.tg.y)&&num(x.tg.r)?{x:x.tg.x,y:x.tg.y,r:x.tg.r}:gSpot(g.sc.r);g.won=int(x.won,3);if(x.k=='test'){g.i=int(x.i,GT.length-1);g.t=int(x.t,1);g.got=GT.map((_,i)=>int(Array.isArray(x.got)?x.got[i]:0,2));g.tg=GT[g.i].tg||null;g.msg=typeof x.msg=='string'?x.msg:''}if(x.k=='day'){g.day=/^\d{4}-\d\d-\d\d$/.test(x.day)?x.day:dayKey()}}
+ else if(x.g=='cup'){const cu=int(x.cu,CUP.length-1);Object.assign(g,gMatchOpts('cup'),{cu,em:CUP[cu].em})}
  else if(x.g=='two'||GCP[x.g])Object.assign(g,gMatchOpts(x.g),MTO.includes(x.to)?{to:x.to}:{});else return;
  if(x.gut&&Array.isArray(x.gut.a))g.gut={n:g.round,a:x.gut.n===g.round?x.gut.a.filter(q=>q&&num(q.x)&&num(q.y)&&num(q.th)&&Math.abs(q.x)<L+.2&&Math.abs(q.y)<WH+GUT&&(q.c=='r'||q.c=='b')).slice(-BMAX).map(q=>({x:q.x,y:q.y,c:q.c,th:q.th,k:0})):[]};
  GW.GM=g;if(Array.isArray(w.board))GW.BOARD=w.board.filter(b=>b&&num(b.x)&&num(b.y)&&b.x>=0&&b.x<L&&Math.abs(b.y)<=WH&&(b.c=='r'||b.c=='b')).slice(0,BMAX).map(b=>({x:b.x,y:b.y,c:b.c}));if(g.k=='test'&&!g.over)GW.BOARD=gTB(g.i)}
@@ -4047,7 +4065,7 @@ $('goRs').onclick=()=>{GS.sand=GS.crown=null;GS.pw=0;$('rel').value=$('rel').def
 function gUI(){const h=document.documentElement;if(!inG){delete h.dataset.game;return}const home=gMenu||!GM.on;h.dataset.game=home?'home':'on';$('gHome').hidden=!home;$('gTop').hidden=home;
  if(home){gHomeDraw();return}
  sideUI()}
-const gTitle=()=>GM.k?GN[GM.k]+(GM.k=='clear'?`, level ${GM.lv+1}`:''):GM.g=='two'?'Match for two':`Match, ${(GCP[GM.g]||['the'])[0].toLowerCase()} computer`;
+const gTitle=()=>GM.g=='cup'?`the cup, against ${CUP[GM.cu].n}`:GM.k?GN[GM.k]+(GM.k=='clear'?`, level ${GM.lv+1}`:''):GM.g=='two'?'Match for two':`Match, ${(GCP[GM.g]||['the'])[0].toLowerCase()} computer`;
 const gStars=n=>'★'.repeat(n)+'☆'.repeat(3-n),gOpen=i=>i==0||GS.stars[i-1]>0;
 let gSet=null;const gSign=n=>n>0?'+'+n:n<0?'−'+-n:'0';
 function gHomeDraw(){const next=GS.stars.findIndex(n=>!n),rec=GS.match[GS.op],live=GM.on&&!GM.over,set=gSet??(next<0?1:Math.floor(next/10)),day=GS.day.d==dayKey();
@@ -4055,6 +4073,9 @@ function gHomeDraw(){const next=GS.stars.findIndex(n=>!n),rec=GS.match[GS.op],li
  <div class="gc w"><div class="ghh"><h3>Match</h3><div class="seg sm" id="gTo" role="group" aria-label="Points to win">${MTO.map(n=>`<button data-to="${n}" aria-pressed="${GS.to==n}">${n==GS.to?'First to ':''}${n}</button>`).join('')}</div></div>
  <div class="seg" id="gOp" role="group" aria-label="Who plays Blue">${[...Object.entries(GCP).map(([k,v])=>[k,v[0]]),['two','A friend']].map(([k,n])=>`<button data-o="${k}" aria-pressed="${GS.op==k}">${n}</button>`).join('')}</div>
  <button class="primary" data-g="match">Play</button>${rec&&rec[0]+rec[1]?`<p class="gb">Won ${rec[0]}, lost ${rec[1]}</p>`:''}</div>
+ <div class="gc w"><div class="ghh"><h3>The cup</h3><span class="gb">First to 7</span></div>
+ <ol class="gcp">${CUP.map((c,i)=>`<li${i<GS.cup.at?' class="won"':i==GS.cup.at?' aria-current="step"':''}>${i<GS.cup.at?'<i aria-label="beaten">✓</i> ':''}${c.n}</li>`).join('')}</ol>
+ <p>${CUP[GS.cup.at].d} ${GS.cup.at?'':'Lose a match and you start again.'}</p><button class="primary" data-g="cup">Play ${CUP[GS.cup.at].n}</button>${GS.cup.won?`<p class="gb">${GS.cup.won} cup${GS.cup.won>1?'s':''} won</p>`:GS.cup.best?`<p class="gb">Furthest: match ${Math.min(CUP.length,GS.cup.best+1)} of ${CUP.length}</p>`:''}</div>
  <div class="gc w"><div class="ghh"><h3>Clear the table</h3><div class="seg sm" role="group" aria-label="Which levels">${[0,1].map(k=>`<button data-set="${k}" aria-pressed="${set==k}">${k*10+1}–${k*10+10}</button>`).join('')}</div></div>
  <div class="glv">${GLV.map((l,i)=>i<set*10||i>=set*10+10?'':`<button data-l="${i}"${gOpen(i)?'':' disabled'}${i==next?' class="primary"':''} aria-label="Level ${i+1}, ${gOpen(i)?`${GS.stars[i]} of 3 stars`:'locked'}">${i+1}${gOpen(i)?`<small>${gStars(GS.stars[i])}</small>`:''}</button>`).join('')}</div></div>
  <button class="gc" data-g="day"><h3>Today's board</h3><p>Four throws, new every day.</p>${day?`<p class="gb">Today: ${gSign(GS.day.best)}${GS.day.run>1?` · ${GS.day.run} days in a row`:''}</p>`:''}</button>
@@ -4063,7 +4084,7 @@ function gHomeDraw(){const next=GS.stars.findIndex(n=>!n),rec=GS.match[GS.op],li
  <button class="gc" data-g="mark"><h3>Hit the mark</h3><p>Stop in the ring.</p>${GS.mark.n?`<p class="gb">Best: ${GS.mark.best}</p>`:''}</button>
  </div>`}
 $('gHome').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.gset!=null)return;const d=b.dataset;
- if(b.id=='gCont')gPlay();else if(d.g)gStart(d.g);else if(d.l)gStart('clear',+d.l);else if(d.set){gSet=+d.set;gHomeDraw();$('gHome').querySelector(`[data-set="${gSet}"]`).focus()}else if(d.to){GS.to=+d.to;gHomeDraw();save();$('gTo').querySelector(`[data-to="${GS.to}"]`).focus()}else{GS.op=d.o;gHomeDraw();$('gOp').querySelector(`[data-o=${d.o}]`).focus()}};
+ if(b.id=='gCont'||d.g=='cup'&&GM.on&&!GM.over&&GM.g=='cup')gPlay();else if(d.g)gStart(d.g);else if(d.l)gStart('clear',+d.l);else if(d.set){gSet=+d.set;gHomeDraw();$('gHome').querySelector(`[data-set="${gSet}"]`).focus()}else if(d.to){GS.to=+d.to;gHomeDraw();save();$('gTo').querySelector(`[data-to="${GS.to}"]`).focus()}else{GS.op=d.o;gHomeDraw();$('gOp').querySelector(`[data-o=${d.o}]`).focus()}};
 /* a phone's back button closes the options, then the game, instead of the app: a game adds one step to the history and takes it off again */
 let gHist=false;/* a reload in the middle of a game comes back on the menu, so the step it added goes */try{if(history.state&&history.state.sbg)setTimeout(()=>{if(!gHist)history.back()},0)}catch(e){}
 function gPush(){if(gHist)return;try{history.pushState({sbg:1},'');gHist=true}catch(e){}}
@@ -4106,11 +4127,11 @@ function gOne(v,y0,push){const n=isCpu(GM.turn)?0:gSpin[gWho()],w=$('spin').valu
 const GSTEP=2,gWho=()=>GM.g=='two'?GM.turn:'r';let gSpin={r:0,b:0};
 function gSpUI(){const n=GM.on?gSpin[gWho()]:0,hide=!GM.on||GM.roundOver||GM.over;for(const b of[$('gSpL'),$('gSpR')]){const d=+b.dataset.s,k=Math.max(0,n*d);b.hidden=hide;b.classList.toggle('on',k>0);b.innerHTML=`${d>0?'↺':'↻'}<small>${k?'●'.repeat(k):'spin'}</small>`;b.setAttribute('aria-label',`Spin ${d>0?'anticlockwise':'clockwise'}, ${k} of 3`)}}
 for(const b of[$('gSpL'),$('gSpR')])b.onclick=()=>{const w=gWho(),n=gSpin[w]=Math.max(-3,Math.min(3,gSpin[w]+ +b.dataset.s));gSpUI();$('scT').textContent=n?`Spin ${n>0?'↺':'↻'} ${Math.abs(n)*GSTEP} turns a second${Math.abs(n)==3?', the most':''}.`:'No spin.'}
-const gMatchOpts=g=>({g,cpu:g!='two',em:GCP[g]?GCP[g][1]:1,to:GS.to});
+const gMatchOpts=g=>g=='cup'?{g,cu:GS.cup.at,cpu:true,em:CUP[GS.cup.at].em,to:7}:({g,cpu:g!='two',em:GCP[g]?GCP[g][1]:1,to:GS.to});
 /* a ring somewhere in the zones; it starts 36 cm across and ends at 8 */
 const gSpot=hits=>({x:L-.08-Math.random()*.34,y:(Math.random()*2-1)*.11,r:Math.max(.04,.18-.012*hits)});
 function gStart(k,lv=0){gFlush();cancelAnimationFrame(raf);sndStop();MC.tok++;MC.adv=null;MC.cpuGo=false;UNDO.length=0;shot=0;gSpin={r:0,b:0};gF=null;gP={x:X0(),y:0};
- if(k=='match')newGame(gMatchOpts(GS.op));
+ if(k=='match')newGame(gMatchOpts(GS.op));else if(k=='cup')newGame(gMatchOpts('cup'));
  else{const l=GLV[lv],n=k=='clear'?l.n:k=='eight'?8:k=='day'?DAYN:k=='test'?GT.length:3,at=(c,q)=>({x:L-q[0]/IN,y:q[1]/IN,c});
   GM={on:true,k,lv,n,sc:{r:0,b:0},first:'r',turn:'r',left:{r:n,b:0},round:1,roundOver:false,over:false,busy:false,last:null,to:15,cpu:false,log:[],rounds:[],won:0,
    msg:k=='clear'?(w=>gHow2(`${w} with a flick.`,w+'.'))(`Knock off ${l.b.length>1?`all ${l.b.length} blue pucks`:'the blue puck'}`):k=='eight'?gHow('Flick your puck up the table.'):k=='day'?gHow2('Four throws to beat the blue pucks.'):gHow2('Flick your puck into the ring.','Stop in the ring.')};if(k=='day')GM.day=dayKey();if(k=='test'){GM.i=GM.t=0;GM.got=GT.map(()=>0);GM.msg=gHow2(gTSay())}
@@ -4124,64 +4145,60 @@ function gAgain(){if(!GM.k)return;gStart(GM.k,GM.k=='clear'?Math.min(GLV.length-
 function gThrow(){if(GM.k=='mark')BOARD=[]}
 /* where a puck ended, in a few words */
 const gWhere=r=>r.end=='gutter'?'In the gutter':r.end=='off'?'Off the end':!inPlay(r.x)?'Short of halfway, removed':pts(r.x)==4?'A hanger':`${pts(r.x)} zone`;
-const gName=c=>!GM.cpu?PNAME[c]:c=='r'?'You':'Computer';
+/* who you play: the computer, or the cup's opponent by name. gFoeT is for the start of a sentence, gFoeT(1) for the middle of one */
+const gFoe=()=>GM.g=='cup'?CUP[GM.cu].n:'Computer',gFoeT=m=>GM.g=='cup'?gFoe():m?'the computer':'The computer';
+const gName=c=>!GM.cpu?PNAME[c]:c=='r'?'You':gFoe();
 /* how hard the last throw was, and after one that hit nothing and left the board, the speed that would have stopped in the 3 zone */
 const gV=()=>(+$('v').value).toFixed(2);
 let gSpT=0;/* that throw's spin, which the buttons keep for the next one */
-function gTip(r){if(!inG||r.hit0||r.end=='gutter'||r.end=='stop'&&inPlay(r.x))return'';const s=shot,w=$('spin').value;shot=Math.sign(gSpT);if(gSpT)$('spin').value=Math.abs(gSpT)*GSTEP;const a=aimSolve(L-Z/2,0);shot=s;$('spin').value=w;return a.ok?`${a.v.toFixed(2)} m/s reaches the 3 zone`:''}
-/* the end of a match: how often you reached the 3 zone, and whether your misses were mostly long or mostly short */
-function gSum(){const l=(GM.log||[]).filter(e=>e.who=='r');if(!GM.cpu||!l.length)return'';const n=f=>l.filter(f).length,far=n(e=>e.tip&&e.short=='off the end'),near=n(e=>e.tip&&e.short!='off the end');
- return` ${n(e=>/^(3 zone|a hanger)/.test(e.short))} of your ${l.length} throws stopped in the 3 zone.${far+near<2||Math.abs(far-near)<2?'':far>near?` ${far} went off the end: a little softer next time.`:` ${near} fell short: a little harder next time.`}`}
 /* the line of text, under a headline when a game is over */
 /* once a round is over, a tap on the table shows its last throw again, in slow motion from just before the first hit, or over the last stretch if there was none: the board goes back to how it was before that throw and the camera drops in behind the puck. Another tap ends it */
 let gRe=null;const gCanRe=()=>inG&&!gMenu&&GM.on&&GM.roundOver&&!gPend&&!reduce&&VIEW=='3d'&&!!W3&&runs.length==1&&!!runs[0].B0;
 function gReStop(){if(!gRe)return;const q=gRe;gRe=null;cancelAnimationFrame(raf);sndStop();BOARD=q.B;runs[0].kept=true;T=q.T;/* the lines on the board were drawn with the board of that throw, and stay */if(inG&&!gMenu){gSay(GM.k?GM.msg:gLine());gCam('far');drawT()}}
-/* what the first hit did, for the line of text while it is shown again: how fast and how full it was, and how the two pucks shared the speed */
-function gHitTxt(run){const h=run.res.hit0,b=h&&run.B0[h.j-1];if(!b)return'';const me=run.c==PCOL.b?'b':'r',n={r:'red',b:'blue'},c=Math.round(h.cut);return`${c<5?'A full hit':c<15?'A nearly full hit':c<45?`A hit ${c}° off centre`:`A thin hit, ${c}° off centre`} at ${h.vA.toFixed(2)} m/s. ${b.c==me?'The puck it hits':`The ${n[b.c]} puck`} leaves at ${h.vT.toFixed(2)} m/s, ${b.c==me?'and it':`the ${n[me]} one`} keeps ${h.vS.toFixed(2)}.`}
-function gReplay(){if(gRe){gReStop();return}if(!gCanRe())return;const run=runs[0],q=gRe={B:BOARD,run,T};if(!GS.rep){GS.rep=true;gSay(GM.k?GM.msg:gLine())}const ht=gHitTxt(run);
+function gReplay(){if(gRe){gReStop();return}if(!gCanRe())return;const run=runs[0],q=gRe={B:BOARD,run,T};if(!GS.rep){GS.rep=true;gSay(GM.k?GM.msg:gLine())}
  const again={...run,kept:false,again:true},R0=run.res,end=R0.tEnd??R0.t,sl=R0.hits&&R0.hits.length?R0.hits[0].t-.25:end-1;BOARD=run.B0;runs=[again];T=0;last=performance.now();cancelAnimationFrame(raf);sndStop();if(sndOn)ac();
- const step=now=>{if(gRe!=q)return;const pT=T;T=Math.min(end,T+Math.max(0,Math.min(.05,(now-last)/1000))*(T<sl?1:.35));last=now;(R0.hits||[]).forEach(h=>{if(h.t>pT&&h.t<=T){if(sndOn)clack(h.vn);gBuzz(h.vn);if(ht&&h.t==R0.hit0.t)$('scT').textContent=ht}});if(sndOn)sndFrame(runs,T);ANIM=T<end;drawT();ANIM=false;if(T<end)raf=requestAnimationFrame(step);else{sndStop();gReStop()}};raf=requestAnimationFrame(step)}
+ const step=now=>{if(gRe!=q)return;const pT=T;T=Math.min(end,T+Math.max(0,Math.min(.05,(now-last)/1000))*(T<sl?1:.35));last=now;(R0.hits||[]).forEach(h=>{if(h.t>pT&&h.t<=T){if(sndOn)clack(h.vn);gBuzz(h.vn)}});if(sndOn)sndFrame(runs,T);ANIM=T<end;drawT();ANIM=false;if(T<end)raf=requestAnimationFrame(step);else{sndStop();gReStop()}};raf=requestAnimationFrame(step)}
 const gSay=t=>{$('scT').textContent=(g3No?t.replace(GPK,''):t)+(!GS.rep&&gCanRe()?' Tap the table to see the last throw again.':'');/* only 3D has that look */if(GM.over&&GM.head){const b=document.createElement('b');b.textContent=GM.head;$('scT').prepend(b,' ')}};
 /* what the computer was trying, in the words Learn uses */
 const GSH={lag:'a lag',hang:'a hanger',take:'a takeout',bump:'a bump',guard:'a guard'};
-const gDid=l=>l.who=='b'&&GM.cpu?GSH[l.sh]&&!(l.sh=='hang'&&l.short=='a hanger')?`Computer tried ${GSH[l.sh]}: ${l.sh=='take'?l.knocked?'hit, ':'missed, ':''}${l.short}`:`Computer: ${l.short}`:`${GM.cpu?'You':PNAME[l.who]}: ${l.short}${l.v?` at ${l.v} m/s`:''}`;
-/* the line of text in a match: the last throw, then whose turn it is, with what to change if their last one left the board */
-function gLine(){if(GM.over)return (GM.msg||'')+gSum();if(GM.roundOver)return GM.msg;const l=(GM.log||[]).filter(e=>e.rd==GM.round).pop(),cpu=isCpu(GM.turn),m=(GM.log||[]).filter(e=>e.rd==GM.round&&e.who==GM.turn).pop(),tip=m&&m.tip?`: ${m.tip}`:'';
+const gDid=l=>l.who=='b'&&GM.cpu?GSH[l.sh]&&!(l.sh=='hang'&&l.short=='a hanger')?`${gFoe()} tried ${GSH[l.sh]}: ${l.sh=='take'?l.knocked?'hit, ':'missed, ':''}${l.short}`:`${gFoe()}: ${l.short}`:`${GM.cpu?'You':PNAME[l.who]}: ${l.short}`;
+/* the line of text in a match: the last throw, then whose turn it is. No speeds or angles in a game: the owner wants only what matters for the match */
+function gLine(){if(GM.over||GM.roundOver)return GM.msg||'';const l=(GM.log||[]).filter(e=>e.rd==GM.round).pop(),cpu=isCpu(GM.turn);
  /* the start of a round: whoever scored throws first, which gives the other the last throw */
- const p=!l&&GM.round>1?GM.last?`${gName(GM.last)} scored, so ${GM.last=='r'&&GM.cpu?'you throw':GM.cpu?'it throws':gName(GM.last)+' throws'} first. `:`Nobody scored, so ${GM.turn=='r'&&GM.cpu?'you throw':GM.cpu?'the computer throws':gName(GM.turn)+' throws'} first this time. `:'';
- return`${p}${l&&l.short?gDid(l)+'. ':''}${cpu?'The computer is thinking…':GM.cpu?l?`Your throw${tip}.`:gHow('Flick your puck up the table.'):`${PNAME[GM.turn]} to throw${tip}.`}`}
+ const p=!l&&GM.round>1?GM.last?`${gName(GM.last)} scored, so ${GM.last=='r'&&GM.cpu?'you throw':GM.cpu?'it throws':gName(GM.last)+' throws'} first. `:`Nobody scored, so ${GM.turn=='r'&&GM.cpu?'you throw':GM.cpu?gFoeT(1)+' throws':gName(GM.turn)+' throws'} first this time. `:!l&&GM.g=='cup'?`Match ${GM.cu+1} of ${CUP.length}: ${gFoe()}. ${CUP[GM.cu].d} `:'';
+ return`${p}${l&&l.short?gDid(l)+'. ':''}${cpu?gFoeT()+' is thinking…':GM.cpu?l?'Your throw.':gHow('Flick your puck up the table.'):`${PNAME[GM.turn]} to throw.`}`}
 /* why a hit moved a blue puck without knocking it off: too far off centre, or too soft. The speed is for a straight, full hit with no spin, found by halving */
-function gWhyHit(r,B){const h=r.hit0,b=h&&B[h.j-1];if(!b||b.c!='b')return'';if(h.cut>30)return`A glancing hit, ${Math.round(h.cut)}° off centre. Aim nearer the middle of the puck.`;
+function gWhyHit(r,B){const h=r.hit0,b=h&&B[h.j-1];if(!b||b.c!='b')return'';if(h.cut>30)return'A glancing hit. Aim nearer the middle of the puck.';
  const y0=flY(b.y),run=b.x-2*R-X0(),off=v=>{const q=sim({...params(0),others:[b],lump:null,y0,v0:v,push:(b.y-y0)*v/run}).others[0];return q.end!='stop'||!inPlay(q.x)};let lo=.8,hi=2.6;if(!off(hi))return'';for(let i=0;i<9;i++){const m=(lo+hi)/2;off(m)?hi=m:lo=m}
- return+gV()<hi-.02?`You hit at ${gV()} m/s. Knocking that one off takes ${(Math.ceil(hi*20)/20).toFixed(2)}.`:''}
+ return+gV()<hi-.02?'You hit it, but too softly to knock it off.':''}
 /* after a throw in one of the solo games */
 function gAfter(run){const r=run.res,stop=r.end=='stop',mine=stop&&inPlay(r.x);run.kept=true;
  if(GM.k=='mark'){gMark(run);return}if(GM.k=='test'){gTest(run);return}
  const blue=BOARD.filter(b=>b.c=='b').length,B0=BOARD,nb=r.others.map((o,i)=>o.end=='stop'&&inPlay(o.x)?{x:o.x,y:o.y,c:BOARD[i].c}:null).filter(Boolean);if(mine)nb.push({x:r.x,y:r.y,c:'r'});
- BOARD=nb;GM.left.r--;GM.busy=false;const end=GM.left.r==0,tip=gTip(r)&&` ${gTip(r)}.`;
- if(GM.k=='eight'){const s=nb.reduce((a,b)=>a+pts(b.x),0),d=s-GM.sc.r;GM.sc.r=s;GM.msg=mine||stop&&d?`${d>=0?'+'+d:'−'+-d} point${Math.abs(d)==1?'':'s'}.`:stop?`Short of halfway at ${gV()} m/s, so it is removed.${tip}`:r.end=='off'?`Off the end at ${gV()} m/s.${tip}`:'In the gutter.';
+ BOARD=nb;GM.left.r--;GM.busy=false;const end=GM.left.r==0;
+ if(GM.k=='eight'){const s=nb.reduce((a,b)=>a+pts(b.x),0),d=s-GM.sc.r;GM.sc.r=s;GM.msg=mine||stop&&d?`${d>=0?'+'+d:'−'+-d} point${Math.abs(d)==1?'':'s'}.`:stop?'Short of halfway, so it is removed.':r.end=='off'?'Off the end.':'In the gutter.';
   if(end){const best=GS.eight.best;GM.roundOver=GM.over=true;GS.eight={best:Math.max(best??0,s),n:GS.eight.n+1};GM.head=`${s} points`;GM.msg=best==null?'Your first score.':s>best?`A new best, up from ${best}!`:`Your best is ${best}.`}}
- else if(GM.k=='day'){const s=gDayS(),n=gSign(s),was=GS.day;GM.msg=`${gWhere(r)} at ${gV()} m/s. ${s>0?`You lead by ${s}.`:s<0?`Blue leads by ${-s}.`:'Nobody leads.'}`;
+ else if(GM.k=='day'){const s=gDayS(),n=gSign(s),was=GS.day;GM.msg=`${gWhere(r)}. ${s>0?`You lead by ${s}.`:s<0?`Blue leads by ${-s}.`:'Nobody leads.'}`;
   if(end){GM.roundOver=GM.over=true;const k=GM.day||dayKey(),same=was.d==k,y=new Date(k+'T12:00');y.setDate(y.getDate()-1);const yk=[y.getFullYear(),y.getMonth()+1,y.getDate()].map(v=>String(v).padStart(2,'0')).join('-');
    GS.day={d:k,best:same?Math.max(was.best,s):s,run:same?was.run:was.d==yk?was.run+1:1};GM.head=`${n} on today's board`;GM.msg=`${same?s>was.best?'Your best today!':`Your best today is ${gSign(GS.day.best)}.`:GS.day.run>1?`${GS.day.run} days in a row.`:''}`}}
  else{const left=nb.filter(b=>b.c=='b').length,used=GM.n-GM.left.r,l=GLV[GM.lv],out=blue-left;
   if(!left){GM.won=used<=l.p?3:used==l.p+1?2:1;GM.roundOver=GM.over=true;GS.stars[GM.lv]=Math.max(GS.stars[GM.lv],GM.won);GM.head=gStars(GM.won);GM.msg=`Cleared in ${used} throw${used>1?'s':''}.${GM.won<3?` Three stars takes ${l.p}.`:''}${GM.lv==GLV.length-1?' That was the last level.':''}`}
   else if(end){GM.roundOver=GM.over=true;GM.msg=`Out of throws with ${left} blue puck${left>1?'s':''} left.${!out&&r.hit0?' '+gWhyHit(r,B0):''}`}
-  else GM.msg=out?`${out>1?out+' pucks':'One'} off, ${left} to go.`:r.hit0?gWhyHit(r,B0)||'You hit, but nothing went off.':stop&&r.x<Math.min(...nb.filter(b=>b.c=='b').map(b=>b.x))?`Too short at ${gV()} m/s${mine?', but your puck stays':''}.`:'Missed.'}
+  else GM.msg=out?`${out>1?out+' pucks':'One'} off, ${left} to go.`:r.hit0?gWhyHit(r,B0)||'You hit, but nothing went off.':stop&&r.x<Math.min(...nb.filter(b=>b.c=='b').map(b=>b.x))?`Too short${mine?', but your puck stays':''}.`:'Missed.'}
  bdChanged(false);gameUI();gCam('far');drawT();save()}
 /* the ring: hit or miss, and by how much. Distance grows with speed squared, so the speed was off by about half as much as the distance */
 function gMark(run){const r=run.res,t=GM.tg,stop=r.end=='stop',d=stop?Math.hypot(r.x-t.x,r.y-t.y):9,hit=d<=t.r;BOARD=stop&&r.x>0?[{x:r.x,y:r.y,c:'r'}]:[];
  if(hit){GM.sc.r++;GM.msg=`Hit, ${(d*IN).toFixed(0)} cm from the middle.`}
- else{GM.left.r--;const dx=r.x-t.x,dy=r.y-t.y,run0=t.x-X0();GM.msg=r.end=='gutter'?'In the gutter.':r.end=='off'?'Off the end: too hard.':Math.abs(dx)>Math.abs(dy)?`${(Math.abs(dx)*IN).toFixed(0)} cm too ${dx>0?'long':'short'}: about ${(Math.abs(Math.sqrt((r.x-X0())/run0)-1)*100).toFixed(1)}% too ${dx>0?'fast':'slow'}.`:`${(Math.abs(dy)*IN).toFixed(0)} cm too far ${dy>0?'left':'right'}.`}
+ else{GM.left.r--;const dx=r.x-t.x,dy=r.y-t.y;GM.msg=r.end=='gutter'?'In the gutter.':r.end=='off'?'Off the end: too hard.':Math.abs(dx)>Math.abs(dy)?`${(Math.abs(dx)*IN).toFixed(0)} cm too ${dx>0?'long':'short'}.`:`${(Math.abs(dy)*IN).toFixed(0)} cm too far ${dy>0?'left':'right'}.`}
  if(GM.left.r==0){const s=GM.sc.r,best=GS.mark.best;GM.busy=false;GM.roundOver=GM.over=true;GS.mark={best:Math.max(best??0,s),n:GS.mark.n+1};GM.head=`${s} hit${s==1?'':'s'}`;GM.msg+=` ${best==null?'Your first score.':s>best?`A new best, up from ${best}!`:`Your best is ${best}.`}`}
  else{const f=()=>{GM.busy=false;if(hit)GM.tg=gSpot(GM.sc.r);gameUI();drawT();save()};if(reduce)GM.busy=false,hit&&(GM.tg=gSpot(GM.sc.r));else gPend={f,t:setTimeout(gFlush,1100)}}
  bdChanged(false);gameUI();gCam('far');drawT();save()}
 /* one shot of the test: made or not and why, then the next set-up after a moment to look */
 function gTest(run){const r=run.res,q=GT[GM.i],made=q.ok(r),B=BOARD,o=r.others[0],v=gV();BOARD=r.others.map((o,i)=>o.end=='stop'?{x:o.x,y:o.y,c:B[i].c}:null).filter(Boolean);if(r.end=='stop')BOARD.push({x:r.x,y:r.y,c:'r'});
  let m;if(made){const p=2-GM.t;GM.sc.r+=p;GM.got[GM.i]=p;m=`Made it, ${p} point${p>1?'s':''}.`}
- else{const k=q.ls;m=k=='go around'&&o.moved>=.002?'You touched the guard. Start further to the side and angle it in.':k=='hit and stick'?o.end!='stop'?`Blue is off, but so is your puck: ${v} m/s was too hard, or not a full hit.`:gWhyHit(r,B)||`${gWhere(r)}, and blue is still there.`
+ else{const k=q.ls;m=k=='go around'&&o.moved>=.002?'You touched the guard. Start further to the side and angle it in.':k=='hit and stick'?o.end!='stop'?'Blue is off, but so is your puck: too hard, or not a full hit.':gWhyHit(r,B)||`${gWhere(r)}, and blue is still there.`
    :k=='bump'?!r.hit0?`${gWhere(r)}: you missed your own puck.`:o.end=='stop'?`Your puck stopped in the ${pts(o.x)||'1'} zone: ${r.hit0.cut>30?'aim nearer its middle':'a little harder'}.`:'That pushed your puck off the board: a little softer.'
-   :k=='guard'&&r.end=='stop'?`${(Math.hypot(r.x-q.tg.x,r.y-q.tg.y)*IN).toFixed(0)} cm from the middle of the ring, ${Math.abs(r.x-q.tg.x)>Math.abs(r.y)?r.x>q.tg.x?'too long':'too short':r.y>0?'too far left':'too far right'}.`:`${gWhere(r)} at ${v} m/s.${k!='guard'&&gTip(r)?` ${gTip(r)}.`:''}`}
+   :k=='guard'&&r.end=='stop'?`${(Math.hypot(r.x-q.tg.x,r.y-q.tg.y)*IN).toFixed(0)} cm from the middle of the ring, ${Math.abs(r.x-q.tg.x)>Math.abs(r.y)?r.x>q.tg.x?'too long':'too short':r.y>0?'too far left':'too far right'}.`:`${gWhere(r)}.`}
  if(!made&&!GM.t){GM.t=1;m+=' One more try.'}else{GM.t=0;GM.left.r--;if(GM.left.r)GM.i++}
  GM.msg=m;
  if(!GM.left.r){const s=GM.sc.r,best=GS.test.best,l=GT.filter((_,i)=>!GM.got[i]).map(q=>q.ls),two=GT.filter((_,i)=>GM.got[i]==1).map(q=>q.ls),list=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0];GM.busy=false;GM.roundOver=GM.over=true;GS.test={best:Math.max(best??0,s),n:GS.test.n+1};GM.head=`${s} of ${2*GT.length} points`;
@@ -4189,7 +4206,11 @@ function gTest(run){const r=run.res,q=GT[GM.i],made=q.ok(r),B=BOARD,o=r.others[0
  else{const f=()=>{GM.busy=false;runs=[];T=0;clrOut();BOARD=gTB(GM.i);GM.tg=GT[GM.i].tg||null;GM.msg=GM.t?`Once more. ${GT[GM.i].n}: ${GT[GM.i].t}`:gTSay();bdChanged(false);gameUI();drawT();save()};if(reduce)f();else gPend={f,t:setTimeout(gFlush,2600)}}
  if(GM.busy||GM.over)bdChanged(false),gameUI();gCam('far',false,2600);drawT();save()}
 const gDayS=()=>adScore(BOARD.map(b=>({...b,end:'stop'})),'r');
-function gMatchOver(){if(GCP[GM.g])GS.match[GM.g][GM.sc.r>GM.sc.b?0:1]++}
+function gMatchOver(){if(GM.g=='cup'){const c=GS.cup,win=GM.sc.r>GM.sc.b;
+  if(!win){GM.msg=`${c.at?`Out in match ${GM.cu+1} of ${CUP.length}. `:''}The cup starts again from ${CUP[0].n}.`;c.at=0}
+  else if(GM.cu==CUP.length-1){c.at=0;c.won++;c.best=CUP.length;GM.head='You win the cup!';GM.msg=`${GM.sc.r} to ${GM.sc.b} against ${gFoe()}.${c.won>1?` That is ${c.won} cups.`:''}`}
+  else{c.at=GM.cu+1;c.best=Math.max(c.best,c.at);GM.msg=`Next is ${CUP[c.at].n}.`}return}
+ if(GCP[GM.g])GS.match[GM.g][GM.sc.r>GM.sc.b?0:1]++}
 /* the two score boxes, the line under them and the button at the end */
 function gScore(){const k=GM.k,n=GM.left.r,blue=BOARD.filter(b=>b.c=='b').length,set=(a,al,b,bl)=>{$('scR').textContent=a;$('scRl').textContent=al;$('scB').textContent=b;$('scBl').textContent=bl};
  k=='clear'?set(n,n==1?'throw left':'throws left',blue,'to clear'):k=='day'?set(gSign(gDayS()),gDayS()<0?'Blue leads':'points',n,n==1?'throw left':'throws left'):k=='eight'?set(GM.sc.r,'points',n,n==1?'puck left':'pucks left'):k=='test'?set(GM.sc.r,GM.sc.r==1?'point':'points',n,n==1?'shot left':'shots left'):set(GM.sc.r,GM.sc.r==1?'hit':'hits',n,n==1?'miss left':'misses left');
