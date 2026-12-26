@@ -629,7 +629,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="204" data-d="2026-12-26">Build 204 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="206" data-d="2026-12-26">Build 206 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -655,16 +655,16 @@ const noise=(n,sd)=>{const r=seed(sd),G=Float32Array.from({length:n*n},r);return
 /* the playfield: canvas x runs along the board from the shooter's end, canvas y from the shooter's left edge to the right edge */
 function board(W){
  const s=W/L,H=Math.round(2*WH*s),[c,x]=mk(W,H),rnd=seed(7);
- const tones=['#ead3a9','#e3c798','#efdcb8','#dcbd8e','#e8cfa2','#f0deba','#e0c294','#e9d2a8','#e5ca9c','#d9b888','#ecd8b0','#e2c597','#ead4ab','#dec092'],n=tones.length,sh=H/n,G=woodGrain();
+ const tones=['#e4c793','#e0c18b','#e8cd9c','#dab981','#e3c591','#ead0a1','#dfc08a','#e5c996','#e1c38e','#d8b67d','#e7cc9a','#dfc089','#e5c895','#dcbc85'],n=18,sh=H/n,G=woodGrain();
  for(let i=0;i<n;i++){const y0=i*sh;
   for(let jx=-rnd()*s*.8;jx<W;){const nx=jx+s*(.6+rnd()*1.1),a=Math.max(0,jx),b=Math.min(W,nx);if(b<=a){jx=nx;continue}
-   x.save();x.beginPath();x.rect(a,y0,b-a,sh+.5);x.clip();x.fillStyle=tones[(i+Math.floor(rnd()*4))%n];x.fillRect(a,y0,b-a,sh+1);
-   const pl=(nx-jx)/s*1000,sw=Math.min(1000,pl),ph=70+rnd()*30,t=rnd();x.globalAlpha=.28+rnd()*.34;x.drawImage(G,rnd()*(1024-sw),rnd()*(384-ph),sw,ph,jx,y0,nx-jx,sh+1);x.globalAlpha=1;
-   x.fillStyle=t<.5?`rgba(128,76,30,${(.5-t)*(t<.12?.62:.34)})`:`rgba(255,244,214,${(t-.5)*.34})`;x.fillRect(a,y0,b-a,sh+1);
+   x.save();x.beginPath();x.rect(a,y0,b-a,sh+.5);x.clip();x.fillStyle=tones[(i*5+Math.floor(rnd()*4))%tones.length];x.fillRect(a,y0,b-a,sh+1);
+   const pl=(nx-jx)/s*1000,sw=Math.min(1000,pl),ph=70+rnd()*30,t=rnd();x.globalAlpha=.2+rnd()*.26;x.drawImage(G,rnd()*(1024-sw),rnd()*(384-ph),sw,ph,jx,y0,nx-jx,sh+1);x.globalAlpha=1;
+   x.fillStyle=t<.5?`rgba(140,84,34,${(.5-t)*(t<.1?.42:.26)})`:`rgba(255,240,206,${(t-.5)*.26})`;x.fillRect(a,y0,b-a,sh+1);
    /* fine pores and fibres, sharper than the grain picture */
    for(let k=0;k<(b-a)*sh/900;k++){const X=a+rnd()*(b-a),Y=y0+rnd()*sh,l=s*(.004+rnd()*rnd()*.05);x.strokeStyle=rnd()<.8?`rgba(120,72,30,${.06+rnd()*.16})`:`rgba(255,244,220,${.08+rnd()*.12})`;x.lineWidth=.6+rnd()*.9;x.beginPath();x.moveTo(X,Y);x.quadraticCurveTo(X+l/2,Y+(rnd()-.5)*2.5,X+l,Y+(rnd()-.5)*2);x.stroke()}
-   x.restore();x.fillStyle='rgba(96,58,26,.42)';if(jx>0)x.fillRect(jx,y0,1.3,sh);jx=nx}
-  x.fillStyle='rgba(96,58,26,.34)';x.fillRect(0,y0,W,1.2)}
+   x.restore();x.fillStyle='rgba(96,58,26,.3)';if(jx>0)x.fillRect(jx,y0,1.3,sh);jx=nx}
+  x.fillStyle='rgba(96,58,26,.2)';x.fillRect(0,y0,W,1.2)}
  /* centre line and the lines between the zones: sprayed black, about 6 mm wide, worn */
  const wear=(q,w,h,n,z)=>{q.globalCompositeOperation='destination-out';for(let i=0;i<n;i++){q.globalAlpha=.25+rnd()*.65;const a=z*(.5+rnd()*1.2);q.fillRect(rnd()*w,rnd()*h,a,a*(.6+rnd()*.8))}q.globalAlpha=1;q.globalCompositeOperation='source-over'};
  const lw=.006*s;[L/2,Z,2*Z,L-Z,L-2*Z].forEach(v=>{const[k,q]=mk(Math.ceil(lw*2),H);q.fillStyle='rgba(22,18,14,.94)';const gp=.105*s;if(v==L/2){q.fillRect(lw/2,0,lw,H/2-gp);q.fillRect(lw/2,H/2+gp,lw,H)}else q.fillRect(lw/2,0,lw,H);wear(q,k.width,H,H*5,1.7);x.drawImage(k,v*s-lw,0)});
@@ -694,10 +694,12 @@ function bed(X0,X1,Y1){const W=4096,s=W/(X1-X0),H=Math.round(2*Y1*s),[c,x]=mk(W,
  x.fillStyle='#74777c';x.fillRect(0,0,W,H);const C=carpet();x.globalAlpha=.75;for(let X=0;X<W;X+=1024)for(let Y=0;Y<H;Y+=384)x.drawImage(C,X,Y);x.globalAlpha=1;
  const w=1024,h=Math.round(H/4),[m,q]=mk(w,h),im=q.createImageData(w,h);
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const u=i/9,v=j/9,n=N(u,v)*.5+N(u*2.3+9,v*2.3)*.3+N(u*5.1,v*5.1+4)*.2,o=(j*w+i)*4,pale=Math.max(0,Math.min(1,(N(u*.7+20,v*1.4+11)*.6+N(u*2+3,v*2.6)*.4-.42)*1.2));
-  im.data[o]=196+pale*36;im.data[o+1]=156+pale*66;im.data[o+2]=106+pale*102;im.data[o+3]=255*Math.min(.95,.62+n*.42)}
+  im.data[o]=176+pale*34;im.data[o+1]=132+pale*52;im.data[o+2]=84+pale*72;im.data[o+3]=255*Math.min(.86,.5+n*.4)}
  q.putImageData(im,0,0);x.imageSmoothingQuality='high';x.drawImage(m,0,0,W,H);
  const B=['#fff','#f4f6f7','#e6eaec','#fbfaf5'],NU=['#8a5a32','#a8713f','#6e4424','#b9844f'];
- for(let i=0;i<70000;i++){x.globalAlpha=.35+rnd()*.5;const b=rnd()<.6;x.fillStyle=(b?B:NU)[(rnd()*4)|0];const z=.8+rnd()*1.4;x.fillRect(rnd()*W,rnd()*H,z,b?z:z*.7)}
+ /* the felt's ribs show through: rows of short light and dark dashes, a millimetre or so apart */
+ {const n=256,[p,g]=mk(n,n),ri=g.createImageData(n,n),R1=seed(77);for(let j=0;j<n;j++)for(let k=0,v=0;k<n;k++){if(k%3==0)v=R1();const o=(j*n+k)*4,rib=j%4<2?1:-1,q=rib*.35+(v-.5)*1.5+(R1()-.5)*.5;ri.data[o]=ri.data[o+1]=ri.data[o+2]=q>0?255:0;if(q>0)ri.data[o+2]=226;ri.data[o+3]=Math.min(1,Math.abs(q))*(q>0?74:96)}g.putImageData(ri,0,0);const f=x.createPattern(p,'repeat');x.fillStyle=f;x.fillRect(0,0,W,H)}
+ for(let i=0;i<90000;i++){x.globalAlpha=.3+rnd()*.45;const b=rnd()<.6;x.fillStyle=(b?B:NU)[(rnd()*4)|0];const z=.7+rnd()*.9;x.fillRect(rnd()*W,rnd()*H,z,b?z:z*.7)}
  {const P=2*(W+H),ph=[rnd()*7,rnd()*7,rnd()*7],d=.011*s;for(let i=0;i<26000;i++){let t=rnd()*P;const u=t/P*6.283;if(rnd()>.6+.4*Math.sin(u*7+ph[2]))continue;const o=d+s*(.004*Math.sin(u*9+ph[0])+.003*Math.sin(u*23+ph[1])+(rnd()+rnd()-1)*.008);let X,Y;if(t<W){X=t;Y=o}else if((t-=W)<H){X=W-o;Y=t}else if((t-=H)<W){X=t;Y=H-o}else{X=o;Y=t-W}x.globalAlpha=.4+rnd()*.5;x.fillStyle=B[(rnd()*4)|0];const z=1+rnd()*1.6;x.fillRect(X,Y,z,z)}}
  /* soft daylight can't reach the corners: darker towards the wall and the foot of the board */
  x.globalAlpha=1;const shade=(a,b,c2,d2,x0,y0,x1,y1,k)=>{const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,`rgba(20,12,6,${k})`);g.addColorStop(1,'rgba(20,12,6,0)');x.fillStyle=g;x.fillRect(a,b,c2,d2)},e=.03*s,l=-X0*s,r=l+L*s,t=(Y1-WH)*s,b=(Y1+WH)*s;
@@ -725,9 +727,10 @@ function ceiling(){const n=512,[c,x]=mk(n,n);x.fillStyle='#b9bab6';x.fillRect(0,
 function blob(pow){const n=128,[c,x]=mk(n,n),im=x.createImageData(n,n);for(let j=0;j<n;j++)for(let i=0;i<n;i++){const d=Math.hypot((i+.5)/n*2-1,(j+.5)/n*2-1);im.data[(j*n+i)*4+3]=255*Math.pow(Math.max(0,1-d),pow)}x.putImageData(im,0,0);return c}
 function under(){const[c,x]=mk(512,192),im=x.createImageData(512,192),st=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};for(let j=0;j<192;j++)for(let i=0;i<512;i++){const X=Math.abs(i/511*2-1)*2.7,Y=Math.abs(j/191*2-1)*1.05;im.data[(j*512+i)*4+3]=190*st((2.6-X)/1.1)*st((1-Y)/.85)}x.putImageData(im,0,0);return c}
 /* the track a sliding puck sweeps in the sand: cleaner, darker wood with a thin pale line of piled-up grains along each side */
-function track(){const[c,x]=mk(64,4),im=x.createImageData(64,4);for(let j=0;j<4;j++)for(let i=0;i<64;i++){const u=Math.abs((i+.5)/32-1),o=(j*64+i)*4,e=Math.exp(-(((u-.87)/.06)**2)),k=u<.8?1:Math.max(0,1-(u-.8)/.08);const w=e>k*.5;im.data[o]=w?255:92;im.data[o+1]=w?246:52;im.data[o+2]=w?226:20;im.data[o+3]=w?e*120:k*52}x.putImageData(im,0,0);return c}
+function dust(){const n=256,[c,x]=mk(n,n),im=x.createImageData(n,n),A=noise(16,31),B=noise(64,37),C=noise(128,43);for(let j=0;j<n;j++)for(let i=0;i<n;i++){const o=(j*n+i)*4;im.data[o]=im.data[o+1]=im.data[o+2]=255*(A(i/16,j/16)*.35+B(i/4,j/4)*.4+C(i/2,j/2)*.25);im.data[o+3]=255}x.putImageData(im,0,0);return c}
+function track(){const[c,x]=mk(64,4),im=x.createImageData(64,4);for(let j=0;j<4;j++)for(let i=0;i<64;i++){const u=Math.abs((i+.5)/32-1),o=(j*64+i)*4,e=Math.exp(-(((u-.87)/.06)**2)),k=u<.8?1:Math.max(0,1-(u-.8)/.08);const w=e>k*.5;im.data[o]=w?255:120;im.data[o+1]=w?246:70;im.data[o+2]=w?226:26;im.data[o+3]=w?e*84:k*24}x.putImageData(im,0,0);return c}
 const SPATH='M38 -239A242 242 0 0 0 -138 197L101 59A29 29 0 0 0 70 10L-35 67C-70 86 -110 80 -145 50C-185 15 -205 -45 -185 -85C-172 -120 -135 -147 -92 -170Q-30 -205 38 -239Z';
-return{aniso:4,mk,tex,board,sand,bed,mahogany,felt,disc,floor,wall,ceiling,blob,under,track}})();
+return{aniso:4,mk,tex,board,sand,bed,mahogany,felt,disc,floor,wall,ceiling,blob,under,dust,track}})();
 /* The table, pucks and room as real 3D shapes, in metres. x runs along the board from the shooter's end, y is up from the
    playfield, z points to the shooter's right (so the simulator's y, to the left, is -z). Sizes marked "looks" are read off
    the owner's photos or chosen for the picture, not measured. */
@@ -760,9 +763,10 @@ const sun=new THREE.DirectionalLight('#fff1da',2.7);sun.position.set(L/2-.55,2.4
 scene.add(sun,sun.target);renderer.shadowMap.autoUpdate=false;
 
 /* ---- shader pieces ---- */
-const U={tRef:{value:null},refM:{value:new THREE.Matrix4()},tSand:{value:tex(TEXS.sand(),false,[1,1])},tBoard:{value:null}};
+const U={tRef:{value:null},refM:{value:new THREE.Matrix4()},tSand:{value:tex(TEXS.sand(),false,[1,1])},tBoard:{value:null},tNoise:{value:tex(TEXS.dust(),false,[1,1])}};
+U.tNoise.value.anisotropy=1;U.tSand.value.anisotropy=Math.min(3,TEXS.aniso);/* noise needs no costly sharpening at a slant */
 const v3=v=>`vec3(${[v.x,v.y,v.z].map(q=>q.toFixed(4))})`;
-const HEAD='varying vec3 vW;uniform sampler2D tRef,tSand,tBoard;uniform mat4 refM;\n',ENVLINE='vec4 envMapColor = textureCubeUV( envMap, reflectVec, roughness );';
+const HEAD='varying vec3 vW;uniform sampler2D tRef,tSand,tBoard,tNoise;uniform mat4 refM;\n',ENVLINE='vec4 envMapColor = textureCubeUV( envMap, reflectVec, roughness );';
 /* mirrored directions meet the real walls and ceiling of the room, not an endlessly far picture of them */
 const BOX=`vec3 r=reflectVec+vec3(1e-5);vec3 ta=(${v3(ROOM.b)}-vW)/r,tb=(${v3(ROOM.a)}-vW)/r,tm=max(ta,tb);float tt=max(0.,min(min(tm.x,tm.y),tm.z));vec4 envMapColor=textureCubeUV(envMap,normalize(vW+r*tt-${v3(ROOM.c)}),roughness);`;
 const patch=(m,{radiance=BOX,map=''})=>{m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
@@ -778,12 +782,18 @@ const TW=Math.min(8192,renderer.capabilities.maxTextureSize*2),bc=TEXS.board(TW)
 const SAND2=k=>`{vec3 g1=texture2D(tSand,vW.xz*8.).rgb,g2=texture2D(tSand,mat2(.83,.56,-.56,.83)*vW.xz*5.3+.37).rgb;
  float th=clamp(.55+.45*sin(vW.x*5.3+2.*sin(vW.z*11.))*sin(vW.x*2.1+vW.z*9.),0.,1.)*${k.toFixed(2)};
  diffuseColor.rgb*=1.+(g1.r-.5)*.16;
- diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.91,.86),clamp(max(g1.g,g2.g)*th*.62,0.,1.));
+ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.9,.83),clamp(max(g1.g,g2.g)*th*.46,0.,1.));
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.27,.13,.05),max(g1.b,g2.b*.6)*th*.5);
+ float dn=texture2D(tNoise,vW.xz*vec2(3.1,11.)).r;diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.06+vec3(.03,.032,.03),smoothstep(.5,.68,dn)*.9*th);
  roughnessFactor=min(1.,roughnessFactor+max(g1.g,g2.g)*th*.6+(g1.r-.5)*.08);}`;
 /* the lacquer mirrors the pucks, the ceiling lights and the walls: a second small picture, drawn from below the board every frame, blurred by the sand */
 const PLANAR=`vec4 q=refM*vec4(vW,1.);vec2 uv=q.xy/q.w;vec2 nz=texture2D(tSand,vW.xz*8.).rg-vec2(.5,.0);float ld=1.4+roughness*2.4;vec2 px=exp2(ld)*.55/vec2(textureSize(tRef,0));
- uv+=vec2(nz.r)*px*1.6;vec3 cc=(textureLod(tRef,uv+px*vec2(.9,.4),ld).rgb+textureLod(tRef,uv+px*vec2(-.4,.9),ld).rgb+textureLod(tRef,uv+px*vec2(-.9,-.4),ld).rgb+textureLod(tRef,uv+px*vec2(.4,-.9),ld).rgb)*.25;vec4 envMapColor=vec4(min(cc,vec3(6.)),1.);`;
+ uv+=vec2(nz.r)*px*1.6;vec3 cc=(textureLod(tRef,uv+px*vec2(.9,.4),ld).rgb+textureLod(tRef,uv+px*vec2(-.4,.9),ld).rgb+textureLod(tRef,uv+px*vec2(-.9,-.4),ld).rgb+textureLod(tRef,uv+px*vec2(.4,-.9),ld).rgb)*.25;
+ /* a lamp is a glow with soft sides on lacquer dulled by sand, and every grain and scratch breaks it up */
+ vec3 gl=min(textureLod(tRef,uv+px*2.,ld+2.6).rgb,vec3(12.));cc=min(cc,vec3(9.));float hot=smoothstep(.5,2.2,max(gl.g,cc.g));vec2 gx=dFdx(vW.xz),gy=dFdy(vW.xz);
+ if(hot>0.){gl=gl*.55+min(textureLod(tRef,uv-px*3.,ld+3.9).rgb,vec3(12.))*.45;const vec2 A=vec2(5.,13.),B=vec2(17.,41.),C=vec2(43.,83.);
+  float gr=mix(.38,1.18,smoothstep(.34,.6,textureGrad(tNoise,vW.xz*A,gx*A,gy*A).r*.3+textureGrad(tNoise,vW.xz*B+.37,gx*B,gy*B).r*.4+textureGrad(tNoise,vW.xz*C+.71,gx*C,gy*C).r*.3+nz.r*.12));
+  cc=mix(cc,(cc*.35+gl*1.5)*gr*vec3(.86,1.,1.2),hot);}vec4 envMapColor=vec4(cc,1.);`;
 /* flat four-cornered faces with picture corners */
 const quads=Q=>{const p=[],u=[],ix=[];Q.forEach(([P,T],i)=>{P.forEach(q=>p.push(...q));T.forEach(q=>u.push(...q));ix.push(i*4,i*4+1,i*4+2,i*4,i*4+2,i*4+3)});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));g.setIndex(ix);g.computeVertexNormals();return g};
 const board=new THREE.Group();scene.add(board);const e=.0022;
@@ -792,7 +802,7 @@ for(let i=0;i<N;i++){const w=bc.width/N,[c,x]=TEXS.mk(Math.min(2048,w),1024);x.i
  const m=add(quads([[[[xa,0,WH-e],[xb,0,WH-e],[xb,0,-WH+e],[xa,0,-WH+e]],[[ua,vb],[ub,vb],[ub,va],[ua,va]]]]),patch(std({map:tex(c),roughness:.24}),{radiance:PLANAR,map:SAND2(1)}),{to:board});m.receiveShadow=true}
 bc.width=bc.height=1;
 /* the board's own edges: solid maple with a small rounded corner, darker down in the gutter */
-{const[c,x]=TEXS.mk(1024,64);x.fillStyle='#e6c492';x.fillRect(0,0,1024,64);x.globalAlpha=.5;x.drawImage(APP.woodGrain(),0,40,1024,90,0,0,1024,64);x.globalAlpha=1;const g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,'rgba(60,34,12,0)');g.addColorStop(.6,'rgba(60,34,12,.1)');g.addColorStop(1,'rgba(50,24,10,.55)');x.fillStyle=g;x.fillRect(0,0,1024,64);
+{const[c,x]=TEXS.mk(1024,64);x.fillStyle='#e6c492';x.fillRect(0,0,1024,64);x.globalAlpha=.5;x.drawImage(APP.woodGrain(),0,40,1024,90,0,0,1024,64);x.globalAlpha=1;const g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,'rgba(110,56,18,.05)');g.addColorStop(.6,'rgba(104,50,18,.2)');g.addColorStop(1,'rgba(60,24,10,.6)');x.fillStyle=g;x.fillRect(0,0,1024,64);
  const Q=[],P=[[0,WH],[L,WH],[L,-WH],[0,-WH]],I=[[e,WH-e],[L-e,WH-e],[L-e,-WH+e],[e,-WH+e]];for(let i=0;i<4;i++){const j=(i+1)%4,A=P[i],B=P[j],a=I[i],b=I[j],l=Math.hypot(A[0]-B[0],A[1]-B[1]);Q.push([[[A[0],-DEP,A[1]],[B[0],-DEP,B[1]],[B[0],-e,B[1]],[A[0],-e,A[1]]],[[0,0],[l,0],[l,.96],[0,.96]]]);Q.push([[[A[0],-e,A[1]],[B[0],-e,B[1]],[b[0],0,b[1]],[a[0],0,a[1]]],[[0,.96],[l,.96],[l,1],[0,1]]])}
  const m=add(quads(Q),patch(std({map:tex(c,true,[1,1]),roughness:.38}),{}),{to:board});m.material.map.wrapT=THREE.ClampToEdgeWrapping;m.receiveShadow=true}
 
@@ -849,7 +859,7 @@ const LIT='.92',STEEL=BOX+`
   low=mix(low,texture2D(tBoard,vec2(h.x/${L.toFixed(3)},.5-h.z/${(2*WH).toFixed(3)})).rgb*${LIT},in1);
   low=mix(vec3(dot(low,vec3(.3,.55,.15))),low,.36);low*=low*.75+.42;low*=mix(.22,1.,smoothstep(0.,.03,t));envMapColor.rgb=mix(envMapColor.rgb,low,smoothstep(.0,.05,-r.y));}`;
 const steelM=patch(std({color:'#f1f2f4',metalness:1,roughness:.07}),{radiance:STEEL}),discM=patch(std({map:tex(TEXS.disc()),metalness:1,roughness:.3}),{}),dotM=std({color:'#fff',roughness:.4});
-const capM=c=>patch(std({color:c,roughness:.13}),{}),CAPS={r:capM('#b00d18'),b:capM('#1230a4')},capOf=c=>CAPS[c]||(CAPS[c]=capM(c));
+const capM=c=>patch(std({color:c,roughness:.09}),{}),CAPS={r:capM('#a30a16'),b:capM('#0c2d9c')},capOf=c=>CAPS[c]||(CAPS[c]=capM(c));
 const steelG=(()=>{const P=[[0,.02],[.84,.02]];for(let i=0;i<=7;i++){const a=i/7*Math.PI/2;P.push([.86+.14*Math.sin(a),.16-.14*Math.cos(a)])}for(let i=1;i<=6;i++){const t=i/6;P.push([1+.016*Math.sin(t*Math.PI),.16+t*.43])}for(let i=1;i<=5;i++){const a=i/5*Math.PI/2;P.push([.94+.06*Math.cos(a),.6+.06*Math.sin(a)])}P.push([.9,.655],[.34,.655]);return new THREE.LatheGeometry(P.map(q=>new THREE.Vector2(...q)),72)})();
 const bump=(r,a)=>{let m=a/LOBE;m-=Math.round(m);const t=(.5-Math.abs(m))*LOBE*r,e=Math.min(t*1.1,r-.42,.83-.11*Math.abs(m)*2-r),k=Math.max(0,Math.min(1,e/.06));return-.085*k*k*(3-2*k)+(e>.06?.16*(e-.06):0)};
 const capG=(()=>{const A=240,p=[],nr=[],ix=[],J=[],E=.88,V0=Math.cbrt(1-E**3);
@@ -858,7 +868,7 @@ const capG=(()=>{const A=240,p=[],nr=[],ix=[],J=[],E=.88,V0=Math.cbrt(1-E**3);
  const B=J.length-1,h=.006,hgt=(x,z)=>{const r=Math.hypot(x,z),u=Math.min(1,Math.abs((r-CR)/CA)),v=Math.cbrt(1-u**3),f=Math.max(0,Math.min(1,(v-.7)/.2));return f*f*(3-2*f)*bump(r,Math.atan2(-z,x))};
  for(let i=0;i<A;i++)for(const[u,v]of J){const a=i/A*2*Math.PI,r=CR+CA*u,c=Math.cos(a),s=-Math.sin(a),x=c*r,z=s*r;p.push(x,PB+CB*v+hgt(x,z),z);
   /* the smooth ring's slope, tipped by the petals, so the shine runs cleanly over them */
-  const n=new V3(c*u*Math.abs(u)/CA,v*v/CB,s*u*Math.abs(u)/CA).normalize(),k=n.y;n.x-=(hgt(x+h,z)-hgt(x-h,z))/(2*h)*k;n.z-=(hgt(x,z+h)-hgt(x,z-h))/(2*h)*k;nr.push(...n.normalize().toArray())}
+  const n=new V3(c*u*Math.abs(u)/CA,v*v/CB,s*u*Math.abs(u)/CA).normalize(),k=n.y;n.x-=(hgt(x+h,z)-hgt(x-h,z))/(2*h)*k*1.7;n.z-=(hgt(x,z+h)-hgt(x,z-h))/(2*h)*k*1.7;nr.push(...n.normalize().toArray())}
  for(let i=0;i<A;i++)for(let j=0;j<B;j++){const a=i*(B+1)+j,b=((i+1)%A)*(B+1)+j;ix.push(a,a+1,b,b,a+1,b+1)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nr,3));g.setIndex(ix);return g})();
 const discG=new THREE.CircleGeometry(.39,40).rotateX(-Math.PI/2),dotG=new THREE.SphereGeometry(.07,14,8).scale(1,.35,1),proxG=new THREE.CylinderGeometry(.9,.97,.8,28).translate(0,.42,0),blobG=new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2),blobM=new THREE.MeshBasicMaterial({map:tex(TEXS.blob(1.35),false),transparent:true,opacity:.62,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
