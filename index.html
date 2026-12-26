@@ -252,7 +252,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 #gTop{position:fixed;inset:0;z-index:31;pointer-events:none;padding:calc(10px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;align-items:flex-start}
 #gBack,#gSet{pointer-events:auto;position:absolute;left:12px;width:46px;height:46px;padding:0;border-radius:50%;border:0;background:#0009;color:#fff;font-size:22px;line-height:1}#gSet{left:auto;right:12px}:is(#gBack,#gSet):hover{background:#000c}@media(max-width:385px){#gTop #score:not([hidden]){gap:5px}#gTop .sc{padding:2px 8px!important;gap:5px!important;font-size:14px!important}}
 #gTop #score:not([hidden]){display:flex!important;gap:8px}#gTop .sc{display:flex;align-items:center;gap:7px;min-height:46px;padding:2px 14px;border-radius:23px;border:2px solid transparent;color:#fff;font-size:15px}#gTop .sc b{font:600 26px/1 Oswald,sans-serif;flex:none}#gTop .sc i{display:block;font:400 11px/1 "Source Sans 3",sans-serif;letter-spacing:2px;margin-top:3px}#gTop .sc span{line-height:1.15}#gTop .sc.r{background:#a81f2d}#gTop .sc.b{background:#2347a8}#gTop .sc.g0{background:#000a}#gTop .sc.on{border-color:#fff}
-#gTop #scT{position:absolute;left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));margin:0 auto;width:fit-content;max-width:min(92%,560px);padding:9px 16px;border-radius:14px;background:#000a;color:#fff;font-size:17px;line-height:1.35;text-align:center}#gTop #scT:empty{display:none}#gTop #scN:not([hidden]){pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));min-width:200px;min-height:52px;font-size:19px}#gTop #score:has(#scN:not([hidden])) #scT{bottom:calc(84px + env(safe-area-inset-bottom))}
+#gTop #scT{position:absolute;left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));margin:0 auto;width:fit-content;max-width:min(92%,560px);padding:9px 16px;border-radius:14px;background:#000a;color:#fff;font-size:17px;line-height:1.35;text-align:center}#gTop #scT:empty{display:none}#gTop #scT b{display:block;font:600 28px/1.25 Oswald,sans-serif}#gTop #scN:not([hidden]){pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));min-width:200px;min-height:52px;font-size:19px}#gTop #score:has(#scN:not([hidden])) #scT{bottom:calc(84px + env(safe-area-inset-bottom))}
 .gsp{pointer-events:auto;position:absolute;bottom:calc(104px + env(safe-area-inset-bottom));width:60px;height:60px;padding:0;border-radius:50%;border:2px solid transparent;background:#000a;color:#fff;font-size:26px;line-height:1;touch-action:manipulation}.gsp:hover{background:#000c}#gSpL{left:max(12px,calc(50% - 330px))}#gSpR{right:max(12px,calc(50% - 330px))}.gsp small{display:block;font:600 12px/1 "Source Sans 3",sans-serif;margin-top:3px}.gsp.on{background:#a81f2a;border-color:#fff}
 @media(orientation:landscape){#gTop{justify-content:flex-start;padding-left:70px}}@media(orientation:landscape) and (max-height:520px){#gTop #scT{right:auto;max-width:28%;text-align:left}.gsp{bottom:calc(50% - 40px)}}/* clear of the far end of the table */
 #gHome h2{color:#fff;margin:4px 0 14px}.gcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gc{background:#00000030;border:1px solid #ffffff24;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start}.gc h3{margin:0 0 4px;font-size:22px;color:#fff}.gc p{margin:0 0 12px;font-size:16px;line-height:1.35;color:#e3cfb2}.gc .gb{color:var(--maple);font-weight:600;margin:10px 0 0;font-size:15px}button.gc{text-align:left;font:inherit;color:inherit;cursor:pointer}button.gc:hover{background:#00000055;border-color:#ffffff55}button.gc h3::after{content:' ›';color:var(--maple)}button.gc p{margin:0}button.gc .gb{margin-top:4px}.gc .seg{margin-bottom:12px;gap:6px}.gc>.ghh{width:100%;margin:0 0 8px}.gc>.ghh h3{margin:0}.gc .seg.sm{margin:0;width:auto!important;gap:4px}.gc .seg.sm button{min-height:36px;padding:3px 10px;font-size:14px;flex:none}.gc .seg button{padding:6px 12px;min-height:42px}.gc>.primary{width:100%;margin-top:auto}
@@ -627,7 +627,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="180" data-d="2026-12-26">Build 180 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="182" data-d="2026-12-26">Build 182 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -1614,7 +1614,7 @@ function roundEnd(){
  else{const ps=BOARD.filter(b=>b.c==w&&inPlay(b.x)&&b.x>far(other(w))).map(b=>pts(b.x)),n=ps.reduce((a,b)=>a+b,0);got[w]=n;
   GM.sc[w]+=n;GM.last=w;GM.msg=`Round ${GM.round}: ${PNAME[w]} scores ${n}${ps.length>1?` (${ps.join(' + ')})`:''}, with ${ps.length} puck${ps.length>1?'s':''} beyond ${PNAME[other(w)]}'s best.`;if(GM.g)GM.msg=`${gName(w)} ${gName(w)=='You'?'score':'scores'} ${n}${ps.length>1?` (${ps.join(' + ')})`:''}.`}
  if(GM.rounds)GM.rounds.push({n:GM.round,first:GM.first,got,sc:{...GM.sc}});
- if(GM.sc.r>=(GM.to||15)||GM.sc.b>=(GM.to||15)){GM.over=true;const v=GM.sc.r>GM.sc.b?'r':'b';GM.msg+=GM.g?` ${gName(v)} ${gName(v)=='You'?'win':'wins'} ${GM.sc[v]} to ${GM.sc[other(v)]} after ${GM.round} rounds.`:` ${PNAME[v]} wins ${GM.sc[v]} to ${GM.sc[other(v)]}.`}
+ if(GM.sc.r>=(GM.to||15)||GM.sc.b>=(GM.to||15)){GM.over=true;const v=GM.sc.r>GM.sc.b?'r':'b';if(GM.g)GM.head=`${gName(v)} ${gName(v)=='You'?'win':'wins'} ${GM.sc[v]} to ${GM.sc[other(v)]}`;else GM.msg+=` ${PNAME[v]} wins ${GM.sc[v]} to ${GM.sc[other(v)]}.`;}
 }
 function nextRound(){
  /* whoever scored throws first; with no score, the other player starts */
@@ -2335,7 +2335,7 @@ function sideUI(){if(!sideOK)return;if(inG){sideOn=null;$('gTop').append($('scor
 function scUI(){if(inG)gSpUI();$('score').hidden=!GM.on;['r','b'].forEach(c=>document.querySelector('.sc.'+c).classList.toggle('g0',!!GM.k&&(c=='r'?GM.k=='clear':GM.k!='clear')));if(!GM.on)return;if(GM.k){gScore();return}const live=!GM.roundOver&&!GM.over;
  [['r','scR'],['b','scB']].forEach(([c,id])=>{$(id).textContent=GM.sc[c];$(id+'l').textContent=live?`${PNAME[c]} · ${GM.left[c]} left`:PNAME[c];$(id).parentElement.classList.toggle('on',live&&GM.turn==c)});
  $('scT').textContent=GM.over?`${PNAME[GM.sc.r>GM.sc.b?'r':'b']} wins the match`:GM.roundOver?`Round ${GM.round} is over`:`${PNAME[GM.turn]}${isCpu(GM.turn)?' (computer)':''} to throw · round ${GM.round}, to ${GM.to||15}`;
- if(inG){$('scT').textContent=gLine();[['r','scRl'],['b','scBl']].forEach(([c,id])=>{const n=GM.left[c];$(id).innerHTML=`${gName(c)}${live?`<i aria-label="${n} left">${'●'.repeat(n)}${'○'.repeat(4-n)}</i>`:''}`})}$('scN').hidden=live;$('scN').textContent=GM.over?'New game':'Next round'}
+ if(inG){gSay(gLine());[['r','scRl'],['b','scBl']].forEach(([c,id])=>{const n=GM.left[c];$(id).innerHTML=`${gName(c)}${live?`<i aria-label="${n} left">${'●'.repeat(n)}${'○'.repeat(4-n)}</i>`:''}`})}$('scN').hidden=live;$('scN').textContent=GM.over?'New game':'Next round'}
 $('scN').onclick=()=>{if(GM.k){gAgain();return}$('gmNext').click();if(inG){gP={x:X0(),y:0};gPlay()}};
 function setZoom(on){zoomOn=on;$('zoomWrap').hidden=!on;$('zoomSeg').setAttribute('aria-pressed',on)}
 $('zoomSeg').onclick=()=>{setZoom(!zoomOn);drawT()};
@@ -3982,11 +3982,16 @@ const gName=c=>!GM.cpu?PNAME[c]:c=='r'?'You':'Computer';
 const gV=()=>(+$('v').value).toFixed(2);
 let gSpT=0;/* that throw's spin, which the buttons keep for the next one */
 function gTip(r){if(!inG||r.hit0||r.end=='gutter'||r.end=='stop'&&inPlay(r.x))return'';const s=shot,w=$('spin').value;shot=Math.sign(gSpT);if(gSpT)$('spin').value=Math.abs(gSpT)*GSTEP;const a=aimSolve(L-Z/2,0);shot=s;$('spin').value=w;return a.ok?`${a.v.toFixed(2)} m/s reaches the 3 zone`:''}
+/* the end of a match: how often you reached the 3 zone, and whether your misses were mostly long or mostly short */
+function gSum(){const l=(GM.log||[]).filter(e=>e.who=='r');if(!GM.cpu||!l.length)return'';const n=f=>l.filter(f).length,far=n(e=>e.tip&&e.short=='off the end'),near=n(e=>e.tip&&e.short!='off the end');
+ return` ${n(e=>/^(3 zone|a hanger)/.test(e.short))} of your ${l.length} throws stopped in the 3 zone.${far+near<2||Math.abs(far-near)<2?'':far>near?` ${far} went off the end: a little softer next time.`:` ${near} fell short: a little harder next time.`}`}
+/* the line of text, under a headline when a game is over */
+const gSay=t=>{$('scT').textContent=t;if(GM.over&&GM.head){const b=document.createElement('b');b.textContent=GM.head;$('scT').prepend(b,' ')}};
 /* what the computer was trying, in the words Learn uses */
 const GSH={lag:'a lag',hang:'a hanger',take:'a takeout',bump:'a bump',guard:'a guard'};
 const gDid=l=>l.who=='b'&&GM.cpu?GSH[l.sh]&&!(l.sh=='hang'&&l.short=='a hanger')?`Computer tried ${GSH[l.sh]}: ${l.sh=='take'?l.knocked?'hit, ':'missed, ':''}${l.short}`:`Computer: ${l.short}`:`${GM.cpu?'You':PNAME[l.who]}: ${l.short}${l.v?` at ${l.v} m/s`:''}`;
 /* the line of text in a match: the last throw, then whose turn it is, with what to change if their last one left the board */
-function gLine(){if(GM.over)return GM.msg||'';if(GM.roundOver)return GM.msg;const l=(GM.log||[]).filter(e=>e.rd==GM.round).pop(),cpu=isCpu(GM.turn),m=(GM.log||[]).filter(e=>e.rd==GM.round&&e.who==GM.turn).pop(),tip=m&&m.tip?`: ${m.tip}`:'';
+function gLine(){if(GM.over)return (GM.msg||'')+gSum();if(GM.roundOver)return GM.msg;const l=(GM.log||[]).filter(e=>e.rd==GM.round).pop(),cpu=isCpu(GM.turn),m=(GM.log||[]).filter(e=>e.rd==GM.round&&e.who==GM.turn).pop(),tip=m&&m.tip?`: ${m.tip}`:'';
  return`${l&&l.short?gDid(l)+'. ':''}${cpu?'The computer is thinking…':GM.cpu?l?`Your throw${tip}.`:'Flick your puck up the table.':`${PNAME[GM.turn]} to throw${tip}.`}`}
 /* after a throw in one of the solo games */
 function gAfter(run){const r=run.res,stop=r.end=='stop',mine=stop&&inPlay(r.x);run.kept=true;
@@ -3994,12 +3999,12 @@ function gAfter(run){const r=run.res,stop=r.end=='stop',mine=stop&&inPlay(r.x);r
  const blue=BOARD.filter(b=>b.c=='b').length,nb=r.others.map((o,i)=>o.end=='stop'&&inPlay(o.x)?{x:o.x,y:o.y,c:BOARD[i].c}:null).filter(Boolean);if(mine)nb.push({x:r.x,y:r.y,c:'r'});
  BOARD=nb;GM.left.r--;GM.busy=false;const end=GM.left.r==0,tip=gTip(r)&&` ${gTip(r)}.`;
  if(GM.k=='eight'){const s=nb.reduce((a,b)=>a+pts(b.x),0),d=s-GM.sc.r;GM.sc.r=s;GM.msg=mine||stop&&d?`${d>=0?'+'+d:'−'+-d} point${Math.abs(d)==1?'':'s'}.`:stop?`Short of halfway at ${gV()} m/s, so it is removed.${tip}`:r.end=='off'?`Off the end at ${gV()} m/s.${tip}`:'In the gutter.';
-  if(end){const best=GS.eight.best;GM.roundOver=GM.over=true;GS.eight={best:Math.max(best??0,s),n:GS.eight.n+1};GM.msg=`${s} points. ${best==null?'Your first score.':s>best?`A new best, up from ${best}!`:`Your best is ${best}.`}`}}
+  if(end){const best=GS.eight.best;GM.roundOver=GM.over=true;GS.eight={best:Math.max(best??0,s),n:GS.eight.n+1};GM.head=`${s} points`;GM.msg=best==null?'Your first score.':s>best?`A new best, up from ${best}!`:`Your best is ${best}.`}}
  else if(GM.k=='day'){const s=gDayS(),n=gSign(s),was=GS.day;GM.msg=`${gWhere(r)} at ${gV()} m/s. ${s>0?`You lead by ${s}.`:s<0?`Blue leads by ${-s}.`:'Nobody leads.'}`;
   if(end){GM.roundOver=GM.over=true;const k=GM.day||dayKey(),same=was.d==k,y=new Date(k+'T12:00');y.setDate(y.getDate()-1);const yk=[y.getFullYear(),y.getMonth()+1,y.getDate()].map(v=>String(v).padStart(2,'0')).join('-');
-   GS.day={d:k,best:same?Math.max(was.best,s):s,run:same?was.run:was.d==yk?was.run+1:1};GM.msg=`${n} on today's board. ${same?s>was.best?'Your best today!':`Your best today is ${gSign(GS.day.best)}.`:GS.day.run>1?`${GS.day.run} days in a row.`:''}`}}
+   GS.day={d:k,best:same?Math.max(was.best,s):s,run:same?was.run:was.d==yk?was.run+1:1};GM.head=`${n} on today's board`;GM.msg=`${same?s>was.best?'Your best today!':`Your best today is ${gSign(GS.day.best)}.`:GS.day.run>1?`${GS.day.run} days in a row.`:''}`}}
  else{const left=nb.filter(b=>b.c=='b').length,used=GM.n-GM.left.r,l=GLV[GM.lv],out=blue-left;
-  if(!left){GM.won=used<=l.p?3:used==l.p+1?2:1;GM.roundOver=GM.over=true;GS.stars[GM.lv]=Math.max(GS.stars[GM.lv],GM.won);GM.msg=`Cleared in ${used} throw${used>1?'s':''}: ${gStars(GM.won)}${GM.lv==GLV.length-1?' That was the last level.':''}`}
+  if(!left){GM.won=used<=l.p?3:used==l.p+1?2:1;GM.roundOver=GM.over=true;GS.stars[GM.lv]=Math.max(GS.stars[GM.lv],GM.won);GM.head=gStars(GM.won);GM.msg=`Cleared in ${used} throw${used>1?'s':''}.${GM.won<3?` Three stars takes ${l.p}.`:''}${GM.lv==GLV.length-1?' That was the last level.':''}`}
   else if(end){GM.roundOver=GM.over=true;GM.msg=`Out of throws with ${left} blue puck${left>1?'s':''} left.`}
   else GM.msg=out?`${out>1?out+' pucks':'One'} off, ${left} to go.`:r.hit0?'You hit, but nothing went off.':stop&&r.x<Math.min(...nb.filter(b=>b.c=='b').map(b=>b.x))?`Too short at ${gV()} m/s${mine?', but your puck stays':''}.`:'Missed.'}
  bdChanged(false);gameUI();gCam('far');drawT();save()}
@@ -4007,7 +4012,7 @@ function gAfter(run){const r=run.res,stop=r.end=='stop',mine=stop&&inPlay(r.x);r
 function gMark(run){const r=run.res,t=GM.tg,stop=r.end=='stop',d=stop?Math.hypot(r.x-t.x,r.y-t.y):9,hit=d<=t.r;BOARD=stop&&r.x>0?[{x:r.x,y:r.y,c:'r'}]:[];
  if(hit){GM.sc.r++;GM.msg=`Hit, ${(d*IN).toFixed(0)} cm from the middle.`}
  else{GM.left.r--;const dx=r.x-t.x,dy=r.y-t.y,run0=t.x-X0();GM.msg=r.end=='gutter'?'In the gutter.':r.end=='off'?'Off the end: too hard.':Math.abs(dx)>Math.abs(dy)?`${(Math.abs(dx)*IN).toFixed(0)} cm too ${dx>0?'long':'short'}: about ${(Math.abs(Math.sqrt((r.x-X0())/run0)-1)*100).toFixed(1)}% too ${dx>0?'fast':'slow'}.`:`${(Math.abs(dy)*IN).toFixed(0)} cm too far ${dy>0?'left':'right'}.`}
- if(GM.left.r==0){const s=GM.sc.r,best=GS.mark.best;GM.busy=false;GM.roundOver=GM.over=true;GS.mark={best:Math.max(best??0,s),n:GS.mark.n+1};GM.msg+=` ${s} hit${s==1?'':'s'} in all. ${best==null?'Your first score.':s>best?`A new best, up from ${best}!`:`Your best is ${best}.`}`}
+ if(GM.left.r==0){const s=GM.sc.r,best=GS.mark.best;GM.busy=false;GM.roundOver=GM.over=true;GS.mark={best:Math.max(best??0,s),n:GS.mark.n+1};GM.head=`${s} hit${s==1?'':'s'}`;GM.msg+=` ${best==null?'Your first score.':s>best?`A new best, up from ${best}!`:`Your best is ${best}.`}`}
  else{const f=()=>{GM.busy=false;if(hit)GM.tg=gSpot(GM.sc.r);gameUI();drawT();save()};if(reduce)GM.busy=false,hit&&(GM.tg=gSpot(GM.sc.r));else gPend={f,t:setTimeout(gFlush,1100)}}
  bdChanged(false);gameUI();gCam('far');drawT();save()}
 const gDayS=()=>adScore(BOARD.map(b=>({...b,end:'stop'})),'r');
@@ -4015,7 +4020,7 @@ function gMatchOver(){if(GCP[GM.g])GS.match[GM.g][GM.sc.r>GM.sc.b?0:1]++}
 /* the two score boxes, the line under them and the button at the end */
 function gScore(){const k=GM.k,n=GM.left.r,blue=BOARD.filter(b=>b.c=='b').length,set=(a,al,b,bl)=>{$('scR').textContent=a;$('scRl').textContent=al;$('scB').textContent=b;$('scBl').textContent=bl};
  k=='clear'?set(n,n==1?'throw left':'throws left',blue,'to clear'):k=='day'?set(gSign(gDayS()),gDayS()<0?'Blue leads':'points',n,n==1?'throw left':'throws left'):k=='eight'?set(GM.sc.r,'points',n,n==1?'puck left':'pucks left'):set(GM.sc.r,GM.sc.r==1?'hit':'hits',n,n==1?'miss left':'misses left');
- document.querySelectorAll('.sc').forEach(e=>e.classList.remove('on'));$('scT').textContent=GM.msg;$('scN').hidden=!GM.over;$('scN').textContent=k=='clear'&&GM.won?GM.lv<GLV.length-1?`Level ${GM.lv+2}`:'Once more':k=='clear'?'Try again':'Play again'}
+ document.querySelectorAll('.sc').forEach(e=>e.classList.remove('on'));gSay(GM.msg);$('scN').hidden=!GM.over;$('scN').textContent=k=='clear'&&GM.won?GM.lv<GLV.length-1?`Level ${GM.lv+2}`:'Once more':k=='clear'?'Try again':'Play again'}
 gLoad();
 const PAGEK='sb-page';let PAGE='play',accOn=false;
 function pageShow(p,top=false){const P=[...document.querySelectorAll('[data-page]')];if(p!='game'&&!P.some(e=>e.dataset.page==p))p='play';const ch=p!=PAGE;PAGE=p;
