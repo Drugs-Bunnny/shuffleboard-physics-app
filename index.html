@@ -629,7 +629,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="212" data-d="2026-12-26">Build 212 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="214" data-d="2026-12-26">Build 214 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -4039,10 +4039,12 @@ function gSum(){const l=(GM.log||[]).filter(e=>e.who=='r');if(!GM.cpu||!l.length
 /* the line of text, under a headline when a game is over */
 /* once a round is over, a tap on the table shows its last throw again, in slow motion from just before the first hit, or over the last stretch if there was none: the board goes back to how it was before that throw and the camera drops in behind the puck. Another tap ends it */
 let gRe=null;const gCanRe=()=>inG&&!gMenu&&GM.on&&GM.roundOver&&!gPend&&!reduce&&VIEW=='3d'&&!!W3&&runs.length==1&&!!runs[0].B0;
-function gReStop(){if(!gRe)return;const q=gRe;gRe=null;cancelAnimationFrame(raf);sndStop();BOARD=q.B;runs[0].kept=true;T=q.T;/* the lines on the board were drawn with the board of that throw, and stay */if(inG&&!gMenu){gCam('far');drawT()}}
-function gReplay(){if(gRe){gReStop();return}if(!gCanRe())return;const run=runs[0],q=gRe={B:BOARD,run,T};if(!GS.rep){GS.rep=true;gSay(GM.k?GM.msg:gLine())}
+function gReStop(){if(!gRe)return;const q=gRe;gRe=null;cancelAnimationFrame(raf);sndStop();BOARD=q.B;runs[0].kept=true;T=q.T;/* the lines on the board were drawn with the board of that throw, and stay */if(inG&&!gMenu){gSay(GM.k?GM.msg:gLine());gCam('far');drawT()}}
+/* what the first hit did, for the line of text while it is shown again: how fast and how full it was, and how the two pucks shared the speed */
+function gHitTxt(run){const h=run.res.hit0,b=h&&run.B0[h.j-1];if(!b)return'';const me=run.c==PCOL.b?'b':'r',n={r:'red',b:'blue'},c=Math.round(h.cut);return`${c<5?'A full hit':c<15?'A nearly full hit':c<45?`A hit ${c}° off centre`:`A thin hit, ${c}° off centre`} at ${h.vA.toFixed(2)} m/s. ${b.c==me?'The puck it hits':`The ${n[b.c]} puck`} leaves at ${h.vT.toFixed(2)} m/s, ${b.c==me?'and it':`the ${n[me]} one`} keeps ${h.vS.toFixed(2)}.`}
+function gReplay(){if(gRe){gReStop();return}if(!gCanRe())return;const run=runs[0],q=gRe={B:BOARD,run,T};if(!GS.rep){GS.rep=true;gSay(GM.k?GM.msg:gLine())}const ht=gHitTxt(run);
  const again={...run,kept:false},R0=run.res,end=R0.tEnd??R0.t,sl=R0.hits&&R0.hits.length?R0.hits[0].t-.25:end-1;BOARD=run.B0;runs=[again];T=0;last=performance.now();cancelAnimationFrame(raf);sndStop();if(sndOn)ac();
- const step=now=>{if(gRe!=q)return;const pT=T;T=Math.min(end,T+Math.max(0,Math.min(.05,(now-last)/1000))*(T<sl?1:.35));last=now;(R0.hits||[]).forEach(h=>{if(h.t>pT&&h.t<=T){if(sndOn)clack(h.vn);gBuzz(h.vn)}});if(sndOn)sndFrame(runs,T);ANIM=T<end;drawT();ANIM=false;if(T<end)raf=requestAnimationFrame(step);else{sndStop();gReStop()}};raf=requestAnimationFrame(step)}
+ const step=now=>{if(gRe!=q)return;const pT=T;T=Math.min(end,T+Math.max(0,Math.min(.05,(now-last)/1000))*(T<sl?1:.35));last=now;(R0.hits||[]).forEach(h=>{if(h.t>pT&&h.t<=T){if(sndOn)clack(h.vn);gBuzz(h.vn);if(ht&&h.t==R0.hit0.t)$('scT').textContent=ht}});if(sndOn)sndFrame(runs,T);ANIM=T<end;drawT();ANIM=false;if(T<end)raf=requestAnimationFrame(step);else{sndStop();gReStop()}};raf=requestAnimationFrame(step)}
 const gSay=t=>{$('scT').textContent=(g3No?t.replace(GPK,''):t)+(!GS.rep&&gCanRe()?' Tap the table to see the last throw again.':'');/* only 3D has that look */if(GM.over&&GM.head){const b=document.createElement('b');b.textContent=GM.head;$('scT').prepend(b,' ')}};
 /* what the computer was trying, in the words Learn uses */
 const GSH={lag:'a lag',hang:'a hanger',take:'a takeout',bump:'a bump',guard:'a guard'};
