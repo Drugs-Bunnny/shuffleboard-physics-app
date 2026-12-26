@@ -627,7 +627,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="184" data-d="2026-12-26">Build 184 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="186" data-d="2026-12-26">Build 186 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -3998,10 +3998,14 @@ const gDid=l=>l.who=='b'&&GM.cpu?GSH[l.sh]&&!(l.sh=='hang'&&l.short=='a hanger')
 /* the line of text in a match: the last throw, then whose turn it is, with what to change if their last one left the board */
 function gLine(){if(GM.over)return (GM.msg||'')+gSum();if(GM.roundOver)return GM.msg;const l=(GM.log||[]).filter(e=>e.rd==GM.round).pop(),cpu=isCpu(GM.turn),m=(GM.log||[]).filter(e=>e.rd==GM.round&&e.who==GM.turn).pop(),tip=m&&m.tip?`: ${m.tip}`:'';
  return`${l&&l.short?gDid(l)+'. ':''}${cpu?'The computer is thinking…':GM.cpu?l?`Your throw${tip}.`:'Flick your puck up the table.':`${PNAME[GM.turn]} to throw${tip}.`}`}
+/* why a hit moved a blue puck without knocking it off: too far off centre, or too soft. The speed is for a straight, full hit with no spin, found by halving */
+function gWhyHit(r,B){const h=r.hit0,b=h&&B[h.j-1];if(!b||b.c!='b')return'';if(h.cut>30)return`A glancing hit, ${Math.round(h.cut)}° off centre. Aim nearer the middle of the puck.`;
+ const y0=flY(b.y),run=b.x-2*R-X0(),off=v=>{const q=sim({...params(0),others:[b],lump:null,y0,v0:v,push:(b.y-y0)*v/run}).others[0];return q.end!='stop'||!inPlay(q.x)};let lo=.8,hi=2.6;if(!off(hi))return'';for(let i=0;i<9;i++){const m=(lo+hi)/2;off(m)?hi=m:lo=m}
+ return+gV()<hi-.02?`You hit at ${gV()} m/s. Knocking that one off takes ${(Math.ceil(hi*20)/20).toFixed(2)}.`:''}
 /* after a throw in one of the solo games */
 function gAfter(run){const r=run.res,stop=r.end=='stop',mine=stop&&inPlay(r.x);run.kept=true;
  if(GM.k=='mark'){gMark(run);return}
- const blue=BOARD.filter(b=>b.c=='b').length,nb=r.others.map((o,i)=>o.end=='stop'&&inPlay(o.x)?{x:o.x,y:o.y,c:BOARD[i].c}:null).filter(Boolean);if(mine)nb.push({x:r.x,y:r.y,c:'r'});
+ const blue=BOARD.filter(b=>b.c=='b').length,B0=BOARD,nb=r.others.map((o,i)=>o.end=='stop'&&inPlay(o.x)?{x:o.x,y:o.y,c:BOARD[i].c}:null).filter(Boolean);if(mine)nb.push({x:r.x,y:r.y,c:'r'});
  BOARD=nb;GM.left.r--;GM.busy=false;const end=GM.left.r==0,tip=gTip(r)&&` ${gTip(r)}.`;
  if(GM.k=='eight'){const s=nb.reduce((a,b)=>a+pts(b.x),0),d=s-GM.sc.r;GM.sc.r=s;GM.msg=mine||stop&&d?`${d>=0?'+'+d:'−'+-d} point${Math.abs(d)==1?'':'s'}.`:stop?`Short of halfway at ${gV()} m/s, so it is removed.${tip}`:r.end=='off'?`Off the end at ${gV()} m/s.${tip}`:'In the gutter.';
   if(end){const best=GS.eight.best;GM.roundOver=GM.over=true;GS.eight={best:Math.max(best??0,s),n:GS.eight.n+1};GM.head=`${s} points`;GM.msg=best==null?'Your first score.':s>best?`A new best, up from ${best}!`:`Your best is ${best}.`}}
@@ -4010,8 +4014,8 @@ function gAfter(run){const r=run.res,stop=r.end=='stop',mine=stop&&inPlay(r.x);r
    GS.day={d:k,best:same?Math.max(was.best,s):s,run:same?was.run:was.d==yk?was.run+1:1};GM.head=`${n} on today's board`;GM.msg=`${same?s>was.best?'Your best today!':`Your best today is ${gSign(GS.day.best)}.`:GS.day.run>1?`${GS.day.run} days in a row.`:''}`}}
  else{const left=nb.filter(b=>b.c=='b').length,used=GM.n-GM.left.r,l=GLV[GM.lv],out=blue-left;
   if(!left){GM.won=used<=l.p?3:used==l.p+1?2:1;GM.roundOver=GM.over=true;GS.stars[GM.lv]=Math.max(GS.stars[GM.lv],GM.won);GM.head=gStars(GM.won);GM.msg=`Cleared in ${used} throw${used>1?'s':''}.${GM.won<3?` Three stars takes ${l.p}.`:''}${GM.lv==GLV.length-1?' That was the last level.':''}`}
-  else if(end){GM.roundOver=GM.over=true;GM.msg=`Out of throws with ${left} blue puck${left>1?'s':''} left.`}
-  else GM.msg=out?`${out>1?out+' pucks':'One'} off, ${left} to go.`:r.hit0?'You hit, but nothing went off.':stop&&r.x<Math.min(...nb.filter(b=>b.c=='b').map(b=>b.x))?`Too short at ${gV()} m/s${mine?', but your puck stays':''}.`:'Missed.'}
+  else if(end){GM.roundOver=GM.over=true;GM.msg=`Out of throws with ${left} blue puck${left>1?'s':''} left.${!out&&r.hit0?' '+gWhyHit(r,B0):''}`}
+  else GM.msg=out?`${out>1?out+' pucks':'One'} off, ${left} to go.`:r.hit0?gWhyHit(r,B0)||'You hit, but nothing went off.':stop&&r.x<Math.min(...nb.filter(b=>b.c=='b').map(b=>b.x))?`Too short at ${gV()} m/s${mine?', but your puck stays':''}.`:'Missed.'}
  bdChanged(false);gameUI();gCam('far');drawT();save()}
 /* the ring: hit or miss, and by how much. Distance grows with speed squared, so the speed was off by about half as much as the distance */
 function gMark(run){const r=run.res,t=GM.tg,stop=r.end=='stop',d=stop?Math.hypot(r.x-t.x,r.y-t.y):9,hit=d<=t.r;BOARD=stop&&r.x>0?[{x:r.x,y:r.y,c:'r'}]:[];
