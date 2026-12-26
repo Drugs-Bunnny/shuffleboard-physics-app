@@ -643,7 +643,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="224" data-d="2026-12-26">Build 224 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="226" data-d="2026-12-26">Build 226 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -906,9 +906,8 @@ function mkPuck(){const g=new THREE.Group(),b=new THREE.Group();b.scale.setScala
  pucks.push({g,b,cap,shade:s,mark,set(c){cap.material=capOf(c)},show(v){g.visible=s.visible=v},
   /* x, y as in the simulator; th its turn; h height of the foot above the playfield; tilt about the horizontal line across (tx, ty) */
   at(x,y,th,h=0,tilt=0,tx=1,ty=0){/* one lying in the gutter is never mirrored in the board, so it is left out of that picture */const lo=h<-DEP+.012;if(lo!=low){low=lo;lay.forEach(m=>lo?m.layers.disable(1):m.layers.enable(1))}g.position.set(x,h,-y);if(tilt){AX.set(-ty,0,-tx).normalize();g.quaternion.setFromAxisAngle(AX,tilt)}else g.quaternion.identity();b.rotation.y=th;s.position.set(x,(h>-.004?0:-DEP)+.0005,-y);s.visible=g.visible&&(h>-.004||h<-DEP+.012)},
-  /* a puck that has left the board: it tips over the edge, drops 5 cm to the sand and slides to rest there. The simulator stops at the edge; this part is for looks. ex: where and how it left, s: 0 to 1 */
-  fall(ex,th,s){const lim=(v,a,b)=>Math.max(a,Math.min(b,v)),e=1-Math.pow(1-s,3),side=Math.abs(ex.y)>=WH,sg=Math.sign(ex.y),[tx,ty]=ex.to||(ex.to=APP.land(ex,[]));
-   const x=ex.x+(tx-ex.x)*e,y=ex.y+(ty-ex.y)*e,f=lim((side?Math.abs(y)-WH:x-L)/(R*1.35),0,1);this.at(x,y,th,-DEP*f*f,f<1?.55*Math.sin(Math.PI*Math.pow(f,.8)):0,side?0:1,side?sg:0)}})}
+  /* a puck that has left the board follows the path that land() in the app worked out for it. ex: where and how it left, s: 0 to 1 */
+  fall(ex,th,s){if(!ex.path)ex.to=APP.land(ex,[]);const P=ex.path,q=Math.max(0,Math.min(1,s))*(P.length-1),i=Math.min(P.length-2,Math.floor(q)),f=q-i,v=k=>P[i][k]+(P[i+1][k]-P[i][k])*f,side=Math.abs(ex.y)>=WH;this.at(v(0),v(1),th+v(4),v(2),v(3),side?0:1,side?Math.sign(ex.y):0)}})}
 need(9);
 function rubberless(){return world0||(world0=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false}))}
 
@@ -958,7 +957,7 @@ const rcOn=()=>!!(RC&&RC.on),relErr=()=>rcOn()?{v:RC.v,p:RC.p}:{v:+$('rerr').val
 const relTxt=()=>{const e=relErr();return`±${e.v.toFixed(1)}% speed and ±${e.p.toFixed(1)} cm/s wrist push`},relTag=()=>rcOn()?TC.replace('confirmed','your throws'):TE;
 let MUC=.15;/* grip between pucks: 0.15 is an estimate until calibrated */
 let EC=.9;/* bounce between pucks (restitution): 0.9 is an estimate until calibrated */
-const MASS=.28,DROP=.45,G=9.81,R=.0265,WH=.19,L=3.35,FT=1,IN=100,GUT=.075,Z=.15,FOUL=L/2;/* FOUL: how far from the end a puck still counts. the owner's table has no line in front of the 1 zone, so it runs from the halfway line */
+const MASS=.28,DROP=.6,G=9.81,R=.0265,WH=.19,L=3.35,FT=1,IN=100,GUT=.075,Z=.15,FOUL=L/2;/* FOUL: how far from the end a puck still counts. the owner's table has no line in front of the 1 zone, so it runs from the halfway line */
 const SAND={fast:[.038,'Fast'],mf:[.045,'Medium-fast'],med:[.053,'Medium'],slow:[.062,'Slow']};
 const COL={0:'#7d858f',1:'#c8202e','-1':'#2a5bd7'};
 const BC='#d99a14',BMAX=8,PCOL={a:BC,r:'#c8202e',b:'#2a5bd7'},PNAME={r:'Red',b:'Blue'};
@@ -1552,15 +1551,32 @@ const FLHINT='Flick to shoot is on: put a finger (or the mouse) on the light pat
 function flSet(v){flick=v;sideUI();FL=null;FLH=[];$('flOn').setAttribute('aria-pressed',v);$('flTxt').hidden=!v;$('flTxt').textContent=v?FLHINT:'';$('flLine').textContent='Flick up the table from the light patch';
  document.body.classList.toggle('flick',v);if(v){if(aimMode)$('aimOn').click();ahPickSet(false);if(!flViews.includes(VIEW))setView('top')}drawT()}
 /* the Game tab: inG is true while it shows. gReady is the puck waiting to be flicked; gTarget the ring to stop in */
-/* where a puck that leaves the board comes to rest in the sand, clear of the pucks already lying there. The simulator stops at the edge, so this is for looks */
-function land(ex,taken){const lim=(v,a,b)=>Math.max(a,Math.min(b,v)),side=Math.abs(ex.y)>=WH,ym=WH+GUT-R*1.3,x0=side?lim(ex.x+ex.vx*.12,R,L-R):L+.075,y0=side?Math.sign(ex.y)*(WH+GUT*.52):lim(ex.y+ex.vy*.1,-ym,ym),free=(x,y)=>taken.every(q=>Math.hypot(q.x-x,q.y-y)>2*R+.0005);
- for(let i=0;i<400;i++){const d=Math.ceil(i/2)*.004*(i%2?1:-1),x=side?x0+d:x0,y=side?y0:y0+d;if((side?x>R&&x<L+.09:Math.abs(y)<=ym)&&free(x,y))return[x,y]}return[x0,y0]}
+/* a puck that leaves the board, followed until it lies still: it tips over the edge, falls 5 cm at g, knocks against the carpeted wall if it is fast enough, and the sand and carpet stop it, clear of the pucks already lying there.
+   The simulator stops at the edge; this part is for looks, and how springy the wall is and how hard the sand grips there (.25 and .5) are chosen, not measured. The path is kept in ex.path, 120 steps a second: x, y, height, tilt, extra turn */
+function land(ex,taken){const side=Math.abs(ex.y)>=WH,sg=side?Math.sign(ex.y):1,D=.05,dt=1/120,n=Math.round(DROP/dt),P=ex.path=[],lim=(v,a,b)=>Math.max(a,Math.min(b,v)),xm=L+.13-R,ym=WH+GUT-R;
+ let x=ex.x,y=ex.y,u=ex.vx,v=ex.vy,w=ex.w||0,h=0,fall=0,th=0;
+ for(let i=0;i<=n;i++){const o=side?sg*y-WH:x-L;P.push([x,y,h,h>-D+.001&&h<0?.6*Math.sin(Math.PI*Math.min(1,-h/D)):0,th]);
+  /* over the edge: it can't be lower than its own tipping lets it, and it slides off outwards */
+  if(o<R*1.02){if(side)v=sg*Math.max(sg*v,.35);else u=Math.max(u,.35)}
+  fall+=G*dt;h=Math.min(h,Math.max(-D,o<R?-D*(Math.max(0,o)/R)**2:-D,h-fall*dt));
+  if(h<=-D+1e-6){const s=Math.hypot(u,v),k=Math.max(0,1-.5*G*dt/Math.max(s,1e-6));u*=k;v*=k;w*=Math.max(0,1-60*dt/Math.max(Math.abs(w),1e-6))}
+  x+=u*dt;y+=v*dt;th+=w*dt;
+  if(Math.abs(y)>ym){y=Math.sign(y)*ym;v*=-.25;u*=.8}if(x>xm){x=xm;u*=-.25;v*=.8}if(x<-.13+R){x=-.13+R;u*=-.25}
+  if(h<-.01){/* down in the gutter the side of the board holds it out, and one that came down on another slides off it, a few millimetres a step */if(h<-D*.9){if(side&&x<L+R&&sg*y<WH+R){y+=sg*Math.min(.004,WH+R-sg*y);v=Math.abs(v)*.2*sg}else if(!side&&x<L+R){x+=Math.min(.004,L+R-x);u=Math.abs(u)*.2}}
+   for(const q of taken){const a=x-q.x,b=y-q.y,d=Math.hypot(a,b);if(d<2*R+.0006&&d>1e-6){const k=Math.min(.004,2*R+.0006-d)/d,vn=(u*a+v*b)/d;x+=a*k;y+=b*k;if(vn<0){u-=1.25*vn*a/d;v-=1.25*vn*b/d}}}}}
+ /* wedged between others, or not quite down: the nearest free place */
+ const ok=(X,Y)=>Math.abs(Y)<=ym+1e-6&&X<=xm+1e-6&&X>=-.13+R&&(Math.abs(Y)>=WH+R*.97||X>=L+R*.97)&&taken.every(q=>Math.hypot(q.x-X,q.y-Y)>2*R+.0005);
+ const still=[1,2,3,4,5,6].every(k=>Math.hypot(P[n-k][0]-x,P[n-k][1]-y)<.002);
+ if(!ok(x,y)||!still){let to=null,best=9;const near=(X,Y)=>{const d=Math.hypot(X-x,Y-y);if(d<best&&ok(X,Y)){best=d;to=[X,Y]}};
+  for(let a=-.1;a<=xm;a+=.004)for(const Y of[WH+GUT*.5,-WH-GUT*.5])near(a,Y);for(let b=-ym;b<=ym;b+=.004)for(const X of[L+R*1.05,L+.075,xm])near(X,b);
+  if(to){const m=Math.floor(n*.4);for(let q=m;q<=n;q++){const f=(q-m)/(n-m),e=f*f*(3-2*f);P[q][0]+=(to[0]-P[q][0])*e;P[q][1]+=(to[1]-P[q][1])*e}}}
+ const Z1=P[n];Z1[2]=-D;Z1[3]=0;ex.dth=Z1[4];return[Z1[0],Z1[1]]}
 /* in a game the pucks that left the board stay in the gutter until the round is over, and the ones still to be thrown wait in the gutter beside the player: red on the left, blue on the right */
 const gGut=()=>inG&&GM.on&&GM.gut&&GM.gut.n==GM.round?GM.gut.a:[],gLies=()=>inG&&GM.on&&GM.k!='mark'&&GM.k!='test';let gGid=Date.now();
 function gWait(){if(!gLies()||GM.roundOver)return[];const A=[];for(const c of['r','b']){const n=GM.left[c]-(GM.turn==c?1:0);for(let i=0;i<n;i++)A.push({x:.4+.0585*i+.003*Math.sin(7*i+(c=='b'?2:0)),y:(c=='r'?1:-1)*(WH+GUT*.5+.004*Math.sin(5*i+(c=='b'?1:3))),c,th:i*2.4+(c=='b'?1:0)})}return A}
 /* where this throw's pucks end up in the gutter: worked out once, before they fall */
 function gFall(run){if(run.gut)return run.gut;const w=GM.turn,all=[{o:run.res,c:w,P:run.res.P},...run.res.others.map((o,i)=>({o,c:BOARD[i].c,P:run.res.Q[i]}))],T=[...gGut(),...gWait()],A=[];run.gid=++gGid;
- all.filter(q=>q.o.ex).sort((a,b)=>a.o.ex.t-b.o.ex.t).forEach(q=>{const[x,y]=q.o.ex.to=land(q.o.ex,T),p={x,y,c:q.c,th:q.P[q.P.length-1][2]||0,k:run.gid};T.push(p);A.push(p)});
+ all.filter(q=>q.o.ex).sort((a,b)=>a.o.ex.t-b.o.ex.t).forEach(q=>{const[x,y]=q.o.ex.to=land(q.o.ex,T),p={x,y,c:q.c,th:(q.P[q.P.length-1][2]||0)+q.o.ex.dth,k:run.gid};T.push(p);A.push(p)});
  /* one that stopped short of halfway is taken off and laid beside where it was */
  all.filter(q=>!q.o.ex&&!inPlay(q.o.x)).forEach(q=>{const[x,y]=land({x:q.o.x,y:q.o.y<0?-WH:WH,vx:0,vy:0},T),p={x,y,c:q.c,th:0,k:run.gid};T.push(p);A.push(p)});
  return run.gut=A}
@@ -1970,7 +1986,13 @@ function mcBefore(){if(!GM.on||GM.roundOver||GM.over){mcRender();return}
 function mcCpu(took=0){const tok=MC.tok;setTimeout(()=>{if(tok!=MC.tok||!isCpu(GM.turn)||GM.busy||GM.roundOver)return;
  /* in the Game tab an easier computer has a shakier hand, and the easiest also picks its second choice half the time */if(AD&&AD.C.length){const k=GM.g=='easy'&&AD.C.length>1&&Math.random()<.5?1:0;adSet(k);MC.sh=AD.C[k].k}const em=GM.em||1,E={v:relErr().v*em,p:relErr().p*em},g=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
  $('v').value=Math.max(1,Math.min(2.6,+$('v').value*(1+E.v/100*g()))).toFixed(3);$('push').value=Math.max(-10,Math.min(10,+$('push').value+E.p*g())).toFixed(1);refresh();
- MC.cpuGo=true;one();},reduce?150:Math.max(150,900-took))}
+ gHand(tok,()=>{MC.cpuGo=true;one()})},reduce?150:Math.max(150,900-took))}
+/* in a game the computer's puck is moved the way a hand does it: across to where it is thrown from, back, then pushed forward so that it reaches the release point at just the speed of the throw */
+function gHand(tok,go){const x1=X0(),x0=Math.min(x1,Math.max(.06,x1-.2)),y1=-$('y0').value/IN,v=+$('v').value,d=x1-x0;if(!inG||reduce||gMenu||d<.02){go();return}
+ const was={...gP},A=.25+Math.min(.45,Math.abs(y1-was.y)*3),B=.4,C=2*d/v,ez=f=>f*f*(3-2*f);let t0=0;
+ const step=now=>{if(tok!=MC.tok||!isCpu(GM.turn)||GM.busy||GM.roundOver)return;if(!t0)t0=now;const t=(now-t0)/1000;
+  if(t>=A+B+C){gP=was;go();return}
+  gP=t<A?{x:x1,y:was.y+(y1-was.y)*ez(t/A)}:t<A+B?{x:x1-d*ez((t-A)/B),y:y1}:{x:x0+d*((t-A-B)/C)**2,y:y1};drawT();requestAnimationFrame(step)};requestAnimationFrame(step)}
 /* after a throw: what it did to the score, against the coach's pick */
 function mcAfter(run,t){if(!GM.log)GM.log=[];const a=MC.adv&&!MC.adv.wait&&MC.adv.turn==t?MC.adv:null,now1=adScore(BOARD.map(b=>({...b,end:'stop'})),t),r=run.res;
  const res=r.end=='stop'?inPlay(r.x)?`stayed in play, ${zone(r)}`:'stopped short of halfway and was removed':zone(r);
