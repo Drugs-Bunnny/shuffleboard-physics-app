@@ -253,6 +253,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 #gBack{pointer-events:auto;position:absolute;left:12px;width:46px;height:46px;padding:0;border-radius:50%;border:0;background:#0009;color:#fff;font-size:22px;line-height:1}#gBack:hover{background:#000c}
 #gTop #score:not([hidden]){display:flex!important;gap:8px}#gTop .sc{display:flex;align-items:center;gap:7px;min-height:46px;padding:2px 14px;border-radius:23px;border:2px solid transparent;color:#fff;font-size:15px}#gTop .sc b{font:600 26px/1 Oswald,sans-serif;flex:none}#gTop .sc.r{background:#a81f2d}#gTop .sc.b{background:#2347a8}#gTop .sc.g0{background:#000a}#gTop .sc.on{border-color:#fff}
 #gTop #scT{position:absolute;left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));margin:0 auto;width:fit-content;max-width:min(92%,560px);padding:9px 16px;border-radius:14px;background:#000a;color:#fff;font-size:17px;line-height:1.35;text-align:center}#gTop #scT:empty{display:none}#gTop #scN:not([hidden]){pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));min-width:200px;min-height:52px;font-size:19px}#gTop #score:has(#scN:not([hidden])) #scT{bottom:calc(84px + env(safe-area-inset-bottom))}
+.gsp{pointer-events:auto;position:absolute;bottom:calc(104px + env(safe-area-inset-bottom));width:60px;height:60px;padding:0;border-radius:50%;border:2px solid transparent;background:#000a;color:#fff;font-size:26px;line-height:1;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.gsp:hover{background:#000c}#gSpL{left:max(12px,calc(50% - 330px))}#gSpR{right:max(12px,calc(50% - 330px))}.gsp small{display:block;font:600 12px/1 "Source Sans 3",sans-serif;margin-top:3px}.gsp.on{background:#a81f2a;border-color:#fff}
 @media(orientation:landscape){#gTop{justify-content:flex-start;padding-left:70px}}/* clear of the far end of the table */
 #gHome h2{color:#fff;margin:4px 0 14px}.gcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gc{background:#00000030;border:1px solid #ffffff24;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start}.gc h3{margin:0 0 4px;font-size:22px;color:#fff}.gc p{margin:0 0 12px;font-size:16px;line-height:1.35;color:#e3cfb2}.gc .gb{color:var(--maple);font-weight:600;margin:10px 0 0;font-size:15px}.gc .seg{margin-bottom:12px;gap:6px}.gc .seg button{padding:6px 12px;min-height:42px}.gc>.primary{width:100%;margin-top:auto}
 .glv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}.glv button{padding:4px 2px;min-height:52px;font:600 20px/1.1 Oswald,sans-serif}.glv small{display:block;font:400 13px/1.2 "Source Sans 3",sans-serif;color:var(--maple)}.glv button.primary small{color:#fff}
@@ -269,7 +270,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 <h1>Shuffleboard shot physics<span class="bnum" id="bnum"></span></h1>
 <p class="lede">Your 12 ft Nordic Standard, drawn to scale. Set a throw and press <b>Shoot</b>.</p>
 <div id="gHome" data-in="game" hidden></div>
-<div id="gTop" data-in="game" hidden><button id="gBack" aria-label="Back to the games">‹</button></div>
+<div id="gTop" data-in="game" hidden><button id="gBack" aria-label="Back to the games">‹</button><button class="gsp" id="gSpL" data-s="1"></button><button class="gsp" id="gSpR" data-s="-1"></button></div>
 <div class="viewrow" id="viewRow"><div class="seg vseg" id="viewSeg" role="group" aria-label="Table view"><button data-v="top" aria-pressed="true">Top down</button><button data-v="3d" aria-pressed="false">3D</button><button data-v="shoot" aria-pressed="false">Shooter's eye</button><button data-v="curve" aria-pressed="false">Curve, exaggerated</button></div>
 <button id="vwMore" aria-expanded="false" aria-controls="viewRow">More ▾</button>
 <div class="seg vseg" id="dirSeg" role="group" aria-label="Which way the table lies in Top down"><button data-d="h" aria-pressed="true">↔ Horizontal</button><button data-d="v" aria-pressed="false">↕ Vertical</button></div></div>
@@ -616,7 +617,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="164" data-d="2026-12-26">Build 164 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="166" data-d="2026-12-26">Build 166 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -994,7 +995,7 @@ const X0=()=>+$('rel').value/IN;/* release point, measured from the shooter's en
 function params(s){return{x0:X0(),v0:+$('v').value/FT,y0:-$('y0').value/IN,spin:s*+$('spin').value,push:-$('push').value/IN,mu:SAND[$('sand').value][0],crown:+$('crown').value,sag:-$('sag').value,ed:+$('ed').value,edL:+$('edL').value/IN,beta:(rev?-1:1)*+$('beta').value,lump:lumpy?LUMP:null,ki:KI}}
 function zone(r){
  if(r.end=='gutter')return'dropped into the gutter';if(r.end=='off')return'fell off the end';
- const d=L-r.x;if(d<R)return'hanger, 4 points';if(d+R<Z)return'3 zone';if(d+R<2*Z)return'2 zone';if(d+R<FOUL)return'1 zone';return'short of the 1 line (removed)';
+ const d=L-r.x;if(d<R)return'hanger, 4 points';if(d+R<Z)return'3 zone';if(d+R<2*Z)return'2 zone';if(d+R<FOUL)return'1 zone';return r.x-R>L/2?'short of the 1 line':'short of halfway (removed)';
 }
 /* the owner's pucks, matched to his photos: a polished steel body with a rounded foot, about 17.5 mm tall, under a thick glossy ring of coloured plastic that swells up another 5.5 mm (23 mm in all, as measured). The ring reaches almost to the edge of the steel (about 93% of its width). Its outer band is smooth; inside that ten scooped petals run round it, parted by thin ridges, and in the middle lies a sunken steel disc about 38% as wide as the puck. The total size is measured; the split between steel and cap, the ring's width and the disc are read off the photos.
    The shape is drawn as a small 3D picture, point by point, with lengths in puck radii. A picture is kept for each size, colour, viewing angle and turn, and because the ring repeats every 36° a dozen turns cover a whole spin */
@@ -1574,7 +1575,8 @@ $('bdRnd').onclick=e=>{const k=e.target.closest('[data-n]');if(!k||k.disabled||G
 $('bdClr').onclick=()=>{if(BOARD.length)snap();BOARD=[];bdChanged()};
 
 /* ---------- keep positions, and the two-player game ---------- */
-const inPlay=x=>L-x+R<FOUL,pts=x=>{const d=L-x;return d<R?4:d+R<Z?3:d+R<2*Z?2:d+R<FOUL?1:0};
+/* a puck that stops past the halfway line stays on the board and can block or be knocked on; it scores from the 1 zone on */
+const onBd=x=>x-R>L/2,inPlay=x=>L-x+R<FOUL,pts=x=>{const d=L-x;return d<R?4:d+R<Z?3:d+R<2*Z?2:d+R<FOUL?1:0};
 function keepUI(){const r=runs[0];$('bdKeep').disabled=GM.on||runs.length!=1||!r||r.kept||T<r.res.t}
 $('bdKeep').onclick=()=>{const r=runs[0];if(!r||r.kept)return;snap();
  const nb=r.res.others.map((o,i)=>o.end=='stop'?{x:o.x,y:o.y,c:BOARD[i].c}:null).filter(Boolean);let note='';
@@ -1586,11 +1588,11 @@ const other=c=>c=='r'?'b':'r';
 function newGame(o){UNDO.length=0;GM={on:true,sc:{r:0,b:0},first:'r',turn:'r',left:{r:4,b:4},round:1,roundOver:false,over:false,busy:false,msg:'',last:null,to:MO.to,cpu:MO.cpu,log:[],rounds:[],...o};MC.adv=null;BOARD=[];runs=[];clrOut();bdChanged(false);gameUI();drawT();mcBefore()}
 function gameAfter(run){
  if(GM.k){gAfter(run);return}if(inG)gCam('far');
- const t=GM.turn,nb=run.res.others.map((o,i)=>o.end=='stop'&&inPlay(o.x)?{x:o.x,y:o.y,c:BOARD[i].c}:null).filter(Boolean);
+ const t=GM.turn,nb=run.res.others.map((o,i)=>o.end=='stop'&&onBd(o.x)?{x:o.x,y:o.y,c:BOARD[i].c}:null).filter(Boolean);
  const lost=run.res.others.length-nb.length;
- if(run.res.end=='stop'&&inPlay(run.res.x))nb.push({x:run.res.x,y:run.res.y,c:t});
+ if(run.res.end=='stop'&&onBd(run.res.x))nb.push({x:run.res.x,y:run.res.y,c:t});
  BOARD=nb;run.kept=true;GM.left[t]--;GM.busy=false;
- GM.msg=`${PNAME[t]}'s puck ${run.res.end=='stop'&&inPlay(run.res.x)?`stays, worth ${pts(run.res.x)} if it ends furthest`:'is out of play'}${lost?`, and ${lost} puck${lost>1?'s were':' was'} knocked out`:''}.`;
+ GM.msg=`${PNAME[t]}'s puck ${run.res.end=='stop'&&onBd(run.res.x)?inPlay(run.res.x)?`stays, worth ${pts(run.res.x)} if it ends furthest`:'stays on the board, short of the 1 line':'is out of play'}${lost?`, and ${lost} puck${lost>1?'s were':' was'} knocked out`:''}.`;
  if(GM.left.r+GM.left.b==0){roundEnd();if(GM.over&&GM.g)gMatchOver()}else GM.turn=GM.left[other(t)]?other(t):t;
  mcAfter(run,t);bdChanged(false);gameUI();drawT();mcBefore();save();
 }
@@ -1598,8 +1600,8 @@ function roundEnd(){
  const far=c=>Math.max(-1,...BOARD.filter(b=>b.c==c).map(b=>b.x)),fr=far('r'),fb=far('b');
  const w=fr>fb?'r':fb>fr?'b':null;GM.roundOver=true;
  let got={r:0,b:0};
- if(!w||far(w)<0){GM.msg=`Round ${GM.round}: nobody scores.`;GM.last=null}
- else{const ps=BOARD.filter(b=>b.c==w&&b.x>far(other(w))).map(b=>pts(b.x)),n=ps.reduce((a,b)=>a+b,0);got[w]=n;
+ if(!w||!inPlay(far(w))){GM.msg=`Round ${GM.round}: nobody scores.`;GM.last=null}
+ else{const ps=BOARD.filter(b=>b.c==w&&inPlay(b.x)&&b.x>far(other(w))).map(b=>pts(b.x)),n=ps.reduce((a,b)=>a+b,0);got[w]=n;
   GM.sc[w]+=n;GM.last=w;GM.msg=`Round ${GM.round}: ${PNAME[w]} scores ${n}${ps.length>1?` (${ps.join(' + ')})`:''}, with ${ps.length} puck${ps.length>1?'s':''} beyond ${PNAME[other(w)]}'s best.`}
  if(GM.rounds)GM.rounds.push({n:GM.round,first:GM.first,got,sc:{...GM.sc}});
  if(GM.sc.r>=(GM.to||15)||GM.sc.b>=(GM.to||15)){GM.over=true;const v=GM.sc.r>GM.sc.b?'r':'b';GM.msg+=` ${PNAME[v]} wins ${GM.sc[v]} to ${GM.sc[other(v)]}.`}
@@ -1758,7 +1760,7 @@ const adRound=o=>({v0:Math.round(o.v0*1000)/1000,y0:Math.round(o.y0*1000)/1000,p
 /* 24 throws with release errors, seeded so the same board gives the same answer */
 function adMC(c,me,n=ADN){const b={...params(c.s),others:BOARD,...c.o},E=relErr(),kv=E.v/100,kp=E.p/100;let z=777;
  const rnd=()=>(z=z*16807%2147483647)/2147483647,gs=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd()),S=[],ends=[],at=[];
- for(let i=0;i<n;i++){const r=sim({...b,v0:b.v0*(1+kv*gs()),push:b.push+kp*gs()});S.push(adAfter(r,me));at.push(r.end=='stop'?{x:r.x,y:r.y}:{x:r.ex.x,y:r.ex.y,out:1});ends.push([...r.others.map((o,j)=>({x:o.x,y:o.y,c:BOARD[j].c,end:o.end})),{x:r.x,y:r.y,c:me,end:r.end}].filter(p=>p.end=='stop'&&inPlay(p.x)))}
+ for(let i=0;i<n;i++){const r=sim({...b,v0:b.v0*(1+kv*gs()),push:b.push+kp*gs()});S.push(adAfter(r,me));at.push(r.end=='stop'?{x:r.x,y:r.y}:{x:r.ex.x,y:r.ex.y,out:1});ends.push([...r.others.map((o,j)=>({x:o.x,y:o.y,c:BOARD[j].c,end:o.end})),{x:r.x,y:r.y,c:me,end:r.end}].filter(p=>p.end=='stop'&&onBd(p.x)))}
  const m=S.reduce((a,x)=>a+x,0)/n,sd=Math.sqrt(S.reduce((a,x)=>a+(x-m)**2,0)/n),now=adNow(me);
  return{S,ends,at,mean:m,sd,win:S.filter(x=>x>0).length/n,worse:S.filter(x=>x<now).length/n,lose:S.filter(x=>x<0).length/n,best:Math.max(...S),worst:Math.min(...S)}}
 /* ---------- looking ahead: the rest of the round, played out many times ----------
@@ -1766,12 +1768,12 @@ function adMC(c,me,n=ADN){const b={...params(c.s),others:BOARD,...c.o},E=relErr(
    a flat, even board, straight paths slowing at μg, no spin before a hit, the same bounce and rub between pucks. Both sides play by one simple plan
    (adPlan) with the same release error. The same random numbers are used for every shot compared, so differences come from the shots, not from luck. */
 const ADK=16;
-/* one quick throw: B is a list of {x,y,c}; returns the pucks still in play, short ones removed */
+/* one quick throw: B is a list of {x,y,c}; returns the pucks still on the board, those short of halfway removed */
 function qThrow(B,q,c,M){const a=M.a,v=Math.hypot(q.v0,q.push),ux=q.v0/v,uy=q.push/v,stop=v*v/(2*a);let s=stop,j=-1;
  B.forEach((b,i)=>{const dx=b.x-M.x0,dy=b.y-q.y0,p=dx*ux+dy*uy,d=dx*uy-dy*ux;if(p>0&&Math.abs(d)<2*R){const t=p-Math.sqrt(4*R*R-d*d);if(t<s&&t>=0){s=t;j=i}}});
  const ex=(L-M.x0)/ux,ey=uy?((uy>0?WH:-WH)-q.y0)/uy:1e9;
- if(Math.min(ex,ey)<s)return B.filter(b=>inPlay(b.x));/* off the end or into the gutter before stopping or hitting anything */
- const A={x:M.x0+ux*s,y:q.y0+uy*s,c,vx:0,vy:0,on:1};if(j<0)return[...B,A].filter(b=>inPlay(b.x));
+ if(Math.min(ex,ey)<s)return B.filter(b=>onBd(b.x));/* off the end or into the gutter before stopping or hitting anything */
+ const A={x:M.x0+ux*s,y:q.y0+uy*s,c,vx:0,vy:0,on:1};if(j<0)return[...B,A].filter(b=>onBd(b.x));
  const w=Math.sqrt(Math.max(0,v*v-2*a*s));A.vx=ux*w;A.vy=uy*w;const P=[A,...B.map(b=>({x:b.x,y:b.y,c:b.c,vx:0,vy:0,on:1}))],n=P.length,dt=.008,hit=(p,q)=>{
   const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d>2*R+1e-6||d<1e-9)return;const nx=dx/d,ny=dy/d,rx=p.vx-q.vx,ry=p.vy-q.vy,vn=rx*nx+ry*ny;if(vn<=0)return;
   const Jn=(1+M.e)/2*vn,vt=ry*nx-rx*ny,Jt=Math.sign(vt)*Math.min(M.muC*Jn,Math.abs(vt)*M.st),ix=Jn*nx-Jt*ny,iy=Jn*ny+Jt*nx;p.vx-=ix;p.vy-=iy;q.vx+=ix;q.vy+=iy};
@@ -1784,13 +1786,13 @@ function qThrow(B,q,c,M){const a=M.a,v=Math.hypot(q.v0,q.push),ux=q.v0/v,uy=q.pu
    /* wind back to the touch, as the full simulator does */
    const rx=q.vx-p.vx,ry=q.vy-p.vy,A2=rx*rx+ry*ry,dr=dx*rx+dy*ry;let t=0;if(A2>1e-12&&dr<0)t=Math.min(dt,(dr+Math.sqrt(Math.max(0,dr*dr-A2*(dx*dx+dy*dy-4*R*R))))/A2);
    p.x-=p.vx*t;p.y-=p.vy*t;q.x-=q.vx*t;q.y-=q.vy*t;hit(p,q);p.x+=p.vx*t;p.y+=p.vy*t;q.x+=q.vx*t;q.y+=q.vy*t}}
- return P.filter(p=>p.on&&inPlay(p.x))}
+ return P.filter(p=>p.on&&onBd(p.x))}
 const adQ=()=>{const p=params(0);return{x0:p.x0,a:p.mu*G,e:EC,muC:MUC,st:1/(2*(1+1/KI))}};
 /* is the straight line from the release point (y0) to (x,y) free of pucks, other than number skip? */
 const adClear=(B,x0,y0,x,y,skip)=>{const l=Math.hypot(x-x0,y-y0),ux=(x-x0)/l,uy=(y-y0)/l;return!B.some((b,i)=>{if(i==skip)return false;const dx=b.x-x0,dy=b.y-y0,p=dx*ux+dy*uy;return p>0&&p<l+2*R&&Math.abs(dx*uy-dy*ux)<2*R+.006})};
 const AD_DY=[0,.06,-.06,.1,-.1,.15,-.15],AD_LN=[0,.06,-.06,.11,-.11];
 /* the simple plan both sides follow: if the other side has the furthest puck, knock it off when there is a line to it; otherwise lag behind it or into the 3 zone on a clear lane */
-function adPlan(B,me,last,M){let bi=-1,mi=-1;B.forEach((b,i)=>{if(b.c==me){if(mi<0||b.x>B[mi].x)mi=i}else if(b.c==other(me)&&(bi<0||b.x>B[bi].x))bi=i});
+function adPlan(B,me,last,M){let bi=-1,mi=-1;B.forEach((b,i)=>{if(!inPlay(b.x))return;if(b.c==me){if(mi<0||b.x>B[mi].x)mi=i}else if(b.c==other(me)&&(bi<0||b.x>B[bi].x))bi=i});
  let take=null;if(bi>=0&&(mi<0||B[bi].x>B[mi].x)){const b=B[bi],x=b.x-2*R,run=x-M.x0,vc=Math.sqrt(2*M.a*(L-b.x+.005))/((1+M.e)/2),v=Math.min(2.6,1.1*Math.sqrt(vc*vc+2*M.a*run));
   for(const d of AD_DY){const y0=Math.max(-.15,Math.min(.15,b.y+d));if(d&&Math.abs(y0-b.y)<.03)continue;if(adClear(B,M.x0,y0,x,b.y,bi)){take={v0:v,y0,push:(b.y-y0)*v/run,kind:'take',line:true};break}}}
  if(take&&!last)return take;
@@ -1902,7 +1904,7 @@ function mcCpu(){const tok=MC.tok;setTimeout(()=>{if(tok!=MC.tok||!isCpu(GM.turn
  MC.cpuGo=true;one();},reduce?150:900)}
 /* after a throw: what it did to the score, against the coach's pick */
 function mcAfter(run,t){if(!GM.log)GM.log=[];const a=MC.adv&&!MC.adv.wait&&MC.adv.turn==t?MC.adv:null,now1=adScore(BOARD.map(b=>({...b,end:'stop'})),t),r=run.res;
- const res=r.end=='stop'&&inPlay(r.x)?`stayed in play, ${zone(r)}`:r.end=='stop'?'stopped short of the 1 zone and was removed':zone(r);
+ const res=r.end=='stop'?onBd(r.x)?`stayed in play, ${zone(r)}`:'stopped short of halfway and was removed':zone(r);
  const knocked=r.others.filter((o,i)=>o.moved>.002).length;
  const e={rd:GM.round,who:t,short:gWhere(r).toLowerCase(),cpu:isCpu(t)||!!(GM.cpu&&t=='b'),res,knocked,now0:a?a.now:null,now1,pick:a&&a.C[0]?{name:a.C[0].name,mean:a.C[0].mean,aim:a.C[0].aim,why:a.C[0].why}:null};
  GM.log.push(e);MC.adv=null}
@@ -2314,7 +2316,7 @@ var inG=false,PW=null;
 function sideUI(){if(!sideOK)return;if(inG){sideOn=null;$('gTop').append($('score'));return}/* in 3D the picture's own buttons and text come first */(VIEW=='3d'?$('glMore'):$('flSlot')).after($('ySlot'));const ph=DIRQ.matches,on=ph&&VIEW=='top'&&DIR!='h'&&!flick;if(on===sideOn)return;sideOn=on;$('stage').classList.toggle('side',on);if(!ph){$('ySlot').append($('score'));return}
  const zw=$('zoomWrap');if(on){$('sideCol').append(zw,$('score'),$('yBox'))}else{$('lesson').before(zw);$('ySlot').append($('score'),$('yBox'))}}
 /* the score on a phone, where the sentence with it is below the first screen */
-function scUI(){$('score').hidden=!GM.on;['r','b'].forEach(c=>document.querySelector('.sc.'+c).classList.toggle('g0',!!GM.k&&(c=='r'?GM.k=='clear':GM.k!='clear')));if(!GM.on)return;if(GM.k){gScore();return}const live=!GM.roundOver&&!GM.over;
+function scUI(){if(inG)gSpUI();$('score').hidden=!GM.on;['r','b'].forEach(c=>document.querySelector('.sc.'+c).classList.toggle('g0',!!GM.k&&(c=='r'?GM.k=='clear':GM.k!='clear')));if(!GM.on)return;if(GM.k){gScore();return}const live=!GM.roundOver&&!GM.over;
  [['r','scR'],['b','scB']].forEach(([c,id])=>{$(id).textContent=GM.sc[c];$(id+'l').textContent=live?`${PNAME[c]} · ${GM.left[c]} left`:PNAME[c];$(id).parentElement.classList.toggle('on',live&&GM.turn==c)});
  $('scT').textContent=GM.over?`${PNAME[GM.sc.r>GM.sc.b?'r':'b']} wins the match`:GM.roundOver?`Round ${GM.round} is over`:`${PNAME[GM.turn]}${isCpu(GM.turn)?' (computer)':''} to throw · round ${GM.round}, to ${GM.to||15}`;
  if(inG)$('scT').textContent=gLine();$('scN').hidden=live;$('scN').textContent=GM.over?'New game':'Next round'}
@@ -3903,11 +3905,16 @@ const GFP=.3;
  for(const c of[glC,altC]){c.addEventListener('pointerdown',down);c.addEventListener('pointermove',move);c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);c.addEventListener('touchstart',e=>{if(inG)e.preventDefault()},{passive:false})}}
 function gToss(sp,ang,y){const v=Math.max(1,Math.min(2.6,FLV*Math.pow(sp/FLS,GFP)));gOne(v,-y*IN,-Math.max(-10,Math.min(10,v*Math.tan(ang*FLA)*100)))}
 /* throw with a given speed, start and wrist push, in the sliders' units */
-function gOne(v,y0,push){$('v').value=v.toFixed(3);$('y0').value=y0.toFixed(1);$('push').value=push.toFixed(1);refresh();one()}
+function gOne(v,y0,push){const n=isCpu(GM.turn)?0:gSpin[gWho()],w=$('spin').value;$('v').value=v.toFixed(3);$('y0').value=y0.toFixed(1);$('push').value=push.toFixed(1);
+ shot=Math.sign(n);if(n)$('spin').value=Math.abs(n)*GSTEP;refresh();one();shot=0;$('spin').value=w;refresh()}
+/* spin: each tap adds a step towards that side, up to three, and the other button takes it off again. It stays for the next throw; two players each keep their own */
+const GSTEP=2,gWho=()=>GM.g=='two'?GM.turn:'r';let gSpin={r:0,b:0};
+function gSpUI(){const n=GM.on?gSpin[gWho()]:0,hide=!GM.on||GM.roundOver||GM.over;for(const b of[$('gSpL'),$('gSpR')]){const d=+b.dataset.s,k=Math.max(0,n*d);b.hidden=hide;b.classList.toggle('on',k>0);b.innerHTML=`${d>0?'↺':'↻'}<small>${k?'●'.repeat(k):'spin'}</small>`;b.setAttribute('aria-label',`Spin ${d>0?'anticlockwise':'clockwise'}, ${k} of 3`)}}
+for(const b of[$('gSpL'),$('gSpR')])b.onclick=()=>{const w=gWho(),n=gSpin[w]=Math.max(-3,Math.min(3,gSpin[w]+ +b.dataset.s));gSpUI();$('scT').textContent=n?`Spin ${n>0?'↺':'↻'} ${Math.abs(n)*GSTEP} turns a second${Math.abs(n)==3?', the most':''}.`:'No spin.'}
 const gMatchOpts=g=>({g,cpu:g!='two',em:GCP[g]?GCP[g][1]:1,to:15});
 /* a ring somewhere in the zones; it starts 36 cm across and ends at 8 */
 const gSpot=hits=>({x:L-.08-Math.random()*.34,y:(Math.random()*2-1)*.11,r:Math.max(.04,.18-.012*hits)});
-function gStart(k,lv=0){gFlush();cancelAnimationFrame(raf);sndStop();MC.tok++;MC.adv=null;MC.cpuGo=false;UNDO.length=0;shot=0;gF=null;gP={x:X0(),y:0};
+function gStart(k,lv=0){gFlush();cancelAnimationFrame(raf);sndStop();MC.tok++;MC.adv=null;MC.cpuGo=false;UNDO.length=0;shot=0;gSpin={r:0,b:0};gF=null;gP={x:X0(),y:0};
  if(k=='match')newGame(gMatchOpts(GS.op));
  else{const l=GLV[lv],n=k=='clear'?l.n:k=='eight'?8:3,at=(c,q)=>({x:L-q[0]/IN,y:q[1]/IN,c});
   GM={on:true,k,lv,n,sc:{r:0,b:0},first:'r',turn:'r',left:{r:n,b:0},round:1,roundOver:false,over:false,busy:false,last:null,to:15,cpu:false,log:[],rounds:[],won:0,
@@ -3919,21 +3926,21 @@ function gAgain(){if(!GM.k)return;gStart(GM.k,GM.k=='clear'?Math.min(GLV.length-
 /* just before a throw. Hit the mark starts every throw on an empty board */
 function gThrow(){if(GM.k=='mark')BOARD=[]}
 /* where a puck ended, in a few words */
-const gWhere=r=>r.end=='gutter'?'In the gutter':r.end=='off'?'Off the end':!inPlay(r.x)?'Too short':pts(r.x)==4?'A hanger':`${pts(r.x)} zone`;
+const gWhere=r=>r.end=='gutter'?'In the gutter':r.end=='off'?'Off the end':!onBd(r.x)?'Short of halfway, removed':!inPlay(r.x)?'Short of the 1 line':pts(r.x)==4?'A hanger':`${pts(r.x)} zone`;
 /* the line of text in a match: the last throw, then whose turn it is */
 function gLine(){if(GM.over)return GM.msg||'';if(GM.roundOver)return GM.msg;const l=(GM.log||[]).filter(e=>e.rd==GM.round).pop(),cpu=isCpu(GM.turn);
  return`${l?`${GM.cpu?l.who=='b'?'Computer':'You':PNAME[l.who]}: ${l.short||''}. `:''}${cpu?'The computer is thinking…':GM.cpu?l?'Your throw.':'Flick your puck up the table.':PNAME[GM.turn]+' to throw.'}`}
 /* after a throw in one of the solo games */
-function gAfter(run){const r=run.res,stop=r.end=='stop',mine=stop&&inPlay(r.x);run.kept=true;
+function gAfter(run){const r=run.res,stop=r.end=='stop',mine=stop&&onBd(r.x);run.kept=true;
  if(GM.k=='mark'){gMark(run);return}
- const blue=BOARD.filter(b=>b.c=='b').length,nb=r.others.map((o,i)=>o.end=='stop'&&inPlay(o.x)?{x:o.x,y:o.y,c:BOARD[i].c}:null).filter(Boolean);if(mine)nb.push({x:r.x,y:r.y,c:'r'});
+ const blue=BOARD.filter(b=>b.c=='b').length,nb=r.others.map((o,i)=>o.end=='stop'&&onBd(o.x)?{x:o.x,y:o.y,c:BOARD[i].c}:null).filter(Boolean);if(mine)nb.push({x:r.x,y:r.y,c:'r'});
  BOARD=nb;GM.left.r--;GM.busy=false;const end=GM.left.r==0;
- if(GM.k=='eight'){const s=nb.reduce((a,b)=>a+pts(b.x),0),d=s-GM.sc.r;GM.sc.r=s;GM.msg=mine||stop&&d?`${d>=0?'+'+d:'−'+-d} point${Math.abs(d)==1?'':'s'}.`:stop?'Too short, so that puck is removed.':r.end=='off'?'Too hard: off the end.':'In the gutter.';
+ if(GM.k=='eight'){const s=nb.reduce((a,b)=>a+pts(b.x),0),d=s-GM.sc.r;GM.sc.r=s;GM.msg=mine&&!d&&!inPlay(r.x)?'Short of the 1 line. It stays, so you can push it on.':mine||stop&&d?`${d>=0?'+'+d:'−'+-d} point${Math.abs(d)==1?'':'s'}.`:stop?'Short of halfway, so that puck is removed.':r.end=='off'?'Too hard: off the end.':'In the gutter.';
   if(end){const best=GS.eight.best;GM.roundOver=GM.over=true;GS.eight={best:Math.max(best??0,s),n:GS.eight.n+1};GM.msg=`${s} points. ${best==null?'Your first score.':s>best?`A new best, up from ${best}!`:`Your best is ${best}.`}`}}
  else{const left=nb.filter(b=>b.c=='b').length,used=GM.n-GM.left.r,l=GLV[GM.lv],out=blue-left;
   if(!left){GM.won=used<=l.p?3:used==l.p+1?2:1;GM.roundOver=GM.over=true;GS.stars[GM.lv]=Math.max(GS.stars[GM.lv],GM.won);GM.msg=`Cleared in ${used} throw${used>1?'s':''}: ${gStars(GM.won)}${GM.lv==GLV.length-1?' That was the last level.':''}`}
   else if(end){GM.roundOver=GM.over=true;GM.msg=`Out of throws with ${left} blue puck${left>1?'s':''} left.`}
-  else GM.msg=out?`${out>1?out+' pucks':'One'} off, ${left} to go.`:r.hit0?'You hit, but nothing went off.':stop&&!mine?'Too short to reach.':'Missed.'}
+  else GM.msg=out?`${out>1?out+' pucks':'One'} off, ${left} to go.`:r.hit0?'You hit, but nothing went off.':stop&&!inPlay(r.x)?`Too short${mine?', but your puck stays':' to reach'}.`:'Missed.'}
  bdChanged(false);gameUI();gCam('far');drawT();save()}
 /* the ring: hit or miss, and by how much. Distance grows with speed squared, so the speed was off by about half as much as the distance */
 function gMark(run){const r=run.res,t=GM.tg,stop=r.end=='stop',d=stop?Math.hypot(r.x-t.x,r.y-t.y):9,hit=d<=t.r;BOARD=stop&&r.x>0?[{x:r.x,y:r.y,c:'r'}]:[];
@@ -4043,13 +4050,13 @@ if(AP.host||APPURL){
 /* the bar at the bottom of a phone repeats the last result in one short line, so it shows without scrolling; other messages show their first sentence */
 {const res=$('resLine'),short=()=>{const t=$('out').textContent;if(!t)return runs.length?'Sliding…':'Set the speed, then Shoot';
   if(!runs.length||!runs.every(r=>T>=r.res.t)||/^(Aim|That spot|Strategy|The computer|Tap a|End the)/.test(t))return t.split(/\.(?=\s|$)/)[0];
-  const NM={0:'Straight',1:'↺',[-1]:'↻'},z=r=>zone(r.res).replace('short of the 1 line (removed)','Short, removed');/* one line, so the bar keeps its height */
+  const NM={0:'Straight',1:'↺',[-1]:'↻'},z=r=>zone(r.res).replace('short of the 1 line','Short').replace('short of halfway (removed)','Short, removed');/* one line, so the bar keeps its height */
   if(runs.length>1)return runs.map(r=>`${r.name||NM[r.s]}: ${z(r)}`).join(' · ');
   const r=runs[0];if(r.res.end!='stop')return z(r);const y=Math.abs(r.res.y*IN);return`${z(r)} · ${((L-r.res.x)*IN).toFixed(1)} cm from the end · ${y<.05?'on centre':y.toFixed(1)+(r.res.y>0?' left':' right')}`};
  const upd=()=>{const t=short();if(res.textContent!=t)res.textContent=t;$('legend').classList.toggle('one',$('legend').children.length==1)};
  new MutationObserver(upd).observe($('out'),{childList:true,characterData:true,subtree:true});new MutationObserver(upd).observe($('legend'),{childList:true});upd()}
 /* read-only hook for tests/run.js */
-window.SB={game:{start:gStart,home:gGoHome,st:()=>JSON.parse(JSON.stringify(GS)),lv:GLV,again:gAgain,end:gFlush,one:(v,y0=0,push=0)=>gOne(v,y0,push),cam:()=>gCamN,puck:()=>({...gP}),set:gLoad},st:{get:()=>JSON.parse(JSON.stringify(ST)),set:d=>{stSel=-1;stSet(stClean({...ST,...d}))},plan:()=>stPlan(),run:()=>{stRun();stShow='both';stUI();const S=STR;return S&&{m:S.A.C.indexOf(S.m),gap:S.gap,se:S.se,C:S.A.C.map(c=>({k:c.k,j:c.j,name:c.name,mine:!!c.mine,aim:c.aim,mean:c.mc.mean,end:c.la.mean,parts:stParts(c),o:c.o,s:c.s,n:c.mc.S.length}))}},open:()=>!!STR,at:(x,y)=>{stDraw();const b=$('stc').getBoundingClientRect(),{g,PORT:P}=stG,X=g.px(x),Y=g.py(y);return P?{x:b.left+Y,y:b.top+b.height-X}:{x:b.left+X,y:b.top+Y}}},gl:{ready:()=>!!W3&&$('glMsg').hidden,lose:()=>g3Ren.forceContextLoss(),now:g3N,goal:g3G,follow:()=>g3Follow,lvl:()=>g3Lvl,pucks:()=>W3.pucks.filter(p=>p.g.visible).map(p=>({x:p.g.position.x,y:-p.g.position.z,h:p.g.position.y,ring:p.mark.visible})),T:()=>T,shot:c=>{if(c)g3Go(c,1);g3Paint();return glC.toDataURL('image/jpeg',.92)},view:k=>{g3View(k,1);g3Paint()}},reveal,flick:{on:()=>flick,map:flMap,n:()=>FLH.length,at:(x,y)=>{drawT();const b=altC.getBoundingClientRect(),q=ALTCM.pj(x,y,0),u=ALTCM.un(q[0],q[1]);return{x:b.left+q[0],y:b.top+q[1],u}}},beads:beadN,setScore:(r,b)=>{GM.sc={r,b};gameUI();drawT()},page:{show:pageShow,now:()=>PAGE},mc:{adv:()=>MC.adv&&JSON.parse(JSON.stringify(MC.adv)),log:()=>JSON.parse(JSON.stringify(GM.log||[])),rounds:()=>JSON.parse(JSON.stringify(GM.rounds||[])),txt:()=>$('mc').hidden?null:{ad:$('mcAd').textContent,rev:$('mcRev').textContent,sc:$('mcSc').textContent},opts:()=>({...MO})},wy:()=>WY&&!$('wy').hidden?{rows:WY.st.map(q=>({k:q.k,dF:q.dF,dS:q.dS})),fin:{x:WY.fin.x,y:WY.fin.y},res:{x:WY.res.x,y:WY.res.y,end:WY.res.end},x0:WY.P.x0,y0:WY.P.y0,txt:$('wyBody').textContent}:null,tips:Object.keys(TIPS),ph:()=>PH,ap:()=>({host:AP.host,app:AP.app,ask:!!AP.ask,wait:!!AP.wait,ready:AP.ready}),tab:tabShow,ls:{start:lsStart,go:lsGo,end:lsEnd,keys:LESSONS.map(l=>l.k),state:()=>LS&&{k:LS.l.k,i:LS.i,n:LS.l.steps.length,d:LS.d,t:$('lsT').textContent,b:$('lsB').textContent},act:j=>LS.l.steps[LS.i].a[j][1](LS.d),runs:()=>runs.map(r=>({name:r.name,end:r.res.end,x:r.res.x,y:r.res.y,hit0:r.res.hit0,others:r.res.others}))},aimAt,aimSolve,ah:{solve:ahSolve,run:ahRun,shot:()=>shot,last:()=>AH&&{ok:AH.ok,err:AH.err,miss:AH.miss,ctl:AH.ctl,first:AH.first}},sim,params,zone,L,R,Z,FOUL,G,SAND,WH,view:()=>{drawT();return{...lastG,PORT}},vw:{set:setView,get:()=>VIEW,at:(x,y)=>ALTCM.pj(x,y,0),info:()=>{drawT();return altInfo},names:Object.keys(VIEWS)},zoom:()=>{drawT();return zoomWin&&{sx:zoomWin[1],from:zoomWin[0]}},state:()=>JSON.parse(JSON.stringify({BOARD,GM})),grip:()=>MUC,bounce:()=>EC,setBoard:b=>{BOARD=b.map(q=>({x:q.x,y:q.y,c:q.c||'a'}));bdChanged(false)},share:{encode:shEncode,decode:shDecode},ad:{run:me=>{const A=adRun(me);$('adOut').innerHTML=adText(A);return{me:A.me,now:A.now,C:A.C.map(c=>({k:c.k,j:c.j,name:c.name,s:c.s,o:c.o,aim:c.aim,mean:c.mc.mean,sd:c.mc.sd,win:c.mc.win,worse:c.mc.worse,S:c.mc.S,la:c.la})),seq:A.seq,ham:A.ham}},left:n=>{adLeft=n;$('adL').value=n},quick:(B,q,c)=>qThrow(B,q,c,adQ()),plan:(B,me,last)=>adPlan(B,me,last,adQ()),set:i=>adSet(i),score:(list,me)=>adScore(list,me),txt:()=>$('adOut').textContent,cands:me=>adCands(me).map(c=>c.name)},ch:{keys:CHS.map(c=>c.k),start:chStart,pick:i=>{if(CH&&!CH.done){CH.pick=i;chRender()}},run:()=>chRun(),own:()=>{const o=chOwn();return o&&{ok:o.ok}},state:()=>CH&&{k:CH.c.k,pick:CH.pick,done:CH.done,right:CH.right||null,n:CH.d.ch.length,T:CH.d.T.map(t=>({s:t.s,...t.o})),out:$('chOut').textContent,runs:runs.map(r=>({end:r.res.end,x:r.res.x,y:r.res.y,hit0:r.res.hit0,others:r.res.others}))}},rp:{state:()=>RP&&!$('rp').hidden?{n:RP.fr.length,i:RP.cur,hi:RP.hi,hits:RP.res.hits.length,contact:RP.i,kind:RP.fr[RP.cur].kind,t:RP.fr[RP.cur].t,txt:$('rpTxt').textContent,e:$('rpE').textContent,h:RP.h,p:RP.fr[RP.cur].p}:null,go:i=>rpGo(i),hit:k=>RP&&rpLoad(RP.run,k)},rc:{fit:rows=>{const F=rcFit(rows);return{n:F.n,off:F.off,ok:F.ok,v:F.v,p:F.p,d:F.d}},err:()=>relErr(),on:rcOn,lag:rcLag,best:rcBest,set:r=>{RL.r=r;rcSave();rcRender()}},lg:{set:(r,f)=>{LG.r=r.map(q=>({s:0,y:'19',rel:'30',t:'',x:'',w:'',an:false,sp:1.5,d:0,m:null,...q}));if(f)Object.assign(LG.f,f);lgSave();lgRender()},n:()=>LG.r.length,fit:()=>{const F=lgFit();return{V:Object.fromEntries(F.V.map(v=>[v.k,{...v}])),x:F.x,sd:F.sd,mu:F.S.mu,muSe:F.muSe,mx:F.mx,mx1:F.mx1,my:F.my,my1:F.my1}},use:lgUse,back:lgBack,row:lgRow,pred:q=>{const o=lgPred(lgRow(q));return{...o}}},pr:{shots:PSH.map(s=>s.k),plan:()=>PRP&&PRP.key==prKey()?JSON.parse(JSON.stringify(PRP.R)):null,lag:(k,c,E)=>prLag(PSH.find(s=>s.k==k),c,E),groups:()=>{const g=prGroups();return Object.fromEntries(Object.entries(g).map(([k,a])=>[k,a.map(q=>q.s.k)]))},rate:prRate,state:()=>JSON.parse(JSON.stringify(PR))},cg:{sw:()=>({run:!!CGW.t0,last:CGW.last,msg:CGW.msg}),prog:()=>$('cgProg').textContent,go:cgGo,set:(a,b)=>{if(a)CG.s=a;if(b)CG.b=b;cgSave();cgRender()},sand:()=>cgFitSand(),bnc:()=>cgFitBnc(),apply:cgApply,defaults:cgDefaults,result:()=>{const X=cgResult();return{mu0:X.mu0,mu1:X.mu1,e0:X.e0,e1:X.e1,v0:X.v0,v1:X.v1,x0:X.r0.x,x1:X.r1.x,s0:X.h0.s,s1:X.h1.s}}},hb:()=>{const r=pv.a>0&&pv.res?pv.res:runs.length==1?runs[0].res:null,d=r&&hbData(r,BOARD);return d&&{send:d.send,edge:d.edge,full:d.full,cut:d.cut,vT:d.h.vT,j:d.h.j}},nrg:()=>runs.length==1?(({E0,slide,spin,others,sand,hits,gutter,slope})=>({E0,slide,spin,others,sand,hits,gutter,slope}))(nrgAt(runs[0].res,T)):null,wi:(k,i)=>{const w=wiRun(k,i);return w&&{k:w.k,lab:w.lab,a:{x:w.ra.x,y:w.ra.y,end:w.ra.end,x0:w.A.x0},b:{x:w.rb.x,y:w.rb.y,end:w.rb.end,x0:w.B.x0},txt:$('wiOut').textContent}},wiOpts:k=>wiOpts(k).map(o=>o[0]),snd:{on:()=>sndOn,ready:()=>!!SBUF,log:()=>({...SLOG,hits:[...SLOG.hits],live:SV.length}),clear:()=>{SLOG={hits:[],voices:0,peak:0}},clips:Object.keys(SNDS)},ghost:()=>ghostOn()?runs[0].ghost.map(d=>({n:d.n,eff:d.eff,who:d.who,cal:!!d.cal})):null};
+window.SB={game:{start:gStart,home:gGoHome,st:()=>JSON.parse(JSON.stringify(GS)),lv:GLV,again:gAgain,end:gFlush,one:(v,y0=0,push=0)=>gOne(v,y0,push),cam:()=>gCamN,puck:()=>({...gP}),spin:()=>gSpin[gWho()],set:gLoad},st:{get:()=>JSON.parse(JSON.stringify(ST)),set:d=>{stSel=-1;stSet(stClean({...ST,...d}))},plan:()=>stPlan(),run:()=>{stRun();stShow='both';stUI();const S=STR;return S&&{m:S.A.C.indexOf(S.m),gap:S.gap,se:S.se,C:S.A.C.map(c=>({k:c.k,j:c.j,name:c.name,mine:!!c.mine,aim:c.aim,mean:c.mc.mean,end:c.la.mean,parts:stParts(c),o:c.o,s:c.s,n:c.mc.S.length}))}},open:()=>!!STR,at:(x,y)=>{stDraw();const b=$('stc').getBoundingClientRect(),{g,PORT:P}=stG,X=g.px(x),Y=g.py(y);return P?{x:b.left+Y,y:b.top+b.height-X}:{x:b.left+X,y:b.top+Y}}},gl:{ready:()=>!!W3&&$('glMsg').hidden,lose:()=>g3Ren.forceContextLoss(),now:g3N,goal:g3G,follow:()=>g3Follow,lvl:()=>g3Lvl,pucks:()=>W3.pucks.filter(p=>p.g.visible).map(p=>({x:p.g.position.x,y:-p.g.position.z,h:p.g.position.y,ring:p.mark.visible})),T:()=>T,shot:c=>{if(c)g3Go(c,1);g3Paint();return glC.toDataURL('image/jpeg',.92)},view:k=>{g3View(k,1);g3Paint()}},reveal,flick:{on:()=>flick,map:flMap,n:()=>FLH.length,at:(x,y)=>{drawT();const b=altC.getBoundingClientRect(),q=ALTCM.pj(x,y,0),u=ALTCM.un(q[0],q[1]);return{x:b.left+q[0],y:b.top+q[1],u}}},beads:beadN,setScore:(r,b)=>{GM.sc={r,b};gameUI();drawT()},page:{show:pageShow,now:()=>PAGE},mc:{adv:()=>MC.adv&&JSON.parse(JSON.stringify(MC.adv)),log:()=>JSON.parse(JSON.stringify(GM.log||[])),rounds:()=>JSON.parse(JSON.stringify(GM.rounds||[])),txt:()=>$('mc').hidden?null:{ad:$('mcAd').textContent,rev:$('mcRev').textContent,sc:$('mcSc').textContent},opts:()=>({...MO})},wy:()=>WY&&!$('wy').hidden?{rows:WY.st.map(q=>({k:q.k,dF:q.dF,dS:q.dS})),fin:{x:WY.fin.x,y:WY.fin.y},res:{x:WY.res.x,y:WY.res.y,end:WY.res.end},x0:WY.P.x0,y0:WY.P.y0,txt:$('wyBody').textContent}:null,tips:Object.keys(TIPS),ph:()=>PH,ap:()=>({host:AP.host,app:AP.app,ask:!!AP.ask,wait:!!AP.wait,ready:AP.ready}),tab:tabShow,ls:{start:lsStart,go:lsGo,end:lsEnd,keys:LESSONS.map(l=>l.k),state:()=>LS&&{k:LS.l.k,i:LS.i,n:LS.l.steps.length,d:LS.d,t:$('lsT').textContent,b:$('lsB').textContent},act:j=>LS.l.steps[LS.i].a[j][1](LS.d),runs:()=>runs.map(r=>({name:r.name,end:r.res.end,x:r.res.x,y:r.res.y,hit0:r.res.hit0,others:r.res.others}))},aimAt,aimSolve,ah:{solve:ahSolve,run:ahRun,shot:()=>shot,last:()=>AH&&{ok:AH.ok,err:AH.err,miss:AH.miss,ctl:AH.ctl,first:AH.first}},sim,params,zone,L,R,Z,FOUL,G,SAND,WH,view:()=>{drawT();return{...lastG,PORT}},vw:{set:setView,get:()=>VIEW,at:(x,y)=>ALTCM.pj(x,y,0),info:()=>{drawT();return altInfo},names:Object.keys(VIEWS)},zoom:()=>{drawT();return zoomWin&&{sx:zoomWin[1],from:zoomWin[0]}},state:()=>JSON.parse(JSON.stringify({BOARD,GM})),grip:()=>MUC,bounce:()=>EC,setBoard:b=>{BOARD=b.map(q=>({x:q.x,y:q.y,c:q.c||'a'}));bdChanged(false)},share:{encode:shEncode,decode:shDecode},ad:{run:me=>{const A=adRun(me);$('adOut').innerHTML=adText(A);return{me:A.me,now:A.now,C:A.C.map(c=>({k:c.k,j:c.j,name:c.name,s:c.s,o:c.o,aim:c.aim,mean:c.mc.mean,sd:c.mc.sd,win:c.mc.win,worse:c.mc.worse,S:c.mc.S,la:c.la})),seq:A.seq,ham:A.ham}},left:n=>{adLeft=n;$('adL').value=n},quick:(B,q,c)=>qThrow(B,q,c,adQ()),plan:(B,me,last)=>adPlan(B,me,last,adQ()),set:i=>adSet(i),score:(list,me)=>adScore(list,me),txt:()=>$('adOut').textContent,cands:me=>adCands(me).map(c=>c.name)},ch:{keys:CHS.map(c=>c.k),start:chStart,pick:i=>{if(CH&&!CH.done){CH.pick=i;chRender()}},run:()=>chRun(),own:()=>{const o=chOwn();return o&&{ok:o.ok}},state:()=>CH&&{k:CH.c.k,pick:CH.pick,done:CH.done,right:CH.right||null,n:CH.d.ch.length,T:CH.d.T.map(t=>({s:t.s,...t.o})),out:$('chOut').textContent,runs:runs.map(r=>({end:r.res.end,x:r.res.x,y:r.res.y,hit0:r.res.hit0,others:r.res.others}))}},rp:{state:()=>RP&&!$('rp').hidden?{n:RP.fr.length,i:RP.cur,hi:RP.hi,hits:RP.res.hits.length,contact:RP.i,kind:RP.fr[RP.cur].kind,t:RP.fr[RP.cur].t,txt:$('rpTxt').textContent,e:$('rpE').textContent,h:RP.h,p:RP.fr[RP.cur].p}:null,go:i=>rpGo(i),hit:k=>RP&&rpLoad(RP.run,k)},rc:{fit:rows=>{const F=rcFit(rows);return{n:F.n,off:F.off,ok:F.ok,v:F.v,p:F.p,d:F.d}},err:()=>relErr(),on:rcOn,lag:rcLag,best:rcBest,set:r=>{RL.r=r;rcSave();rcRender()}},lg:{set:(r,f)=>{LG.r=r.map(q=>({s:0,y:'19',rel:'30',t:'',x:'',w:'',an:false,sp:1.5,d:0,m:null,...q}));if(f)Object.assign(LG.f,f);lgSave();lgRender()},n:()=>LG.r.length,fit:()=>{const F=lgFit();return{V:Object.fromEntries(F.V.map(v=>[v.k,{...v}])),x:F.x,sd:F.sd,mu:F.S.mu,muSe:F.muSe,mx:F.mx,mx1:F.mx1,my:F.my,my1:F.my1}},use:lgUse,back:lgBack,row:lgRow,pred:q=>{const o=lgPred(lgRow(q));return{...o}}},pr:{shots:PSH.map(s=>s.k),plan:()=>PRP&&PRP.key==prKey()?JSON.parse(JSON.stringify(PRP.R)):null,lag:(k,c,E)=>prLag(PSH.find(s=>s.k==k),c,E),groups:()=>{const g=prGroups();return Object.fromEntries(Object.entries(g).map(([k,a])=>[k,a.map(q=>q.s.k)]))},rate:prRate,state:()=>JSON.parse(JSON.stringify(PR))},cg:{sw:()=>({run:!!CGW.t0,last:CGW.last,msg:CGW.msg}),prog:()=>$('cgProg').textContent,go:cgGo,set:(a,b)=>{if(a)CG.s=a;if(b)CG.b=b;cgSave();cgRender()},sand:()=>cgFitSand(),bnc:()=>cgFitBnc(),apply:cgApply,defaults:cgDefaults,result:()=>{const X=cgResult();return{mu0:X.mu0,mu1:X.mu1,e0:X.e0,e1:X.e1,v0:X.v0,v1:X.v1,x0:X.r0.x,x1:X.r1.x,s0:X.h0.s,s1:X.h1.s}}},hb:()=>{const r=pv.a>0&&pv.res?pv.res:runs.length==1?runs[0].res:null,d=r&&hbData(r,BOARD);return d&&{send:d.send,edge:d.edge,full:d.full,cut:d.cut,vT:d.h.vT,j:d.h.j}},nrg:()=>runs.length==1?(({E0,slide,spin,others,sand,hits,gutter,slope})=>({E0,slide,spin,others,sand,hits,gutter,slope}))(nrgAt(runs[0].res,T)):null,wi:(k,i)=>{const w=wiRun(k,i);return w&&{k:w.k,lab:w.lab,a:{x:w.ra.x,y:w.ra.y,end:w.ra.end,x0:w.A.x0},b:{x:w.rb.x,y:w.rb.y,end:w.rb.end,x0:w.B.x0},txt:$('wiOut').textContent}},wiOpts:k=>wiOpts(k).map(o=>o[0]),snd:{on:()=>sndOn,ready:()=>!!SBUF,log:()=>({...SLOG,hits:[...SLOG.hits],live:SV.length}),clear:()=>{SLOG={hits:[],voices:0,peak:0}},clips:Object.keys(SNDS)},ghost:()=>ghostOn()?runs[0].ghost.map(d=>({n:d.n,eff:d.eff,who:d.who,cal:!!d.cal})):null};
 }
 </script>
 </body></html>
