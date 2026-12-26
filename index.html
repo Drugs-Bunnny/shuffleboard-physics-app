@@ -279,7 +279,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 <div class="go"><b id="goP">The same flick goes</b><div class="seg" id="goPw" role="group" aria-labelledby="goP"><button data-w="-1">Shorter</button><button data-w="0">Normal</button><button data-w="1">Longer</button></div></div>
 <div class="go"><label for="goRel">Let go <output id="goRelO"></output></label><input id="goRel" type="range" min="5" max="45" step="1"></div>
 <div class="gsw"><button id="goLine">Aim line</button><button id="goSnd">Sound</button><button id="goVib">Vibration</button></div>
-<p>The table and shot settings are for games only. Play keeps its own.</p>
+<p>These table and shot settings are for games only. Before a throw, tap the table for a closer look at the scoring end.</p>
 <div class="gob"><button id="goRs">Reset</button><button class="primary" id="goOk">Done</button></div></dialog>
 <div class="viewrow" id="viewRow"><div class="seg vseg" id="viewSeg" role="group" aria-label="Table view"><button data-v="top" aria-pressed="true">Top down</button><button data-v="3d" aria-pressed="false">3D</button><button data-v="shoot" aria-pressed="false">Shooter's eye</button><button data-v="curve" aria-pressed="false">Curve, exaggerated</button></div>
 <button id="vwMore" aria-expanded="false" aria-controls="viewRow">More ▾</button>
@@ -627,7 +627,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="188" data-d="2026-12-26">Build 188 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="190" data-d="2026-12-26">Build 190 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -3872,13 +3872,13 @@ function dayBoard(key){let z=[...key].reduce((a,c)=>(a*31+c.charCodeAt(0))%21474
 const GCP={easy:['Easy',3],medium:['Medium',1.8],hard:['Hard',1]};
 const MTO=[7,15,21];
 const GN={clear:'Clear the table',eight:'Eight pucks',mark:'Hit the mark',day:"Today's board"};
-let GS={stars:GLV.map(()=>0),eight:{best:null,n:0},mark:{best:null,n:0},day:{d:'',best:null,run:0},to:15,match:{easy:[0,0],medium:[0,0],hard:[0,0]},op:'easy',sand:null,crown:null,pw:0,vib:true,line:true,did:false},GW=null,gMenu=true,gPend=null,gP={x:.3,y:0},gF=null,gCamN='aim',gCamT=0;
+let GS={stars:GLV.map(()=>0),eight:{best:null,n:0},mark:{best:null,n:0},day:{d:'',best:null,run:0},to:15,match:{easy:[0,0],medium:[0,0],hard:[0,0]},op:'easy',sand:null,crown:null,pw:0,vib:true,line:true,did:false,peek:false},GW=null,gMenu=true,gPend=null,gP={x:.3,y:0},gF=null,gCamN='aim',gCamT=0;
 function gLoad(){let d;try{d=JSON.parse(localStorage.getItem(GSK))}catch(e){}if(!d||typeof d!='object')return;const int=(v,hi)=>Number.isInteger(v)&&v>=0?Math.min(v,hi):0,num=v=>typeof v=='number'&&isFinite(v);
  if(Array.isArray(d.stars))GS.stars=GLV.map((_,i)=>int(d.stars[i],3));
  ['eight','mark'].forEach(k=>{const q=d[k];if(q&&q.n>0)GS[k]={best:int(q.best,k=='eight'?32:9999),n:int(q.n,1e6)}});
  if(d.day&&/^\d{4}-\d\d-\d\d$/.test(d.day.d)&&num(d.day.best))GS.day={d:d.day.d,best:Math.round(d.day.best),run:int(d.day.run,1e6)};if(MTO.includes(d.to))GS.to=d.to;
  if(d.match)Object.keys(GCP).forEach(k=>{const q=d.match[k];if(Array.isArray(q))GS.match[k]=[int(q[0],1e6),int(q[1],1e6)]});
- if(d.op=='two'||GCP[d.op])GS.op=d.op;if(SAND[d.sand]||d.sand=='my')GS.sand=d.sand;if(num(d.crown)&&Math.abs(d.crown)<=3)GS.crown=d.crown;if([-1,0,1].includes(d.pw))GS.pw=d.pw;for(const k of['vib','line','did'])if(typeof d[k]=='boolean')GS[k]=d[k];
+ if(d.op=='two'||GCP[d.op])GS.op=d.op;if(SAND[d.sand]||d.sand=='my')GS.sand=d.sand;if(num(d.crown)&&Math.abs(d.crown)<=3)GS.crown=d.crown;if([-1,0,1].includes(d.pw))GS.pw=d.pw;for(const k of['vib','line','did','peek'])if(typeof d[k]=='boolean')GS[k]=d[k];
  const w=d.now,g=w&&gmRead(w.gm);if(!w||!w.sl)return;
  GW={BOARD:[],GM:{on:false},UNDO:[],runs:[],T:0,shot:0,flick:false,view:VIEW,sl:Object.fromEntries(GSL.map(i=>[i,num(w.sl[i])?w.sl[i]:$(i).defaultValue]))};
  if(!g)return;const x=w.gm;
@@ -3943,17 +3943,20 @@ function gPlay(){gMenu=false;gPush();gWake();gUI();const v=g3No?'shoot':'3d';if(
 $('gBack').onclick=gGoHome;document.addEventListener('keydown',e=>{if(e.key=='Escape'&&inG&&!$('gOpt').open&&!gMenu&&GM.on)gGoHome()});
 /* where the camera stands: behind the waiting puck with the whole board ahead, or close over the scoring end, from where it goes back by itself unless the round is over */
 const GCAM={aim:()=>g3Wide()?{t:[.98,0,0],az:Math.PI,el:.54,d:2.35}:{t:[1.12,0,0],az:Math.PI,el:.7,d:2.75},far:()=>({t:[L-.3,0,0],az:Math.PI,el:.8,d:g3Wide()?1.2:1.5})};
-function gCam(k,snap){clearTimeout(gCamT);gCamN=k;if(k=='far'&&!GM.roundOver)gCamT=setTimeout(()=>{if(inG&&!GM.busy&&!GM.roundOver)gCam('aim')},1500);if(W3&&g3Cam&&VIEW=='3d')g3Go(GCAM[k](),snap)}
+function gCam(k,snap,ms=1500){clearTimeout(gCamT);gCamN=k;if(k=='far'&&!GM.roundOver)gCamT=setTimeout(()=>{if(inG&&!GM.busy&&!GM.roundOver)gCam('aim')},ms);if(W3&&g3Cam&&VIEW=='3d')g3Go(GCAM[k](),snap)}
 /* the one control. A finger or the mouse anywhere on the picture holds the waiting puck: sideways moves it across, and letting go in a stroke up the table throws it.
    FLS px/s is FLV m/s as in Flick to shoot, squeezed a little more (GFP), so a puck is easier to place. That is a choice for playability */
 const GFP=.3;
 {const HX=.3,/* metres on the board per pixel, where the puck waits */
  mpp=()=>{if(VIEW!='3d')return .2/Math.abs(ALTCM.pj(HX,-.1,0)[0]-ALTCM.pj(HX,.1,0)[0]);const c=GCAM.aim(),D=Math.hypot(c.t[0]-c.d*Math.cos(c.el)-HX,c.d*Math.sin(c.el));return 2*D*Math.tan(g3Cam.fov*Math.PI/360)/glC.clientHeight},
  lean=y=>{if(VIEW!='3d')return flLean(HX,y);const V=window.THREE3.Vector3,p=x=>{const v=new V(x,0,-y).project(g3Cam);return[v.x*glC.clientWidth/2,-v.y*glC.clientHeight/2]},a=p(HX),b=p(HX+.3);return Math.atan2(a[0]-b[0],a[1]-b[1])},
- down=e=>{if(!inG||gMenu||e.button||gF||flBusy()||!GM.on||(VIEW=='3d'?!W3:!ALTCM))return;e.preventDefault();try{e.currentTarget.setPointerCapture(e.pointerId)}catch(q){}if(gCamN!='aim')gCam('aim');gF={id:e.pointerId,y0:gP.y,k:mpp(),S:[[e.timeStamp,e.clientX,e.clientY]]};drawT()},
+ down=e=>{if(!inG||gMenu||e.button||gF||flBusy()||!GM.on||(VIEW=='3d'?!W3:!ALTCM))return;e.preventDefault();try{e.currentTarget.setPointerCapture(e.pointerId)}catch(q){}const far=gCamN!='aim';if(far)gCam('aim');gF={far,id:e.pointerId,y0:gP.y,k:mpp(),S:[[e.timeStamp,e.clientX,e.clientY]]};drawT()},
  at=x=>flY(gF.y0-(x-gF.S[0][1])*gF.k),
  move=e=>{if(!gF||e.pointerId!=gF.id)return;const E=e.getCoalescedEvents&&e.getCoalescedEvents();for(const q of E&&E.length?E:[e])gF.S.push([q.timeStamp,q.clientX,q.clientY]);gP={x:Math.max(.06,Math.min(X0(),X0()-(e.clientY-gF.S[0][2])*gF.k)),y:at(e.clientX)};drawT()},
- up=e=>{if(!gF||e.pointerId!=gF.id)return;const S=gF.S,z=S[S.length-1],W=S.filter(q=>z[0]-q[0]<=80),up=W[0][2]-z[2],{sp,ang}=flFit(S.map(q=>[q[0],-q[2],q[1]]));
+ up=e=>{if(!gF||e.pointerId!=gF.id)return;const S=gF.S;
+  /* a tap looks at the scoring end for a few seconds, another one comes back */
+  if(e.type=='pointerup'&&VIEW=='3d'&&e.timeStamp-S[0][0]<350&&S.every(q=>Math.hypot(q[1]-S[0][1],q[2]-S[0][2])<8)){const f=gF;gF=null;gP={x:X0(),y:f.y0};if(!f.far){GS.peek=true;gCam('far',false,3500)}drawT();return}
+  const z=S[S.length-1],W=S.filter(q=>z[0]-q[0]<=80),up=W[0][2]-z[2],{sp,ang}=flFit(S.map(q=>[q[0],-q[2],q[1]]));
   /* where the stroke began sets where the puck starts */
   let k=S.length-1;while(k>0&&S[k-1][2]-S[k][2]>.2*sp*(S[k][0]-S[k-1][0])/1000)k--;
   const go=e.type=='pointerup'&&W.length>1&&e.timeStamp-z[0]<=60&&up>0&&Math.abs(ang)<=1&&sp>=2*FLMIN,y=at(S[go?k:S.length-1][1]);gF=null;gP={x:X0(),y};if(go)gToss(sp,ang-lean(y),y);else drawT()};
@@ -3977,7 +3980,7 @@ function gStart(k,lv=0){gFlush();cancelAnimationFrame(raf);sndStop();MC.tok++;MC
   if(k=='mark')GM.tg=gSpot(0);runs=[];T=0;clrOut();BOARD=k=='clear'?[...l.b.map(q=>at('b',q)),...(l.r||[]).map(q=>at('r',q))]:k=='day'?dayBoard(GM.day):[];bdChanged(false);gameUI()}
  gPlay();save()}
 /* until the first flick, the line of text says how to aim as well */
-const GHOW='Slide your puck sideways to aim, then flick it up the table.',gHow=t=>GS.did?t:GHOW,gHow2=(t,u=t)=>GS.did?t:`${u} ${GHOW}`;
+const GHOW='Slide your puck sideways to aim, then flick it up the table.',gPeek=t=>t+(GS.peek||g3No?'':' Tap for a closer look at the far end.'),gHow=t=>GS.did?t:GHOW,gHow2=(t,u=t)=>GS.did?gPeek(t):`${u} ${GHOW}`;
 /* once more, or the next level after a win */
 function gAgain(){if(!GM.k)return;gStart(GM.k,GM.k=='clear'?Math.min(GLV.length-1,GM.lv+(GM.won?1:0)):0)}
 /* just before a throw. Hit the mark starts every throw on an empty board */
