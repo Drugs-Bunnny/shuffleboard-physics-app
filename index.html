@@ -627,7 +627,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="186" data-d="2026-12-26">Build 186 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="188" data-d="2026-12-26">Build 188 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -3872,13 +3872,13 @@ function dayBoard(key){let z=[...key].reduce((a,c)=>(a*31+c.charCodeAt(0))%21474
 const GCP={easy:['Easy',3],medium:['Medium',1.8],hard:['Hard',1]};
 const MTO=[7,15,21];
 const GN={clear:'Clear the table',eight:'Eight pucks',mark:'Hit the mark',day:"Today's board"};
-let GS={stars:GLV.map(()=>0),eight:{best:null,n:0},mark:{best:null,n:0},day:{d:'',best:null,run:0},to:15,match:{easy:[0,0],medium:[0,0],hard:[0,0]},op:'easy',sand:null,crown:null,pw:0,vib:true,line:true},GW=null,gMenu=true,gPend=null,gP={x:.3,y:0},gF=null,gCamN='aim',gCamT=0;
+let GS={stars:GLV.map(()=>0),eight:{best:null,n:0},mark:{best:null,n:0},day:{d:'',best:null,run:0},to:15,match:{easy:[0,0],medium:[0,0],hard:[0,0]},op:'easy',sand:null,crown:null,pw:0,vib:true,line:true,did:false},GW=null,gMenu=true,gPend=null,gP={x:.3,y:0},gF=null,gCamN='aim',gCamT=0;
 function gLoad(){let d;try{d=JSON.parse(localStorage.getItem(GSK))}catch(e){}if(!d||typeof d!='object')return;const int=(v,hi)=>Number.isInteger(v)&&v>=0?Math.min(v,hi):0,num=v=>typeof v=='number'&&isFinite(v);
  if(Array.isArray(d.stars))GS.stars=GLV.map((_,i)=>int(d.stars[i],3));
  ['eight','mark'].forEach(k=>{const q=d[k];if(q&&q.n>0)GS[k]={best:int(q.best,k=='eight'?32:9999),n:int(q.n,1e6)}});
  if(d.day&&/^\d{4}-\d\d-\d\d$/.test(d.day.d)&&num(d.day.best))GS.day={d:d.day.d,best:Math.round(d.day.best),run:int(d.day.run,1e6)};if(MTO.includes(d.to))GS.to=d.to;
  if(d.match)Object.keys(GCP).forEach(k=>{const q=d.match[k];if(Array.isArray(q))GS.match[k]=[int(q[0],1e6),int(q[1],1e6)]});
- if(d.op=='two'||GCP[d.op])GS.op=d.op;if(SAND[d.sand]||d.sand=='my')GS.sand=d.sand;if(num(d.crown)&&Math.abs(d.crown)<=3)GS.crown=d.crown;if([-1,0,1].includes(d.pw))GS.pw=d.pw;for(const k of['vib','line'])if(typeof d[k]=='boolean')GS[k]=d[k];
+ if(d.op=='two'||GCP[d.op])GS.op=d.op;if(SAND[d.sand]||d.sand=='my')GS.sand=d.sand;if(num(d.crown)&&Math.abs(d.crown)<=3)GS.crown=d.crown;if([-1,0,1].includes(d.pw))GS.pw=d.pw;for(const k of['vib','line','did'])if(typeof d[k]=='boolean')GS[k]=d[k];
  const w=d.now,g=w&&gmRead(w.gm);if(!w||!w.sl)return;
  GW={BOARD:[],GM:{on:false},UNDO:[],runs:[],T:0,shot:0,flick:false,view:VIEW,sl:Object.fromEntries(GSL.map(i=>[i,num(w.sl[i])?w.sl[i]:$(i).defaultValue]))};
  if(!g)return;const x=w.gm;
@@ -3958,7 +3958,7 @@ const GFP=.3;
   let k=S.length-1;while(k>0&&S[k-1][2]-S[k][2]>.2*sp*(S[k][0]-S[k-1][0])/1000)k--;
   const go=e.type=='pointerup'&&W.length>1&&e.timeStamp-z[0]<=60&&up>0&&Math.abs(ang)<=1&&sp>=2*FLMIN,y=at(S[go?k:S.length-1][1]);gF=null;gP={x:X0(),y};if(go)gToss(sp,ang-lean(y),y);else drawT()};
  for(const c of[glC,altC]){c.addEventListener('pointerdown',down);c.addEventListener('pointermove',move);c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);c.addEventListener('touchstart',e=>{if(inG)e.preventDefault()},{passive:false})}}
-function gToss(sp,ang,y){const v=Math.max(1,Math.min(2.6,FLV*(1+.08*GS.pw)*Math.pow(sp/FLS,GFP)));gOne(v,-y*IN,-Math.max(-10,Math.min(10,v*Math.tan(ang*FLA)*100)))}
+function gToss(sp,ang,y){GS.did=true;const v=Math.max(1,Math.min(2.6,FLV*(1+.08*GS.pw)*Math.pow(sp/FLS,GFP)));gOne(v,-y*IN,-Math.max(-10,Math.min(10,v*Math.tan(ang*FLA)*100)))}
 /* throw with a given speed, start and wrist push, in the sliders' units */
 function gOne(v,y0,push){const n=isCpu(GM.turn)?0:gSpin[gWho()],w=$('spin').value;gSpT=n;$('v').value=v.toFixed(3);$('y0').value=y0.toFixed(1);$('push').value=push.toFixed(1);
  shot=Math.sign(n);if(n)$('spin').value=Math.abs(n)*GSTEP;refresh();one();shot=0;$('spin').value=w;refresh()}
@@ -3973,9 +3973,11 @@ function gStart(k,lv=0){gFlush();cancelAnimationFrame(raf);sndStop();MC.tok++;MC
  if(k=='match')newGame(gMatchOpts(GS.op));
  else{const l=GLV[lv],n=k=='clear'?l.n:k=='eight'?8:k=='day'?DAYN:3,at=(c,q)=>({x:L-q[0]/IN,y:q[1]/IN,c});
   GM={on:true,k,lv,n,sc:{r:0,b:0},first:'r',turn:'r',left:{r:n,b:0},round:1,roundOver:false,over:false,busy:false,last:null,to:15,cpu:false,log:[],rounds:[],won:0,
-   msg:k=='clear'?`Knock off ${l.b.length>1?`all ${l.b.length} blue pucks`:'the blue puck'} with a flick.`:k=='eight'?'Flick your puck up the table.':k=='day'?'Four throws to beat the blue pucks.':'Flick your puck into the ring.'};if(k=='day')GM.day=dayKey();
+   msg:k=='clear'?(w=>gHow2(`${w} with a flick.`,w+'.'))(`Knock off ${l.b.length>1?`all ${l.b.length} blue pucks`:'the blue puck'}`):k=='eight'?gHow('Flick your puck up the table.'):k=='day'?gHow2('Four throws to beat the blue pucks.'):gHow2('Flick your puck into the ring.','Stop in the ring.')};if(k=='day')GM.day=dayKey();
   if(k=='mark')GM.tg=gSpot(0);runs=[];T=0;clrOut();BOARD=k=='clear'?[...l.b.map(q=>at('b',q)),...(l.r||[]).map(q=>at('r',q))]:k=='day'?dayBoard(GM.day):[];bdChanged(false);gameUI()}
  gPlay();save()}
+/* until the first flick, the line of text says how to aim as well */
+const GHOW='Slide your puck sideways to aim, then flick it up the table.',gHow=t=>GS.did?t:GHOW,gHow2=(t,u=t)=>GS.did?t:`${u} ${GHOW}`;
 /* once more, or the next level after a win */
 function gAgain(){if(!GM.k)return;gStart(GM.k,GM.k=='clear'?Math.min(GLV.length-1,GM.lv+(GM.won?1:0)):0)}
 /* just before a throw. Hit the mark starts every throw on an empty board */
@@ -3997,7 +3999,7 @@ const GSH={lag:'a lag',hang:'a hanger',take:'a takeout',bump:'a bump',guard:'a g
 const gDid=l=>l.who=='b'&&GM.cpu?GSH[l.sh]&&!(l.sh=='hang'&&l.short=='a hanger')?`Computer tried ${GSH[l.sh]}: ${l.sh=='take'?l.knocked?'hit, ':'missed, ':''}${l.short}`:`Computer: ${l.short}`:`${GM.cpu?'You':PNAME[l.who]}: ${l.short}${l.v?` at ${l.v} m/s`:''}`;
 /* the line of text in a match: the last throw, then whose turn it is, with what to change if their last one left the board */
 function gLine(){if(GM.over)return (GM.msg||'')+gSum();if(GM.roundOver)return GM.msg;const l=(GM.log||[]).filter(e=>e.rd==GM.round).pop(),cpu=isCpu(GM.turn),m=(GM.log||[]).filter(e=>e.rd==GM.round&&e.who==GM.turn).pop(),tip=m&&m.tip?`: ${m.tip}`:'';
- return`${l&&l.short?gDid(l)+'. ':''}${cpu?'The computer is thinking…':GM.cpu?l?`Your throw${tip}.`:'Flick your puck up the table.':`${PNAME[GM.turn]} to throw${tip}.`}`}
+ return`${l&&l.short?gDid(l)+'. ':''}${cpu?'The computer is thinking…':GM.cpu?l?`Your throw${tip}.`:gHow('Flick your puck up the table.'):`${PNAME[GM.turn]} to throw${tip}.`}`}
 /* why a hit moved a blue puck without knocking it off: too far off centre, or too soft. The speed is for a straight, full hit with no spin, found by halving */
 function gWhyHit(r,B){const h=r.hit0,b=h&&B[h.j-1];if(!b||b.c!='b')return'';if(h.cut>30)return`A glancing hit, ${Math.round(h.cut)}° off centre. Aim nearer the middle of the puck.`;
  const y0=flY(b.y),run=b.x-2*R-X0(),off=v=>{const q=sim({...params(0),others:[b],lump:null,y0,v0:v,push:(b.y-y0)*v/run}).others[0];return q.end!='stop'||!inPlay(q.x)};let lo=.8,hi=2.6;if(!off(hi))return'';for(let i=0;i<9;i++){const m=(lo+hi)/2;off(m)?hi=m:lo=m}
