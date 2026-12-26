@@ -627,7 +627,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="178" data-d="2026-12-26">Build 178 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="180" data-d="2026-12-26">Build 180 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -1915,14 +1915,14 @@ function mcBefore(){if(!GM.on||GM.roundOver||GM.over){mcRender();return}
 /* the computer: the advisor's pick, with a random release error like a steady player's */
 /* took: how long it has been thinking already, which counts towards the pause before it throws */
 function mcCpu(took=0){const tok=MC.tok;setTimeout(()=>{if(tok!=MC.tok||!isCpu(GM.turn)||GM.busy||GM.roundOver)return;
- /* in the Game tab an easier computer has a shakier hand, and the easiest also picks its second choice half the time */if(AD&&AD.C.length)adSet(GM.g=='easy'&&AD.C.length>1&&Math.random()<.5?1:0);const em=GM.em||1,E={v:relErr().v*em,p:relErr().p*em},g=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
+ /* in the Game tab an easier computer has a shakier hand, and the easiest also picks its second choice half the time */if(AD&&AD.C.length){const k=GM.g=='easy'&&AD.C.length>1&&Math.random()<.5?1:0;adSet(k);MC.sh=AD.C[k].k}const em=GM.em||1,E={v:relErr().v*em,p:relErr().p*em},g=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
  $('v').value=Math.max(1,Math.min(2.6,+$('v').value*(1+E.v/100*g()))).toFixed(3);$('push').value=Math.max(-10,Math.min(10,+$('push').value+E.p*g())).toFixed(1);refresh();
  MC.cpuGo=true;one();},reduce?150:Math.max(150,900-took))}
 /* after a throw: what it did to the score, against the coach's pick */
 function mcAfter(run,t){if(!GM.log)GM.log=[];const a=MC.adv&&!MC.adv.wait&&MC.adv.turn==t?MC.adv:null,now1=adScore(BOARD.map(b=>({...b,end:'stop'})),t),r=run.res;
  const res=r.end=='stop'?inPlay(r.x)?`stayed in play, ${zone(r)}`:'stopped short of halfway and was removed':zone(r);
  const knocked=r.others.filter((o,i)=>o.moved>.002).length;
- const e={rd:GM.round,who:t,short:gWhere(r).toLowerCase(),cpu:isCpu(t)||!!(GM.cpu&&t=='b'),res,knocked,now0:a?a.now:null,now1,pick:a&&a.C[0]?{name:a.C[0].name,mean:a.C[0].mean,aim:a.C[0].aim,why:a.C[0].why}:null};
+ const e={rd:GM.round,who:t,short:gWhere(r).toLowerCase(),v:gV(),tip:isCpu(t)?'':gTip(r),sh:isCpu(t)?MC.sh:'',cpu:isCpu(t)||!!(GM.cpu&&t=='b'),res,knocked,now0:a?a.now:null,now1,pick:a&&a.C[0]?{name:a.C[0].name,mean:a.C[0].mean,aim:a.C[0].aim,why:a.C[0].why}:null};
  GM.log.push(e);MC.adv=null}
 function mcRevHtml(e){if(!e)return'';const nm=e.cpu?`The computer's throw for ${PNAME[e.who]}`:`${PNAME[e.who]}'s throw`,p=e.pick;
  const s=`<p><b>${nm}:</b> the puck ${e.res}${e.knocked?`, and moved ${e.knocked} puck${e.knocked>1?'s':''} on the board`:''}. As the board stands: ${mcSc(e.now1,e.who)}${e.now0!=null?` (before: ${mcSc(e.now0,e.who)})`:''}.</p>`;
@@ -3955,7 +3955,7 @@ const GFP=.3;
  for(const c of[glC,altC]){c.addEventListener('pointerdown',down);c.addEventListener('pointermove',move);c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);c.addEventListener('touchstart',e=>{if(inG)e.preventDefault()},{passive:false})}}
 function gToss(sp,ang,y){const v=Math.max(1,Math.min(2.6,FLV*(1+.08*GS.pw)*Math.pow(sp/FLS,GFP)));gOne(v,-y*IN,-Math.max(-10,Math.min(10,v*Math.tan(ang*FLA)*100)))}
 /* throw with a given speed, start and wrist push, in the sliders' units */
-function gOne(v,y0,push){const n=isCpu(GM.turn)?0:gSpin[gWho()],w=$('spin').value;$('v').value=v.toFixed(3);$('y0').value=y0.toFixed(1);$('push').value=push.toFixed(1);
+function gOne(v,y0,push){const n=isCpu(GM.turn)?0:gSpin[gWho()],w=$('spin').value;gSpT=n;$('v').value=v.toFixed(3);$('y0').value=y0.toFixed(1);$('push').value=push.toFixed(1);
  shot=Math.sign(n);if(n)$('spin').value=Math.abs(n)*GSTEP;refresh();one();shot=0;$('spin').value=w;refresh()}
 /* spin: each tap adds a step towards that side, up to three, and the other button takes it off again. It stays for the next throw; two players each keep their own */
 const GSTEP=2,gWho=()=>GM.g=='two'?GM.turn:'r';let gSpin={r:0,b:0};
@@ -3978,23 +3978,30 @@ function gThrow(){if(GM.k=='mark')BOARD=[]}
 /* where a puck ended, in a few words */
 const gWhere=r=>r.end=='gutter'?'In the gutter':r.end=='off'?'Off the end':!inPlay(r.x)?'Short of halfway, removed':pts(r.x)==4?'A hanger':`${pts(r.x)} zone`;
 const gName=c=>!GM.cpu?PNAME[c]:c=='r'?'You':'Computer';
-/* the line of text in a match: the last throw, then whose turn it is */
-function gLine(){if(GM.over)return GM.msg||'';if(GM.roundOver)return GM.msg;const l=(GM.log||[]).filter(e=>e.rd==GM.round).pop(),cpu=isCpu(GM.turn);
- return`${l?`${GM.cpu?l.who=='b'?'Computer':'You':PNAME[l.who]}: ${l.short||''}. `:''}${cpu?'The computer is thinking…':GM.cpu?l?'Your throw.':'Flick your puck up the table.':PNAME[GM.turn]+' to throw.'}`}
+/* how hard the last throw was, and after one that hit nothing and left the board, the speed that would have stopped in the 3 zone */
+const gV=()=>(+$('v').value).toFixed(2);
+let gSpT=0;/* that throw's spin, which the buttons keep for the next one */
+function gTip(r){if(!inG||r.hit0||r.end=='gutter'||r.end=='stop'&&inPlay(r.x))return'';const s=shot,w=$('spin').value;shot=Math.sign(gSpT);if(gSpT)$('spin').value=Math.abs(gSpT)*GSTEP;const a=aimSolve(L-Z/2,0);shot=s;$('spin').value=w;return a.ok?`${a.v.toFixed(2)} m/s reaches the 3 zone`:''}
+/* what the computer was trying, in the words Learn uses */
+const GSH={lag:'a lag',hang:'a hanger',take:'a takeout',bump:'a bump',guard:'a guard'};
+const gDid=l=>l.who=='b'&&GM.cpu?GSH[l.sh]&&!(l.sh=='hang'&&l.short=='a hanger')?`Computer tried ${GSH[l.sh]}: ${l.sh=='take'?l.knocked?'hit, ':'missed, ':''}${l.short}`:`Computer: ${l.short}`:`${GM.cpu?'You':PNAME[l.who]}: ${l.short}${l.v?` at ${l.v} m/s`:''}`;
+/* the line of text in a match: the last throw, then whose turn it is, with what to change if their last one left the board */
+function gLine(){if(GM.over)return GM.msg||'';if(GM.roundOver)return GM.msg;const l=(GM.log||[]).filter(e=>e.rd==GM.round).pop(),cpu=isCpu(GM.turn),m=(GM.log||[]).filter(e=>e.rd==GM.round&&e.who==GM.turn).pop(),tip=m&&m.tip?`: ${m.tip}`:'';
+ return`${l&&l.short?gDid(l)+'. ':''}${cpu?'The computer is thinking…':GM.cpu?l?`Your throw${tip}.`:'Flick your puck up the table.':`${PNAME[GM.turn]} to throw${tip}.`}`}
 /* after a throw in one of the solo games */
 function gAfter(run){const r=run.res,stop=r.end=='stop',mine=stop&&inPlay(r.x);run.kept=true;
  if(GM.k=='mark'){gMark(run);return}
  const blue=BOARD.filter(b=>b.c=='b').length,nb=r.others.map((o,i)=>o.end=='stop'&&inPlay(o.x)?{x:o.x,y:o.y,c:BOARD[i].c}:null).filter(Boolean);if(mine)nb.push({x:r.x,y:r.y,c:'r'});
- BOARD=nb;GM.left.r--;GM.busy=false;const end=GM.left.r==0;
- if(GM.k=='eight'){const s=nb.reduce((a,b)=>a+pts(b.x),0),d=s-GM.sc.r;GM.sc.r=s;GM.msg=mine||stop&&d?`${d>=0?'+'+d:'−'+-d} point${Math.abs(d)==1?'':'s'}.`:stop?'Short of halfway, so that puck is removed.':r.end=='off'?'Too hard: off the end.':'In the gutter.';
+ BOARD=nb;GM.left.r--;GM.busy=false;const end=GM.left.r==0,tip=gTip(r)&&` ${gTip(r)}.`;
+ if(GM.k=='eight'){const s=nb.reduce((a,b)=>a+pts(b.x),0),d=s-GM.sc.r;GM.sc.r=s;GM.msg=mine||stop&&d?`${d>=0?'+'+d:'−'+-d} point${Math.abs(d)==1?'':'s'}.`:stop?`Short of halfway at ${gV()} m/s, so it is removed.${tip}`:r.end=='off'?`Off the end at ${gV()} m/s.${tip}`:'In the gutter.';
   if(end){const best=GS.eight.best;GM.roundOver=GM.over=true;GS.eight={best:Math.max(best??0,s),n:GS.eight.n+1};GM.msg=`${s} points. ${best==null?'Your first score.':s>best?`A new best, up from ${best}!`:`Your best is ${best}.`}`}}
- else if(GM.k=='day'){const s=gDayS(),n=gSign(s),was=GS.day;GM.msg=`${gWhere(r)}. ${s>0?`You lead by ${s}.`:s<0?`Blue leads by ${-s}.`:'Nobody leads.'}`;
+ else if(GM.k=='day'){const s=gDayS(),n=gSign(s),was=GS.day;GM.msg=`${gWhere(r)} at ${gV()} m/s. ${s>0?`You lead by ${s}.`:s<0?`Blue leads by ${-s}.`:'Nobody leads.'}`;
   if(end){GM.roundOver=GM.over=true;const k=GM.day||dayKey(),same=was.d==k,y=new Date(k+'T12:00');y.setDate(y.getDate()-1);const yk=[y.getFullYear(),y.getMonth()+1,y.getDate()].map(v=>String(v).padStart(2,'0')).join('-');
    GS.day={d:k,best:same?Math.max(was.best,s):s,run:same?was.run:was.d==yk?was.run+1:1};GM.msg=`${n} on today's board. ${same?s>was.best?'Your best today!':`Your best today is ${gSign(GS.day.best)}.`:GS.day.run>1?`${GS.day.run} days in a row.`:''}`}}
  else{const left=nb.filter(b=>b.c=='b').length,used=GM.n-GM.left.r,l=GLV[GM.lv],out=blue-left;
   if(!left){GM.won=used<=l.p?3:used==l.p+1?2:1;GM.roundOver=GM.over=true;GS.stars[GM.lv]=Math.max(GS.stars[GM.lv],GM.won);GM.msg=`Cleared in ${used} throw${used>1?'s':''}: ${gStars(GM.won)}${GM.lv==GLV.length-1?' That was the last level.':''}`}
   else if(end){GM.roundOver=GM.over=true;GM.msg=`Out of throws with ${left} blue puck${left>1?'s':''} left.`}
-  else GM.msg=out?`${out>1?out+' pucks':'One'} off, ${left} to go.`:r.hit0?'You hit, but nothing went off.':stop&&r.x<Math.min(...nb.filter(b=>b.c=='b').map(b=>b.x))?`Too short${mine?', but your puck stays':' to reach'}.`:'Missed.'}
+  else GM.msg=out?`${out>1?out+' pucks':'One'} off, ${left} to go.`:r.hit0?'You hit, but nothing went off.':stop&&r.x<Math.min(...nb.filter(b=>b.c=='b').map(b=>b.x))?`Too short at ${gV()} m/s${mine?', but your puck stays':''}.`:'Missed.'}
  bdChanged(false);gameUI();gCam('far');drawT();save()}
 /* the ring: hit or miss, and by how much. Distance grows with speed squared, so the speed was off by about half as much as the distance */
 function gMark(run){const r=run.res,t=GM.tg,stop=r.end=='stop',d=stop?Math.hypot(r.x-t.x,r.y-t.y):9,hit=d<=t.r;BOARD=stop&&r.x>0?[{x:r.x,y:r.y,c:'r'}]:[];
