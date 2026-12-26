@@ -255,6 +255,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 #gTop{position:fixed;inset:0;z-index:31;pointer-events:none;padding:calc(10px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;align-items:flex-start}
 #gBack,#gSet{pointer-events:auto;position:absolute;left:12px;width:46px;height:46px;padding:0;border-radius:50%;border:0;background:#0009;color:#fff;font-size:22px;line-height:1}#gSet{left:auto;right:12px}:is(#gBack,#gSet):hover{background:#000c}@media(max-width:385px){#gTop #score:not([hidden]){gap:5px}#gTop .sc{padding:2px 8px!important;gap:5px!important;font-size:14px!important}}
 #gTop #score:not([hidden]){display:flex!important;gap:8px}#gTop .sc{display:flex;align-items:center;gap:7px;min-height:46px;padding:2px 14px;border-radius:23px;border:2px solid transparent;color:#fff;font-size:15px}#gTop .sc b{font:600 26px/1 Oswald,sans-serif;flex:none}#gTop .sc i{display:block;font:400 11px/1 "Source Sans 3",sans-serif;letter-spacing:2px;margin-top:3px}#gTop .sc span{line-height:1.15}#gTop .sc em{font:700 13px/1 "Source Sans 3",sans-serif;letter-spacing:0;margin-left:3px}#gTop .sc.r{background:#a81f2d}#gTop .sc.b{background:#2347a8}#gTop .sc.g0{background:#000a}#gTop .sc.on{border-color:#fff}
+#gTop #scT,.gsp{transition:opacity .25s,visibility .25s}#gTop.go #scT,#gTop.go .gsp{opacity:0;visibility:hidden}
 #gTop #scT{position:absolute;left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));margin:0 auto;width:fit-content;max-width:min(92%,560px);padding:9px 16px;border-radius:14px;background:#000a;color:#fff;font-size:17px;line-height:1.35;text-align:center}#gTop #scT:empty{display:none}#gTop #scT b{display:block;font:600 28px/1.25 Oswald,sans-serif}#gTop #scN:not([hidden]){pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));min-width:200px;min-height:52px;font-size:19px}#scL[hidden]{display:none}#gTop #scL:not([hidden]){pointer-events:auto;position:absolute;left:calc(50% + 6px);bottom:calc(18px + env(safe-area-inset-bottom));min-width:136px;max-width:calc(50% - 18px);min-height:52px;font-size:17px;padding:6px 8px;color:#fff;background:#3a150f;border-color:#ffffff60}#gTop #score:has(#scL:not([hidden])) #scN{left:calc(50% - 6px);transform:translateX(-100%);min-width:136px}#gTop #score:has(#scN:not([hidden])) #scT{bottom:calc(84px + env(safe-area-inset-bottom))}
 .gsp{pointer-events:auto;position:absolute;bottom:calc(104px + env(safe-area-inset-bottom));width:60px;height:60px;padding:0;border-radius:50%;border:2px solid transparent;background:#000a;color:#fff;font-size:26px;line-height:1;touch-action:manipulation}.gsp:hover{background:#000c}#gSpL{left:max(12px,calc(50% - 330px))}#gSpR{right:max(12px,calc(50% - 330px))}.gsp small{display:block;font:600 12px/1 "Source Sans 3",sans-serif;margin-top:3px}.gsp.on{background:#a81f2a;border-color:#fff}
 @media(orientation:landscape){#gTop{justify-content:flex-start;padding-left:70px}}@media(orientation:landscape) and (max-height:520px){#gTop #scT{right:auto;max-width:28%;text-align:left}.gsp{bottom:calc(50% - 40px)}}/* clear of the far end of the table */
@@ -643,7 +644,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="230" data-d="2026-12-26">Build 230 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="232" data-d="2026-12-26">Build 232 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -1125,6 +1126,8 @@ function zgeom(W,H){const sw=2*(WH+GUT),s=(H-12)/(2*(WH+.025)),rail=Math.max(12,
 /* while a shot is moving, skip what can't be seen (the top-down table behind another view), and on a device that can't keep up draw the close-up only every other frame */
 let ANIM=false,FMS=16,FNO=0;
 function drawT(){
+ /* nothing lies over the table while a puck in a game is on its way: no line of text, no spin buttons */
+ $('gTop').classList.toggle('go',!!(inG&&GM.busy&&ANIM));
  FNO++;const hidden=ANIM&&VIEW!='top'&&lastG&&tc.bgC,lag=ANIM&&FMS>30&&FNO%2&&zc.bgC;
  zoomWin=null;
  if(zoomOn&&zc.clientWidth){const W0=zc.clientWidth,H0=zc.clientHeight,pt=H0>W0,[W,H]=pt?[H0,W0]:[W0,H0],g=zgeom(W,H);zoomWin=[(-g.ox-g.rail)/g.sx-.13,g.sx]}
@@ -1992,7 +1995,7 @@ function mcCpu(took=0){const tok=MC.tok;setTimeout(()=>{if(tok!=MC.tok||!isCpu(G
 /* in a game the computer's puck is moved the way a hand does it: across to where it is thrown from, back, then pushed forward so that it reaches the release point at just the speed of the throw */
 function gHand(tok,go){const x1=X0(),x0=Math.min(x1,Math.max(.06,x1-.2)),y1=-$('y0').value/IN,v=+$('v').value,d=x1-x0;if(!inG||reduce||gMenu||d<.02){go();return}
  const was={...gP},A=.25+Math.min(.45,Math.abs(y1-was.y)*3),B=.4,C=2*d/v,ez=f=>f*f*(3-2*f);let t0=0;
- const step=now=>{if(tok!=MC.tok||!isCpu(GM.turn)||GM.busy||GM.roundOver)return;if(!t0)t0=now;const t=(now-t0)/1000;
+ const step=now=>{if(tok!=MC.tok||!isCpu(GM.turn)||GM.busy||GM.roundOver)return;if(!t0){t0=now;$('scT').textContent='The computer is throwing.'}const t=(now-t0)/1000;
   if(t>=A+B+C){gP=was;go();return}
   gP=t<A?{x:x1,y:was.y+(y1-was.y)*ez(t/A)}:t<A+B?{x:x1-d*ez((t-A)/B),y:y1}:{x:x0+d*((t-A-B)/C)**2,y:y1};drawT();requestAnimationFrame(step)};requestAnimationFrame(step)}
 /* after a throw: what it did to the score, against the coach's pick */
