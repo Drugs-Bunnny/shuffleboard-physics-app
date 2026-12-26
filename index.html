@@ -627,7 +627,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="174" data-d="2026-12-26">Build 174 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="176" data-d="2026-12-26">Build 176 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -950,7 +950,7 @@ const PTS=[];
 
 /* every puck gets the full contact-point friction model; pucks at rest stay put until something hits them */
 function sim(o){
- const c=o.crown/1000,sg=(o.sag||0)/1000,ed=(o.ed||0)/1000,eL=o.edL||.6,dt=.002,e=o.e??EC,muC=o.muC??MUC,ki=o.ki??KI,IK=1/ki;
+ const c=o.crown/1000,sg=(o.sag||0)/1000,ed=(o.ed||0)/1000,eL=o.edL||.6,dt=o.dt||.002,/* half a step moves a stop by well under a millimetre; tests/run.js checks it */e=o.e??EC,muC=o.muC??MUC,ki=o.ki??KI,IK=1/ki;
  const mk=(x,y,vx,vy,w)=>({x,y,vx,vy,w,th:0,on:1,mv:vx||vy||w?1:0,end:null,x0:x,y0:y});
  const B=[mk(o.x0??.3,o.y0,o.v0,o.push||0,o.spin*2*Math.PI),...(o.others||[]).map(p=>mk(p.x,p.y,0,0,0))],A=B[0];
  /* each record: position, turn, and velocity and spin (for the force and energy readout) */
@@ -963,11 +963,11 @@ function sim(o){
   let any=0;
   for(const b of B){
    if(!b.on||!b.mv)continue;
-   const sp=Math.hypot(b.vx,b.vy);
+   const sp=Math.sqrt(b.vx*b.vx+b.vy*b.vy);
    if(sp<.003&&Math.abs(b.w)*R<.003){b.mv=0;b.vx=b.vy=b.w=0;continue}
    any=1;
    const ux=sp>1e-6?b.vx/sp:0,uy=sp>1e-6?b.vy/sp:0;let fx=0,fy=0,tq=0;
-   for(const p of PTS){const wi=p.a*(1+o.beta*(p.x*ux+p.y*uy)/R),sx=b.vx-b.w*p.y,sy=b.vy+b.w*p.x,s=Math.hypot(sx,sy)+1e-4,kx=-o.mu*G*wi*sx/s,ky=-o.mu*G*wi*sy/s;fx+=kx;fy+=ky;tq+=p.x*ky-p.y*kx}
+   for(const p of PTS){const wi=p.a*(1+o.beta*(p.x*ux+p.y*uy)/R),sx=b.vx-b.w*p.y,sy=b.vy+b.w*p.x,s=Math.sqrt(sx*sx+sy*sy)+1e-4,kx=-o.mu*G*wi*sx/s,ky=-o.mu*G*wi*sy/s;fx+=kx;fy+=ky;tq+=p.x*ky-p.y*kx}
    if(sp>.003){if(ed>0){const[f,df]=dishF(b.x,eL);fy+=G*2*(c-ed*f)*b.y/(WH*WH);fx-=G*ed*df*b.y*b.y/(WH*WH)}else fy+=G*2*c*b.y/(WH*WH);fx-=G*8*sg*(b.x-L/2)/(L*L);
     if(o.lump)for(const q of o.lump){const cs=G*q[3]*Math.cos(q[0]*b.x+q[1]*b.y+q[2]);fx-=cs*q[0];fy-=cs*q[1]}}
    const ovx=b.vx,ovy=b.vy,ow=b.w;b.vx+=fx*dt;b.vy+=fy*dt;b.w+=tq/(R*R*ki)*dt;b.x+=(ovx+b.vx)/2*dt;b.y+=(ovy+b.vy)/2*dt;b.th+=(ow+b.w)/2*dt;
@@ -976,8 +976,8 @@ function sim(o){
   if(!any)break;
   t+=dt;
   /* collisions (bounce 0.9 and grip 0.15 until calibrated; the rub's effect on spin uses the weight spread k: sticking needs the rub to stop 2(1 + 1/k) times its impulse of sliding); the collision demo below runs on this same simulator */
-  for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j];if(!a.on||!b.on)continue;
-   let dx=b.x-a.x,dy=b.y-a.y,dd=Math.hypot(dx,dy);if(dd>=2*R||dd<1e-9)continue;
+  for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j];if(!a.on||!b.on||!a.mv&&!b.mv)continue;
+   let dx=b.x-a.x,dy=b.y-a.y,dd=dx*dx+dy*dy;if(dd>=4*R*R||dd<1e-18)continue;dd=Math.sqrt(dd);
    /* the overlap is found a step late: wind both pucks back along their motion to the moment they touched, so the hit uses the true line of centres */
    const rx=b.vx-a.vx,ry=b.vy-a.vy,A2=rx*rx+ry*ry,dr=dx*rx+dy*ry;let tau=0;
    if(A2>1e-12&&dr<0){tau=Math.min(dt,(dr+Math.sqrt(Math.max(0,dr*dr-A2*(dd*dd-4*R*R))))/A2);if(!(tau>0))tau=0}
@@ -1768,9 +1768,11 @@ const adNow=me=>adScore(BOARD.map(b=>({...b,end:'stop'})),me);
 const adAfter=(r,me)=>adScore([...r.others.map((o,j)=>({x:o.x,y:o.y,c:BOARD[j].c,end:o.end})),{x:r.x,y:r.y,c:me,end:r.end}],me);
 const adRound=o=>({v0:Math.round(o.v0*1000)/1000,y0:Math.round(o.y0*1000)/1000,push:Math.round(o.push*1000)/1000});
 /* 24 throws with release errors, seeded so the same board gives the same answer */
-function adMC(c,me,n=ADN){const b={...params(c.s),others:BOARD,...c.o},E=relErr(),kv=E.v/100,kp=E.p/100;let z=777;
+/* the long loops are generators, so a game can work through them in short slices between frames (adSlices) while everything else runs them in one go (adAll) */
+const adAll=g=>{let s;do s=g.next();while(!s.done);return s.value};
+function* adMC(c,me,n=ADN){const b={...params(c.s),others:BOARD,...c.o},E=relErr(),kv=E.v/100,kp=E.p/100;let z=777;
  const rnd=()=>(z=z*16807%2147483647)/2147483647,gs=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd()),S=[],ends=[],at=[];
- for(let i=0;i<n;i++){const r=sim({...b,v0:b.v0*(1+kv*gs()),push:b.push+kp*gs()});S.push(adAfter(r,me));at.push(r.end=='stop'?{x:r.x,y:r.y}:{x:r.ex.x,y:r.ex.y,out:1});ends.push([...r.others.map((o,j)=>({x:o.x,y:o.y,c:BOARD[j].c,end:o.end})),{x:r.x,y:r.y,c:me,end:r.end}].filter(p=>p.end=='stop'&&inPlay(p.x)))}
+ for(let i=0;i<n;i++){const r=sim({...b,v0:b.v0*(1+kv*gs()),push:b.push+kp*gs()});S.push(adAfter(r,me));at.push(r.end=='stop'?{x:r.x,y:r.y}:{x:r.ex.x,y:r.ex.y,out:1});ends.push([...r.others.map((o,j)=>({x:o.x,y:o.y,c:BOARD[j].c,end:o.end})),{x:r.x,y:r.y,c:me,end:r.end}].filter(p=>p.end=='stop'&&inPlay(p.x)));yield}
  const m=S.reduce((a,x)=>a+x,0)/n,sd=Math.sqrt(S.reduce((a,x)=>a+(x-m)**2,0)/n),now=adNow(me);
  return{S,ends,at,mean:m,sd,win:S.filter(x=>x>0).length/n,worse:S.filter(x=>x<now).length/n,lose:S.filter(x=>x<0).length/n,best:Math.max(...S),worst:Math.min(...S)}}
 /* ---------- looking ahead: the rest of the round, played out many times ----------
@@ -1818,40 +1820,43 @@ let adLeft=1;
 function adSeq(me){if(!GM.on)return Array.from({length:adLeft},(_,i)=>i%2?me:other(me));
  const l={...GM.left},S=[];l[me]--;let t=me;while(l.r+l.b>0){t=l[other(t)]?other(t):t;l[t]--;S.push(t)}return S}
 /* ends: the board after each of the 24 throws. Gives the average score at the end of the round and right after the other side's next throw */
-function adAhead(ends,me,seq){const M=adQ(),E=relErr(),kv=E.v/100,kp=E.p/100;let sum=0,sq=0,win=0,rep=0,tk=0,n=0;const by=ends.map(()=>0),sc=B=>adScore(B.map(p=>({x:p.x,c:p.c,end:'stop'})),me);
- ends.forEach((B0,i)=>{for(let k=0;k<ADK;k++){let z=(1+i*ADK+k)*48271%2147483647;const rnd=()=>(z=z*16807%2147483647)/2147483647;for(let q=0;q<4;q++)rnd();const gs=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd());
+function* adAhead(ends,me,seq){const M=adQ(),E=relErr(),kv=E.v/100,kp=E.p/100;let sum=0,sq=0,win=0,rep=0,tk=0,n=0;const by=ends.map(()=>0),sc=B=>adScore(B.map(p=>({x:p.x,c:p.c,end:'stop'})),me);
+ for(const[i,B0]of ends.entries()){for(let k=0;k<ADK;k++){let z=(1+i*ADK+k)*48271%2147483647;const rnd=()=>(z=z*16807%2147483647)/2147483647;for(let q=0;q<4;q++)rnd();const gs=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd());
   let B=B0;seq.forEach((c,h)=>{const q=adPlan(B,c,h==seq.length-1,M);if(!h&&q.line)tk++;q.v0*=1+kv*gs();q.push+=kp*gs();B=qThrow(B,q,c,M);if(!h)rep+=sc(B)});
-  const v=sc(B);sum+=v;sq+=v*v;by[i]+=v/ADK;if(v>0)win++;n++}});
+  const v=sc(B);sum+=v;sq+=v*v;by[i]+=v/ADK;if(v>0)win++;n++}yield}
  const m=sum/n;return{mean:m,sd:Math.sqrt(Math.max(0,sq/n-m*m)),win:win/n,rep:rep/n,tk:tk/n,n,by}}
-function adCands(me){const s=shot,C=[],them=other(me),pn=j=>`the ${PNAME[BOARD[j].c].toLowerCase()} puck ${pts(BOARD[j].x)?'in the '+zl(pts(BOARD[j].x)):'short of halfway'}, ${side(BOARD[j].y)}`;
+function* adCands(me){const s=shot,C=[],them=other(me),pn=j=>`the ${PNAME[BOARD[j].c].toLowerCase()} puck ${pts(BOARD[j].x)?'in the '+zl(pts(BOARD[j].x)):'short of halfway'}, ${side(BOARD[j].y)}`;
  const open=(xt,yt)=>{const a=aimSolve(xt,yt);return a.ok?adRound({v0:a.v,y0:-a.y0/IN,push:-a.push/IN}):null};
  /* lag and hanger: try five lanes across the board and keep the one that scores best as aimed */
- const lane=(xt,kind,name,desc)=>{let best=null;for(const yt of [0,.06,-.06,.11,-.11]){const o=open(xt,yt);if(!o)continue;const r=sim({...params(s),others:BOARD,...o}),v=adAfter(r,me);
+ const lane=function*(xt,kind,name,desc){let best=null;for(const yt of [0,.06,-.06,.11,-.11]){yield;const o=open(xt,yt);if(!o)continue;const r=sim({...params(s),others:BOARD,...o}),v=adAfter(r,me);
    if(!best||v>best.v||v==best.v&&Math.abs(yt)<Math.abs(best.yt))best={o,v,yt}}
   if(best)C.push({k:kind,name:`${name}, ${best.yt?Math.abs(best.yt*IN).toFixed(0)+' cm '+(best.yt>0?'left':'right'):'down the middle'}`,desc,s,o:best.o,yt:best.yt,xt})};
- lane(L-Z/2,'lag','Lag into the 3 zone','Slide your puck to stop in the middle of the 3 zone, on the lane that scores best as aimed.');
- lane(L-R/2,'hang','Hanger','Stop hanging over the far edge for 4 points.');
+ yield* lane(L-Z/2,'lag','Lag into the 3 zone','Slide your puck to stop in the middle of the 3 zone, on the lane that scores best as aimed.');
+ yield* lane(L-R/2,'hang','Hanger','Stop hanging over the far edge for 4 points.');
  /* takeouts: a firm, straight, full hit on each opposing puck that scores or could */
- BOARD.forEach((b,j)=>{if(b.c!=them||!inPlay(b.x))return;const run=b.x-2*R-X0(),base={...params(0),others:BOARD,lump:null},off=r=>r.others[j].end!='stop'||!inPlay(r.others[j].x);
+ for(const[j,b]of BOARD.entries()){if(b.c!=them||!inPlay(b.x))continue;const run=b.x-2*R-X0(),base={...params(0),others:BOARD,lump:null},off=r=>r.others[j].end!='stop'||!inPlay(r.others[j].x);
   /* straight along its line if that is clear, otherwise from further across, angled in with the wrist so the hit is still full */
-  for(const dy of [0,.06,-.06,.1,-.1,.15,-.15]){const y0=Math.max(-.15,Math.min(.15,b.y+dy));if(dy&&Math.abs(y0-b.y)<.03)continue;const mk=(v,c=b.y)=>({v0:v,y0,push:(c-y0)*v/run});
-   let lo=.8,hi=2.6;if(!off(sim({...base,...mk(hi)})))continue;for(let i=0;i<20;i++){const m=(lo+hi)/2;off(sim({...base,...mk(m)}))?hi=m:lo=m}
+  for(const dy of [0,.06,-.06,.1,-.1,.15,-.15]){yield;const y0=Math.max(-.15,Math.min(.15,b.y+dy));if(dy&&Math.abs(y0-b.y)<.03)continue;const mk=(v,c=b.y)=>({v0:v,y0,push:(c-y0)*v/run});
+   let lo=.8,hi=2.6;if(!off(sim({...base,...mk(hi)})))continue;for(let i=0;i<20;i++){const m=(lo+hi)/2;off(sim({...base,...mk(m)}))?hi=m:lo=m;yield}
    /* the board's dish bends the path a little: shift the aim until, on an open board, your puck's centre passes through the full-hit spot */
    const v=Math.min(2.6,hi*1.1),Cx=b.x-2*R;let c=b.y;for(let k=0;k<4;k++){const P=sim({...base,others:[],...mk(v,c)}).P,i=P.findIndex(q=>q[0]>=Cx);if(i<1)break;const yc=P[i-1][1]+(Cx-P[i-1][0])/(P[i][0]-P[i-1][0])*(P[i][1]-P[i-1][1]);c+=b.y-yc;if(Math.abs(b.y-yc)<2e-4)break}
    const o=adRound(mk(v,c)),r=sim({...base,...o});if(!r.hit0||r.hit0.j!=j+1||r.hit0.cut>15||!off(r))continue;
-   C.push({k:'take',j,name:`Take out ${pn(j)}`,desc:Math.abs(y0-b.y)<.001?`A straight, full hit at 10% over the ${hi.toFixed(2)} m/s that just knocks it off.`:`Another puck blocks the straight line, so this one starts ${lcm(Math.abs(y0-b.y),0)} to the side and is angled in with the wrist to hit it full, at 10% over the ${hi.toFixed(2)} m/s that just knocks it off.`,s:0,o,vmin:hi});break}});
+   C.push({k:'take',j,name:`Take out ${pn(j)}`,desc:Math.abs(y0-b.y)<.001?`A straight, full hit at 10% over the ${hi.toFixed(2)} m/s that just knocks it off.`:`Another puck blocks the straight line, so this one starts ${lcm(Math.abs(y0-b.y),0)} to the side and is angled in with the wrist to hit it full, at 10% over the ${hi.toFixed(2)} m/s that just knocks it off.`,s:0,o,vmin:hi});break}}
  /* bump: push one of your own pucks short of the 3 zone up into it */
- BOARD.forEach((b,j)=>{if(b.c!=me||b.x>=L-Z)return;const S=ahSolve(j,L-Z/2,b.y);if(!S.ok)return;C.push({k:'bump',j,name:`Bump ${pn(j)} into the 3`,desc:'Hit your own puck full so it slides up into the 3 zone.',s,o:adRound(S.ctl)})});
+ for(const[j,b]of BOARD.entries()){if(b.c!=me||b.x>=L-Z)continue;yield;const S=ahSolve(j,L-Z/2,b.y);if(!S.ok)continue;C.push({k:'bump',j,name:`Bump ${pn(j)} into the 3`,desc:'Hit your own puck full so it slides up into the 3 zone.',s,o:adRound(S.ctl)})}
  /* guard: if you are scoring now, put a puck in the 1 zone in front of your best one */
  if(adNow(me)>0){const mine=BOARD.filter(b=>b.c==me&&inPlay(b.x)).sort((a,b)=>b.x-a.x)[0];if(mine&&mine.x>L-2*Z){const o=open(L-2.5*Z,mine.y);if(o)C.push({k:'guard',name:`Guard your ${zl(pts(mine.x))} puck`,desc:'Stop in the 1 zone straight in front of your best puck, so the next throws have to get past it.',s,o})}}
  return C}
 /* X (from Learn's real situations): add puts another shot among the candidates, n sets how many practice throws */
-function adRun(me=adMe,X=null){if(GM.on)me=GM.turn;const C=X?X.add(adCands(me)):adCands(me),N=X?X.n:ADN,now=adNow(me),seq=adSeq(me);
- C.forEach(c=>{c.r=sim({...params(c.s),others:BOARD,...c.o});c.aim=adAfter(c.r,me);c.mc=adMC(c,me,N);c.la=seq.length?adAhead(c.mc.ends,me,seq):{mean:c.mc.mean,sd:c.mc.sd,win:c.mc.win,rep:null,tk:0,n:N,by:c.mc.S}});
+function adRun(me,X){return adAll(adSteps(me,X))}
+/* work through it for a few milliseconds at a time, fewer in a game, where the picture moves; stops without an answer once ok() says the board has moved on */
+function adSlices(me,ok,done){const g=adSteps(me),f=()=>{if(!ok())return;const t=performance.now();let s;do s=g.next();while(!s.done&&performance.now()-t<(inG?7:25));s.done?done(s.value):setTimeout(f,0)};f()}
+function* adSteps(me=adMe,X=null){if(GM.on)me=GM.turn;const C0=yield* adCands(me),C=X?X.add(C0):C0,N=X?X.n:ADN,now=adNow(me),seq=adSeq(me);
+ yield;for(const c of C){c.r=sim({...params(c.s),others:BOARD,...c.o});c.aim=adAfter(c.r,me);c.mc=yield* adMC(c,me,N);c.la=seq.length?yield* adAhead(c.mc.ends,me,seq):{mean:c.mc.mean,sd:c.mc.sd,win:c.mc.win,rep:null,tk:0,n:N,by:c.mc.S}}
  /* best: the highest average once the round is over; within 0.25 of a point, the one less likely to leave you worse off than now */
  C.sort((a,b)=>Math.abs(b.la.mean-a.la.mean)>.25?b.la.mean-a.la.mean:a.mc.worse-b.mc.worse);
  /* what the last puck is worth here: the same pick with one throw more, or without the last one */
- let ham=null;if(C.length&&seq.length){const mine=seq[seq.length-1]==me,s2=mine?seq.slice(0,-1):[...seq,me];ham={mine,alt:s2.length?adAhead(C[0].mc.ends,me,s2).mean:C[0].mc.mean}}
+ let ham=null;if(C.length&&seq.length){const mine=seq[seq.length-1]==me,s2=mine?seq.slice(0,-1):[...seq,me];ham={mine,alt:s2.length?(yield* adAhead(C[0].mc.ends,me,s2)).mean:C[0].mc.mean}}
  AD={me,now,C,seq,ham};return AD}
 const adPts=v=>v>0?`+${v}`:v<0?`−${-v}`:'0',adPtsF=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
 /* why a shot is touchy or forgiving, in physics terms */
@@ -1904,14 +1909,15 @@ function mcBefore(){if(!GM.on||GM.roundOver||GM.over){mcRender();return}
  if((!MO.co||inG)&&!isCpu(turn)){MC.adv=null;mcRender();return}
  if(MC.adv&&MC.adv.key==key&&!MC.adv.wait){mcRender();if(isCpu(turn))mcCpu();return}
  MC.adv={key,turn,wait:true};mcRender();
- setTimeout(()=>{if(tok!=MC.tok||!GM.on||mcKey()!=key)return;const A=adRun(turn);
+ const ok=()=>tok==MC.tok&&GM.on&&mcKey()==key,t0=performance.now();setTimeout(()=>adSlices(turn,ok,A=>{
   MC.adv={key,turn,now:A.now,n:A.seq.length,path:A.C.length?adPath(A,A.C[0],true):'',ham:adHam(A),C:A.C.slice(0,3).map(c=>({k:c.k,name:c.name,desc:c.desc,la:c.la.mean,mean:c.mc.mean,sd:c.mc.sd,aim:c.aim,win:c.mc.win,worse:c.mc.worse,why:adWhy(c)}))};
-  mcRender();if(isCpu(turn))mcCpu()},40)}
+  mcRender();if(isCpu(turn))mcCpu(performance.now()-t0)}),40)}
 /* the computer: the advisor's pick, with a random release error like a steady player's */
-function mcCpu(){const tok=MC.tok;setTimeout(()=>{if(tok!=MC.tok||!isCpu(GM.turn)||GM.busy||GM.roundOver)return;
+/* took: how long it has been thinking already, which counts towards the pause before it throws */
+function mcCpu(took=0){const tok=MC.tok;setTimeout(()=>{if(tok!=MC.tok||!isCpu(GM.turn)||GM.busy||GM.roundOver)return;
  /* in the Game tab an easier computer has a shakier hand, and the easiest also picks its second choice half the time */if(AD&&AD.C.length)adSet(GM.g=='easy'&&AD.C.length>1&&Math.random()<.5?1:0);const em=GM.em||1,E={v:relErr().v*em,p:relErr().p*em},g=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
  $('v').value=Math.max(1,Math.min(2.6,+$('v').value*(1+E.v/100*g()))).toFixed(3);$('push').value=Math.max(-10,Math.min(10,+$('push').value+E.p*g())).toFixed(1);refresh();
- MC.cpuGo=true;one();},reduce?150:900)}
+ MC.cpuGo=true;one();},reduce?150:Math.max(150,900-took))}
 /* after a throw: what it did to the score, against the coach's pick */
 function mcAfter(run,t){if(!GM.log)GM.log=[];const a=MC.adv&&!MC.adv.wait&&MC.adv.turn==t?MC.adv:null,now1=adScore(BOARD.map(b=>({...b,end:'stop'})),t),r=run.res;
  const res=r.end=='stop'?inPlay(r.x)?`stayed in play, ${zone(r)}`:'stopped short of halfway and was removed':zone(r);
@@ -2353,7 +2359,7 @@ function targets(){
 }
 $('tgtT').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;
  $('v').value=b.dataset.v;shot=+b.dataset.s;[...$('shot').children].forEach(k=>k.setAttribute('aria-pressed',k.dataset.s==b.dataset.s));refresh();if(!GM.on)one()};
-const slowCalc=()=>{spreadTxt();targets()};
+const slowCalc=()=>{if(inG)return;/* the tables it fills are in Play */spreadTxt();targets()};
 function spreadTxt(){
  const sd=s=>{const ys=[];for(let k=1;k<=20;k++){const r=sim({...params(s),lump:lumps(k*104729)});if(r.end=='stop')ys.push(r.y*IN)}if(ys.length<5)return null;const m=ys.reduce((a,b)=>a+b)/ys.length;return Math.sqrt(ys.reduce((a,b)=>a+(b-m)**2,0)/ys.length)};
  const a=sd(0),b=sd(1),c=sd(-1);
