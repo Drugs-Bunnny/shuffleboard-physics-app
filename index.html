@@ -643,7 +643,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="222" data-d="2026-12-26">Build 222 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="224" data-d="2026-12-26">Build 224 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -897,7 +897,7 @@ const capG=(()=>{const A=240,p=[],nr=[],ix=[],J=[],E=.88,V0=Math.cbrt(1-E**3);
 const discG=new THREE.CircleGeometry(.39,40).rotateX(-Math.PI/2),dotG=new THREE.SphereGeometry(.07,14,8).scale(1,.35,1),proxG=new THREE.CylinderGeometry(.9,.97,.8,28).translate(0,.42,0),blobG=new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2),blobM=new THREE.MeshBasicMaterial({map:tex(TEXS.blob(1.35),false),transparent:true,opacity:.62,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
 const ringM=new THREE.MeshBasicMaterial({color:'#fff',transparent:true,opacity:.92,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}),shotG=new THREE.RingGeometry(1.12,1.32,56).rotateX(-Math.PI/2);
 const pucks=[],need=n=>{while(pucks.length<n)mkPuck()};
-function mkPuck(){const g=new THREE.Group(),b=new THREE.Group();b.scale.setScalar(R);g.add(b);const on1=m=>{m.layers.enable(1);b.add(m);return m};
+function mkPuck(){const g=new THREE.Group(),b=new THREE.Group();b.scale.setScalar(R);g.add(b);const lay=[],on1=m=>{m.layers.enable(1);b.add(m);lay.push(m);return m};let low=false;
  on1(new THREE.Mesh(steelG,steelM));const cap=on1(new THREE.Mesh(capG,CAPS.r)),d=on1(new THREE.Mesh(discG,discM));d.position.y=PB+.004;
  const dot=on1(new THREE.Mesh(dotG,dotM));dot.position.set(CR,PB+CB+.012-.045,0);/* the white spin mark is not on the real pucks */
  const px=new THREE.Mesh(proxG,steelM);px.castShadow=true;px.material=rubberless();b.add(px);
@@ -905,9 +905,9 @@ function mkPuck(){const g=new THREE.Group(),b=new THREE.Group();b.scale.setScala
  const mark=new THREE.Mesh(shotG,ringM);mark.position.y=.03;mark.visible=false;mark.renderOrder=4;b.add(mark);/* a white ring marks the puck being shot */
  pucks.push({g,b,cap,shade:s,mark,set(c){cap.material=capOf(c)},show(v){g.visible=s.visible=v},
   /* x, y as in the simulator; th its turn; h height of the foot above the playfield; tilt about the horizontal line across (tx, ty) */
-  at(x,y,th,h=0,tilt=0,tx=1,ty=0){g.position.set(x,h,-y);if(tilt){AX.set(-ty,0,-tx).normalize();g.quaternion.setFromAxisAngle(AX,tilt)}else g.quaternion.identity();b.rotation.y=th;s.position.set(x,(h>-.004?0:-DEP)+.0005,-y);s.visible=g.visible&&(h>-.004||h<-DEP+.012)},
+  at(x,y,th,h=0,tilt=0,tx=1,ty=0){/* one lying in the gutter is never mirrored in the board, so it is left out of that picture */const lo=h<-DEP+.012;if(lo!=low){low=lo;lay.forEach(m=>lo?m.layers.disable(1):m.layers.enable(1))}g.position.set(x,h,-y);if(tilt){AX.set(-ty,0,-tx).normalize();g.quaternion.setFromAxisAngle(AX,tilt)}else g.quaternion.identity();b.rotation.y=th;s.position.set(x,(h>-.004?0:-DEP)+.0005,-y);s.visible=g.visible&&(h>-.004||h<-DEP+.012)},
   /* a puck that has left the board: it tips over the edge, drops 5 cm to the sand and slides to rest there. The simulator stops at the edge; this part is for looks. ex: where and how it left, s: 0 to 1 */
-  fall(ex,th,s){const lim=(v,a,b)=>Math.max(a,Math.min(b,v)),e=1-Math.pow(1-s,3),side=Math.abs(ex.y)>=WH,sg=Math.sign(ex.y),tx=side?lim(ex.x+ex.vx*.12,R,L-R):L+.075,ty=side?sg*(WH+GUT*.52):lim(ex.y+ex.vy*.1,-WH-GUT+R*1.3,WH+GUT-R*1.3);
+  fall(ex,th,s){const lim=(v,a,b)=>Math.max(a,Math.min(b,v)),e=1-Math.pow(1-s,3),side=Math.abs(ex.y)>=WH,sg=Math.sign(ex.y),[tx,ty]=ex.to||(ex.to=APP.land(ex,[]));
    const x=ex.x+(tx-ex.x)*e,y=ex.y+(ty-ex.y)*e,f=lim((side?Math.abs(y)-WH:x-L)/(R*1.35),0,1);this.at(x,y,th,-DEP*f*f,f<1?.55*Math.sin(Math.PI*Math.pow(f,.8)):0,side?0:1,side?sg:0)}})}
 need(9);
 function rubberless(){return world0||(world0=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false}))}
@@ -1552,6 +1552,19 @@ const FLHINT='Flick to shoot is on: put a finger (or the mouse) on the light pat
 function flSet(v){flick=v;sideUI();FL=null;FLH=[];$('flOn').setAttribute('aria-pressed',v);$('flTxt').hidden=!v;$('flTxt').textContent=v?FLHINT:'';$('flLine').textContent='Flick up the table from the light patch';
  document.body.classList.toggle('flick',v);if(v){if(aimMode)$('aimOn').click();ahPickSet(false);if(!flViews.includes(VIEW))setView('top')}drawT()}
 /* the Game tab: inG is true while it shows. gReady is the puck waiting to be flicked; gTarget the ring to stop in */
+/* where a puck that leaves the board comes to rest in the sand, clear of the pucks already lying there. The simulator stops at the edge, so this is for looks */
+function land(ex,taken){const lim=(v,a,b)=>Math.max(a,Math.min(b,v)),side=Math.abs(ex.y)>=WH,ym=WH+GUT-R*1.3,x0=side?lim(ex.x+ex.vx*.12,R,L-R):L+.075,y0=side?Math.sign(ex.y)*(WH+GUT*.52):lim(ex.y+ex.vy*.1,-ym,ym),free=(x,y)=>taken.every(q=>Math.hypot(q.x-x,q.y-y)>2*R+.0005);
+ for(let i=0;i<400;i++){const d=Math.ceil(i/2)*.004*(i%2?1:-1),x=side?x0+d:x0,y=side?y0:y0+d;if((side?x>R&&x<L+.09:Math.abs(y)<=ym)&&free(x,y))return[x,y]}return[x0,y0]}
+/* in a game the pucks that left the board stay in the gutter until the round is over, and the ones still to be thrown wait in the gutter beside the player: red on the left, blue on the right */
+const gGut=()=>inG&&GM.on&&GM.gut&&GM.gut.n==GM.round?GM.gut.a:[],gLies=()=>inG&&GM.on&&GM.k!='mark'&&GM.k!='test';let gGid=Date.now();
+function gWait(){if(!gLies()||GM.roundOver)return[];const A=[];for(const c of['r','b']){const n=GM.left[c]-(GM.turn==c?1:0);for(let i=0;i<n;i++)A.push({x:.4+.0585*i+.003*Math.sin(7*i+(c=='b'?2:0)),y:(c=='r'?1:-1)*(WH+GUT*.5+.004*Math.sin(5*i+(c=='b'?1:3))),c,th:i*2.4+(c=='b'?1:0)})}return A}
+/* where this throw's pucks end up in the gutter: worked out once, before they fall */
+function gFall(run){if(run.gut)return run.gut;const w=GM.turn,all=[{o:run.res,c:w,P:run.res.P},...run.res.others.map((o,i)=>({o,c:BOARD[i].c,P:run.res.Q[i]}))],T=[...gGut(),...gWait()],A=[];run.gid=++gGid;
+ all.filter(q=>q.o.ex).sort((a,b)=>a.o.ex.t-b.o.ex.t).forEach(q=>{const[x,y]=q.o.ex.to=land(q.o.ex,T),p={x,y,c:q.c,th:q.P[q.P.length-1][2]||0,k:run.gid};T.push(p);A.push(p)});
+ /* one that stopped short of halfway is taken off and laid beside where it was */
+ all.filter(q=>!q.o.ex&&!inPlay(q.o.x)).forEach(q=>{const[x,y]=land({x:q.o.x,y:q.o.y<0?-WH:WH,vx:0,vy:0},T),p={x,y,c:q.c,th:0,k:run.gid};T.push(p);A.push(p)});
+ return run.gut=A}
+function gGutAdd(run){if(gLies())GM.gut={n:GM.round,a:[...gGut(),...gFall(run)].slice(-BMAX)}}
 const gReady=()=>inG&&GM.on&&!flBusy()?{x:gP.x,y:gP.y,c:PCOL[GM.turn]}:null;
 function gTarget(x,pj){if(!inG||!GM.tg)return;const t=GM.tg,P=[];for(let i=0;i<48;i++){const a=i/24*Math.PI;P.push(pj(t.x+t.r*Math.cos(a),t.y+t.r*Math.sin(a)))}
  onBoard(x,pj,()=>{pPath(x,P);x.fillStyle='rgba(30,140,70,.3)';x.fill();x.lineWidth=5;x.strokeStyle='rgba(255,250,240,.9)';x.stroke();x.lineWidth=2.5;x.strokeStyle='#12783a';x.stroke();const c=pj(t.x,t.y);x.fillStyle='#12783a';x.beginPath();x.arc(c[0],c[1],3,0,7);x.fill()})}
@@ -1637,7 +1650,7 @@ const other=c=>c=='r'?'b':'r';
 /* o: what a match in the Game tab sets for itself (who plays Blue, how steady, points to win) */
 function newGame(o){UNDO.length=0;GM={on:true,sc:{r:0,b:0},first:'r',turn:'r',left:{r:4,b:4},round:1,roundOver:false,over:false,busy:false,msg:'',last:null,to:MO.to,cpu:MO.cpu,log:[],rounds:[],...o};MC.adv=null;BOARD=[];runs=[];clrOut();bdChanged(false);gameUI();drawT();mcBefore()}
 function gameAfter(run){
- if(GM.k){gAfter(run);return}if(inG)gCam('far');
+ gGutAdd(run);if(GM.k){gAfter(run);return}if(inG)gCam('far');
  const t=GM.turn,nb=run.res.others.map((o,i)=>o.end=='stop'&&inPlay(o.x)?{x:o.x,y:o.y,c:BOARD[i].c}:null).filter(Boolean);
  const lost=run.res.others.length-nb.length;
  if(run.res.end=='stop'&&inPlay(run.res.x))nb.push({x:run.res.x,y:run.res.y,c:t});
@@ -2665,7 +2678,7 @@ let g3No=false;/* 3D failed here, or broke off last time: a game then uses Shoot
 function g3Give(txt){g3No=true;W3=null;g3R=null;try{localStorage.removeItem('sb-3d-try')}catch(e){}if(VIEW=='3d')setView('shoot');$('glNote').textContent=txt;$('glNote').hidden=false;if(inG&&GM.on)scUI()}
 async function g3Start(){if(g3Busy||W3)return;g3Busy=true;$('glMsg').hidden=false;/* noted while it starts: if the phone's browser gives up half-way, the next visit opens Top down instead of trying again */try{localStorage.setItem('sb-3d-try','1')}catch(e){}
  await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));
- try{if(!window.makeWorld3){window.APP={L,WH,GUT,R,Z,woodGrain,carpet};window.makeWorld3=window.start3();const T=window.THREE3=window.THREE;T.ShaderChunk.tonemapping_pars_fragment=T.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }','vec3 CustomToneMapping(vec3 color){color*=toneMappingExposure;float x=min(color.r,min(color.g,color.b));color-=min(x*.45,.014);float p=max(color.r,max(color.g,color.b));if(p<.76)return color;float d=.24,n=1.-d*d/(p+d-.76);color*=n/p;return mix(color,vec3(n),1.-1./(.15*(p-n)+1.));}');}
+ try{if(!window.makeWorld3){window.APP={L,WH,GUT,R,Z,woodGrain,carpet,land};window.makeWorld3=window.start3();const T=window.THREE3=window.THREE;T.ShaderChunk.tonemapping_pars_fragment=T.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }','vec3 CustomToneMapping(vec3 color){color*=toneMappingExposure;float x=min(color.r,min(color.g,color.b));color-=min(x*.45,.014);float p=max(color.r,max(color.g,color.b));if(p<.76)return color;float d=.24,n=1.-d*d/(p+d-.76);color*=n/p;return mix(color,vec3(n),1.-1./(.15*(p-n)+1.));}');}
   const T=window.THREE3;if(!g3Ren){g3Ren=new T.WebGLRenderer({canvas:glC,antialias:true,powerPreference:'high-performance'});g3Ren.toneMapping=T.CustomToneMapping;g3Ren.shadowMap.enabled=true;g3Ren.shadowMap.type=T.PCFSoftShadowMap}
   g3Cam=new T.PerspectiveCamera(42,1,.02,40);W3=window.makeWorld3(g3Ren);W3.pucks.forEach(p=>p.show(false));W3.setAim(null);g3Size();g3R=null;g3Beads=0;inG?gCam(gCamN,true):g3View('shoot',true);g3Hush=true;g3Sync();g3Hush=false;g3Paint();$('glMsg').hidden=true;try{localStorage.removeItem('sb-3d-try')}catch(e){}g3Draw()}
  catch(e){console.warn('3D view:',e.message);g3Give('3D could not start on this device or browser, so this is Shooter\'s eye instead. All the other views work as before.')}
@@ -2683,12 +2696,13 @@ const g3TagT={};function g3Tags(A){const TH=window.THREE3,S=W3.tags=W3.tags||[];
  S.forEach((s,i)=>{const a=A[i];s.visible=!!a;if(!a)return;const k=a.c+a.n;if(!g3TagT[k]){const c=document.createElement('canvas');c.width=192;c.height=120;const q=c.getContext('2d');q.fillStyle=a.c=='r'?'#a51d2b':'#1f3f9f';q.strokeStyle='#fff';q.lineWidth=8;q.beginPath();q.roundRect(8,8,176,104,52);q.fill();q.stroke();q.fillStyle='#fff';q.font='700 88px "Source Sans 3",Arial,sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText('+'+a.n,94,64);const x=g3TagT[k]=new TH.CanvasTexture(c);x.colorSpace=TH.SRGBColorSpace}
   s.material.map=g3TagT[k];s.material.needsUpdate=true;s.position.set(a.x,.022,-a.y)})}
 function g3Sync(){const live=runs.length&&!runs[0].kept&&runs[0].res.Q.length==BOARD.length,many=runs.length>1;let k=0;const put=(c,shot)=>{W3.need(k+1);const p=W3.pucks[k++];p.show(true);p.set(capCol(c));p.mark.visible=!!shot;return p};
- if(runs!==g3R){g3R=runs;W3.clearTracks();g3Lines=[];runs.forEach(run=>{const r=run.res;[r.P,...r.Q].forEach((P,i)=>{const o=i?r.others[i-1]:null;if(i&&(!o.hit||r.Q.length!=BOARD.length))return;g3Lines.push({run,ex:i?o.ex:r.ex,from:i?o.hit.t:0,n:P.length-1,i,track:W3.addTrack(P),line:W3.addLine(P,many||!i?run.c:PCOL[BOARD[i-1].c])})})});
+ if(runs!==g3R){g3R=runs;if(live&&!many&&gLies())gFall(runs[0]);W3.clearTracks();g3Lines=[];runs.forEach(run=>{const r=run.res;[r.P,...r.Q].forEach((P,i)=>{const o=i?r.others[i-1]:null;if(i&&(!o.hit||r.Q.length!=BOARD.length))return;g3Lines.push({run,ex:i?o.ex:r.ex,from:i?o.hit.t:0,n:P.length-1,i,track:W3.addTrack(P),line:W3.addLine(P,many||!i?run.c:PCOL[BOARD[i-1].c])})})});
   /* a new throw: the camera drops in behind the puck */
   if(!g3Hush&&(g3Follow||inG)&&!reduce&&live&&!many&&T<runs[0].res.t){g3Press();clearTimeout(gCamT);const P=runs[0].res.P[0];g3Go({t:[P[0]+.1,.01,-P[1]],az:Math.PI,el:.4,d:g3Wide()?.8:.95})}}
  const show=(p,P,ex,dt)=>{const a=at(P,Math.min(P.length-1,T/dt));ex&&T>=ex.t?p.fall(ex,a[2],Math.min(1,(T-ex.t)/DROP)):p.at(a[0],a[1],a[2]);return p};
  if(!live)BOARD.forEach(b=>put(PCOL[b.c]).at(b.x,b.y,0));else runs.forEach(run=>run.res.Q.forEach((q,i)=>show(put(PCOL[BOARD[i].c]),q,run.res.others[i].ex,run.res.dtR)));
  let lead=null;runs.forEach(run=>{if(!run.kept){const p=show(put(run.c,1),run.res.P,run.res.ex,run.res.dtR);if(!many)lead=p}});
+ if(inG){const k=live?runs[0].gid:0;[...gGut().filter(q=>!live||q.k!=k),...(gRe?[]:gWait())].forEach(q=>put(PCOL[q.c]).at(q.x,q.y,q.th,-W3.DEP))}
  {const q=gReady();if(q)put(q.c,1).at(q.x,q.y,0);const t=inG&&GM.tg,TH=window.THREE3;if(t&&!W3.tg){/* the ring is cut off at the board's edges instead of hanging out over the gutter */const V=(a,b,d)=>new TH.Plane(new TH.Vector3(a,0,b),d),cut=[V(-1,0,L),V(0,1,WH),V(0,-1,WH)];g3Ren.localClippingEnabled=true;W3.tg=new TH.Mesh(new TH.RingGeometry(.9,1,64),new TH.MeshBasicMaterial({color:0x12783a,transparent:true,opacity:.9,depthWrite:false,clippingPlanes:cut}));W3.tg.add(new TH.Mesh(new TH.CircleGeometry(.9,64),new TH.MeshBasicMaterial({color:0x1e9e50,transparent:true,opacity:.38,depthWrite:false,clippingPlanes:cut})));W3.tg.rotation.x=-Math.PI/2;W3.scene.add(W3.tg)}if(W3.tg){W3.tg.visible=!!t;if(t){W3.tg.position.set(t.x,.0006,-t.y);W3.tg.scale.setScalar(t.r)}}
   /* while a finger holds the puck: a line straight up the table from it, to line it up with */
   const al=!!(gF&&GS.line&&q);if(al&&!W3.al){const g=new TH.PlaneGeometry(1,1);g.translate(.5,0,0);W3.al=new TH.Mesh(g,new TH.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,depthWrite:false}));W3.al.rotation.x=-Math.PI/2;W3.scene.add(W3.al)}if(W3.al){W3.al.visible=al;if(al){W3.al.position.set(q.x+R,.0008,-q.y);W3.al.scale.set(L-q.x-R,.007,1)}}}
@@ -3969,6 +3983,7 @@ function gLoad(){let d;try{d=JSON.parse(localStorage.getItem(GSK))}catch(e){}if(
  if(!g)return;const x=w.gm;
  if(GN[x.k]){g.k=x.k;g.lv=int(x.lv,GLV.length-1);g.n=int(x.n,9);if(x.k=='mark')g.tg=x.tg&&num(x.tg.x)&&num(x.tg.y)&&num(x.tg.r)?{x:x.tg.x,y:x.tg.y,r:x.tg.r}:gSpot(g.sc.r);g.won=int(x.won,3);if(x.k=='test'){g.i=int(x.i,GT.length-1);g.t=int(x.t,1);g.got=GT.map((_,i)=>int(Array.isArray(x.got)?x.got[i]:0,2));g.tg=GT[g.i].tg||null;g.msg=typeof x.msg=='string'?x.msg:''}if(x.k=='day'){g.day=/^\d{4}-\d\d-\d\d$/.test(x.day)?x.day:dayKey()}}
  else if(x.g=='two'||GCP[x.g])Object.assign(g,gMatchOpts(x.g),MTO.includes(x.to)?{to:x.to}:{});else return;
+ if(x.gut&&Array.isArray(x.gut.a))g.gut={n:g.round,a:x.gut.n===g.round?x.gut.a.filter(q=>q&&num(q.x)&&num(q.y)&&num(q.th)&&Math.abs(q.x)<L+.2&&Math.abs(q.y)<WH+GUT&&(q.c=='r'||q.c=='b')).slice(-BMAX).map(q=>({x:q.x,y:q.y,c:q.c,th:q.th,k:0})):[]};
  GW.GM=g;if(Array.isArray(w.board))GW.BOARD=w.board.filter(b=>b&&num(b.x)&&num(b.y)&&b.x>=0&&b.x<L&&Math.abs(b.y)<=WH&&(b.c=='r'||b.c=='b')).slice(0,BMAX).map(b=>({x:b.x,y:b.y,c:b.c}));if(g.k=='test'&&!g.over)GW.BOARD=gTB(g.i)}
 const gSave=()=>{try{localStorage.setItem(GSK,JSON.stringify({...GS,now:{board:BOARD,gm:GM,sl:Object.fromEntries(GSL.map(i=>[i,+$(i).value]))}}))}catch(e){}};
 /* finish a throw that is still sliding, and anything waiting for it */
