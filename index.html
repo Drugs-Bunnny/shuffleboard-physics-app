@@ -45,7 +45,7 @@ p{margin:0 0 .8em;max-width:68ch}
 .legend i,.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid #0006}
 .legend i.shot{box-shadow:0 0 0 2px #fff,0 0 0 3px #0009;margin:0 9px 0 3px}
 .ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px 26px;margin-top:16px}
-.seg,.btns{display:flex;flex-wrap:wrap;gap:8px}
+.seg,.btns{display:flex;flex-wrap:wrap;gap:8px}@media(max-width:400px){.bdb{gap:6px}.bdb button{padding:8px 6px;font-size:15px;flex:1 1 auto}}
 button{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid #ffffff40;background:#ffffff14;color:inherit;cursor:pointer}
 button:hover{background:#ffffff26}
 button:disabled{opacity:.45;cursor:default}
@@ -252,7 +252,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 #gTop{position:fixed;inset:0;z-index:31;pointer-events:none;padding:calc(10px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;align-items:flex-start}
 #gBack,#gSet{pointer-events:auto;position:absolute;left:12px;width:46px;height:46px;padding:0;border-radius:50%;border:0;background:#0009;color:#fff;font-size:22px;line-height:1}#gSet{left:auto;right:12px}:is(#gBack,#gSet):hover{background:#000c}@media(max-width:385px){#gTop #score:not([hidden]){gap:5px}#gTop .sc{padding:2px 8px!important;gap:5px!important;font-size:14px!important}}
 #gTop #score:not([hidden]){display:flex!important;gap:8px}#gTop .sc{display:flex;align-items:center;gap:7px;min-height:46px;padding:2px 14px;border-radius:23px;border:2px solid transparent;color:#fff;font-size:15px}#gTop .sc b{font:600 26px/1 Oswald,sans-serif;flex:none}#gTop .sc i{display:block;font:400 11px/1 "Source Sans 3",sans-serif;letter-spacing:2px;margin-top:3px}#gTop .sc span{line-height:1.15}#gTop .sc em{font:700 13px/1 "Source Sans 3",sans-serif;letter-spacing:0;margin-left:3px}#gTop .sc.r{background:#a81f2d}#gTop .sc.b{background:#2347a8}#gTop .sc.g0{background:#000a}#gTop .sc.on{border-color:#fff}
-#gTop #scT{position:absolute;left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));margin:0 auto;width:fit-content;max-width:min(92%,560px);padding:9px 16px;border-radius:14px;background:#000a;color:#fff;font-size:17px;line-height:1.35;text-align:center}#gTop #scT:empty{display:none}#gTop #scT b{display:block;font:600 28px/1.25 Oswald,sans-serif}#gTop #scN:not([hidden]){pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));min-width:200px;min-height:52px;font-size:19px}#gTop #score:has(#scN:not([hidden])) #scT{bottom:calc(84px + env(safe-area-inset-bottom))}
+#gTop #scT{position:absolute;left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));margin:0 auto;width:fit-content;max-width:min(92%,560px);padding:9px 16px;border-radius:14px;background:#000a;color:#fff;font-size:17px;line-height:1.35;text-align:center}#gTop #scT:empty{display:none}#gTop #scT b{display:block;font:600 28px/1.25 Oswald,sans-serif}#gTop #scN:not([hidden]){pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));min-width:200px;min-height:52px;font-size:19px}#scL[hidden]{display:none}#gTop #scL:not([hidden]){pointer-events:auto;position:absolute;left:calc(50% + 6px);bottom:calc(18px + env(safe-area-inset-bottom));min-width:136px;min-height:52px;font-size:17px;padding:6px 10px;color:#fff;background:#3a150f;border-color:#ffffff60}#gTop #score:has(#scL:not([hidden])) #scN{left:calc(50% - 6px);transform:translateX(-100%);min-width:136px}#gTop #score:has(#scN:not([hidden])) #scT{bottom:calc(84px + env(safe-area-inset-bottom))}
 .gsp{pointer-events:auto;position:absolute;bottom:calc(104px + env(safe-area-inset-bottom));width:60px;height:60px;padding:0;border-radius:50%;border:2px solid transparent;background:#000a;color:#fff;font-size:26px;line-height:1;touch-action:manipulation}.gsp:hover{background:#000c}#gSpL{left:max(12px,calc(50% - 330px))}#gSpR{right:max(12px,calc(50% - 330px))}.gsp small{display:block;font:600 12px/1 "Source Sans 3",sans-serif;margin-top:3px}.gsp.on{background:#a81f2a;border-color:#fff}
 @media(orientation:landscape){#gTop{justify-content:flex-start;padding-left:70px}}@media(orientation:landscape) and (max-height:520px){#gTop #scT{right:auto;max-width:28%;text-align:left}.gsp{bottom:calc(50% - 40px)}}/* clear of the far end of the table */
 #gHome h2{color:#fff;margin:4px 0 14px}.gcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gc{background:#00000030;border:1px solid #ffffff24;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start}.gc h3{margin:0 0 4px;font-size:22px;color:#fff}.gc p{margin:0 0 12px;font-size:16px;line-height:1.35;color:#e3cfb2}.gc .gb{color:var(--maple);font-weight:600;margin:10px 0 0;font-size:15px}button.gc{text-align:left;font:inherit;color:inherit;cursor:pointer}button.gc:hover{background:#00000055;border-color:#ffffff55}button.gc h3::after{content:' ›';color:var(--maple)}button.gc p{margin:0}button.gc .gb{margin-top:4px}.gc .seg{margin-bottom:12px;gap:6px}.gc>.ghh{width:100%;margin:0 0 8px}.gc>.ghh h3{margin:0}.gc .seg.sm{margin:0;width:auto!important;gap:4px}.gc .seg.sm button{min-height:36px;padding:3px 10px;font-size:14px;flex:none}.gc .seg button{padding:6px 12px;min-height:42px}.gc>.primary{width:100%;margin-top:auto}
@@ -291,7 +291,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 <div class="seg vseg" id="camSeg" role="group" aria-label="Where to look from in 3D" hidden><button data-c="shoot">Shooter</button><button data-c="side">Side</button><button data-c="far">Far end</button><button data-c="top">Above</button><button data-c="close">Close</button><button id="camFol" aria-pressed="true" title="The camera goes with your puck during a shot">Follow puck</button></div>
 <p class="note" id="glNote" role="status" hidden></p>
 <div id="flSlot"></div>
-<div id="ySlot"><div id="score" hidden><div class="sc r"><b id="scR"></b><span id="scRl"></span></div><div class="sc b"><b id="scB"></b><span id="scBl"></span></div><p id="scT" aria-live="polite"></p><button id="scN" class="primary" hidden>Next round</button></div></div>
+<div id="ySlot"><div id="score" hidden><div class="sc r"><b id="scR"></b><span id="scRl"></span></div><div class="sc b"><b id="scB"></b><span id="scBl"></span></div><p id="scT" aria-live="polite"></p><button id="scN" class="primary" hidden>Next round</button><button id="scL" hidden></button></div></div>
 <p class="note" id="flTxt" aria-live="polite" hidden></p>
 <p class="note" id="altCap" hidden></p>
 <details id="glMore" hidden><summary>More about the 3D view</summary><p class="note">The same pucks, shots, score and settings as Top down, your calibrations included. With Follow puck on, the camera goes with your puck, and you can still turn it. A double tap or double click looks closer at that spot. Drag pucks, tap to aim, and see the landing cloud, ghost stops and labels in Top down; flick to shoot in Top down or Shooter's eye. The room, the lamps, the height of the rails and how a puck drops into the gutter are chosen for the picture, not measured.</p></details>
@@ -342,7 +342,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 </div><p class="note" id="anaNone">Press Shoot to see why the puck stops where it does, where it could land, and the forces on it.</p></div>
 <div class="grp" data-tab="Pucks and match"><div class="ctrls">
  <h4 class="sh">Practice board</h4>
- <div><label>On the board now <output id="bdO"></output></label><div class="btns"><button id="bdAdd">Add puck</button><button id="bdKeep" disabled title="Make where everything stopped the new board">Keep positions</button><button id="bdClr" disabled>Clear</button><button id="bdUndo" disabled title="Undo the last change to the pucks on the board (Ctrl+Z)">Undo</button></div></div>
+ <div><label>On the board now <output id="bdO"></output></label><div class="btns bdb"><button id="bdAdd">Add puck</button><button id="bdKeep" disabled title="Make where everything stopped the new board">Keep positions</button><button id="bdClr" disabled>Clear</button><button id="bdUndo" disabled title="Undo the last change to the pucks on the board (Ctrl+Z)">Undo</button></div></div>
  <div><label id="rndL">Random board: red and blue pucks</label><div class="btns" id="bdRnd" role="group" aria-labelledby="rndL"><button data-n="1">1 each</button><button data-n="2">2 each</button><button data-n="3">3 each</button><button data-n="4">4 each</button></div></div>
  <details class="more wide"><summary>Puck colour, and where random pucks go</summary><div class="ctrls">
  <div class="sw"><label>Colour of added pucks</label><div class="seg" id="bdCol"><button data-c="a" aria-pressed="true">Amber</button><button data-c="r" aria-pressed="false">Red</button><button data-c="b" aria-pressed="false">Blue</button></div></div>
@@ -627,7 +627,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="196" data-d="2026-12-26">Build 196 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="198" data-d="2026-12-26">Build 198 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -2340,7 +2340,9 @@ function sideUI(){if(!sideOK)return;if(inG){sideOn=null;$('gTop').append($('scor
 function scUI(){if(inG)gSpUI();$('score').hidden=!GM.on;['r','b'].forEach(c=>document.querySelector('.sc.'+c).classList.toggle('g0',!!GM.k&&(c=='r'?GM.k=='clear':GM.k!='clear')));if(!GM.on)return;if(GM.k){gScore();return}const live=!GM.roundOver&&!GM.over;
  [['r','scR'],['b','scB']].forEach(([c,id])=>{$(id).textContent=GM.sc[c];$(id+'l').textContent=live?`${PNAME[c]} · ${GM.left[c]} left`:PNAME[c];$(id).parentElement.classList.toggle('on',live&&GM.turn==c)});
  $('scT').textContent=GM.over?`${PNAME[GM.sc.r>GM.sc.b?'r':'b']} wins the match`:GM.roundOver?`Round ${GM.round} is over`:`${PNAME[GM.turn]}${isCpu(GM.turn)?' (computer)':''} to throw · round ${GM.round}, to ${GM.to||15}`;
- if(inG){gSay(gLine());[['r','scRl'],['b','scBl']].forEach(([c,id])=>{const n=GM.left[c],w=live&&BOARD.length?Math.max(0,adNow(c)):0;/* what the round would score as it stands */$(id).innerHTML=`${gName(c)}${live?`<i aria-label="${n} left${w?`, ${w} point${w>1?'s':''} as it stands`:''}">${'●'.repeat(n)}${'○'.repeat(4-n)}${w?`<em>+${w}</em>`:''}</i>`:''}`})}$('scN').hidden=live;$('scN').textContent=GM.over?'New game':'Next round'}
+ if(inG){gSay(gLine());$('scL').hidden=true;[['r','scRl'],['b','scBl']].forEach(([c,id])=>{const n=GM.left[c],w=live&&BOARD.length?Math.max(0,adNow(c)):0;/* what the round would score as it stands */$(id).innerHTML=`${gName(c)}${live?`<i aria-label="${n} left${w?`, ${w} point${w>1?'s':''} as it stands`:''}">${'●'.repeat(n)}${'○'.repeat(4-n)}${w?`<em>+${w}</em>`:''}</i>`:''}`})}$('scN').hidden=live;$('scN').textContent=GM.over?'New game':'Next round'}
+/* from the end of the shot test to the lesson for the first shot that went wrong, on the table in Play */
+$('scL').onclick=()=>{const k=$('scL').dataset.le;gGoHome();pageShow('play',true);lsStart(k)};
 $('scN').onclick=()=>{if(GM.k){gAgain();return}$('gmNext').click();if(inG){gP={x:X0(),y:0};gPlay()}};
 function setZoom(on){zoomOn=on;$('zoomWrap').hidden=!on;$('zoomSeg').setAttribute('aria-pressed',on)}
 $('zoomSeg').onclick=()=>{setZoom(!zoomOn);drawT()};
@@ -3874,12 +3876,12 @@ const MTO=[7,15,21];
 const GN={clear:'Clear the table',eight:'Eight pucks',mark:'Hit the mark',day:"Today's board",test:'Shot test'};
 /* Shot test: the six techniques Learn teaches, two tries at each, 2 points for the first and 1 for the second. ls is how a shot is named in the result */
 const GTR=.075,GT=[
- {n:'Lag',ls:'lag',t:'stop in the 3 zone.',b:[],ok:r=>r.end=='stop'&&pts(r.x)>=3},
- {n:'Guard',ls:'guard',t:'stop in the ring, in front of the zones.',b:[],tg:{x:L-.6,y:0,r:GTR},ok:r=>r.end=='stop'&&Math.hypot(r.x-L+.6,r.y)<=GTR},
- {n:'Hit and stick',ls:'hit and stick',t:'knock blue off and stay on the board.',b:[{x:L-.11,y:0,c:'b'}],ok:r=>r.others[0].end!='stop'&&r.end=='stop'&&inPlay(r.x)},
- {n:'Bump',ls:'bump',t:'push your own puck up into the 3 zone.',b:[{x:L-.38,y:0,c:'r'}],ok:r=>r.others[0].end=='stop'&&pts(r.others[0].x)>=3},
- {n:'Go around',ls:'go around',t:'reach the 3 zone without touching the blue guard.',b:[{x:L-.6,y:0,c:'b'}],ok:r=>r.end=='stop'&&pts(r.x)>=3&&r.others[0].moved<.002},
- {n:'Hanger',ls:'hanger',t:'stop hanging over the far edge.',b:[],ok:r=>r.end=='stop'&&pts(r.x)==4}];
+ {n:'Lag',le:'lag',ls:'lag',t:'stop in the 3 zone.',b:[],ok:r=>r.end=='stop'&&pts(r.x)>=3},
+ {n:'Guard',le:'lag',ls:'guard',t:'stop in the ring, in front of the zones.',b:[],tg:{x:L-.6,y:0,r:GTR},ok:r=>r.end=='stop'&&Math.hypot(r.x-L+.6,r.y)<=GTR},
+ {n:'Hit and stick',le:'stick',ls:'hit and stick',t:'knock blue off and stay on the board.',b:[{x:L-.11,y:0,c:'b'}],ok:r=>r.others[0].end!='stop'&&r.end=='stop'&&inPlay(r.x)},
+ {n:'Bump',le:'bump',ls:'bump',t:'push your own puck up into the 3 zone.',b:[{x:L-.38,y:0,c:'r'}],ok:r=>r.others[0].end=='stop'&&pts(r.others[0].x)>=3},
+ {n:'Go around',le:'around',ls:'go around',t:'reach the 3 zone without touching the blue guard.',b:[{x:L-.6,y:0,c:'b'}],ok:r=>r.end=='stop'&&pts(r.x)>=3&&r.others[0].moved<.002},
+ {n:'Hanger',le:'hanger',ls:'hanger',t:'stop hanging over the far edge.',b:[],ok:r=>r.end=='stop'&&pts(r.x)==4}];
 const gTB=i=>GT[i].b.map(b=>({...b})),gTSay=()=>`Shot ${GM.i+1} of ${GT.length}. ${GT[GM.i].n}: ${GT[GM.i].t}`;
 let GS={stars:GLV.map(()=>0),eight:{best:null,n:0},mark:{best:null,n:0},day:{d:'',best:null,run:0},test:{best:null,n:0},to:15,match:{easy:[0,0],medium:[0,0],hard:[0,0]},op:'easy',sand:null,crown:null,pw:0,vib:true,line:true,did:false,peek:false},GW=null,gMenu=true,gPend=null,gP={x:.3,y:0},gF=null,gCamN='aim',gCamT=0;
 function gLoad(){let d;try{d=JSON.parse(localStorage.getItem(GSK))}catch(e){}if(!d||typeof d!='object')return;const int=(v,hi)=>Number.isInteger(v)&&v>=0?Math.min(v,hi):0,num=v=>typeof v=='number'&&isFinite(v);
@@ -4050,7 +4052,7 @@ function gTest(run){const r=run.res,q=GT[GM.i],made=q.ok(r),B=BOARD,o=r.others[0
  if(!made&&!GM.t){GM.t=1;m+=' One more try.'}else{GM.t=0;GM.left.r--;if(GM.left.r)GM.i++}
  GM.msg=m;
  if(!GM.left.r){const s=GM.sc.r,best=GS.test.best,l=GT.filter((_,i)=>!GM.got[i]).map(q=>q.ls),two=GT.filter((_,i)=>GM.got[i]==1).map(q=>q.ls),list=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0];GM.busy=false;GM.roundOver=GM.over=true;GS.test={best:Math.max(best??0,s),n:GS.test.n+1};GM.head=`${s} of ${2*GT.length} points`;
-  GM.msg=`${l.length?`To practise: ${list(l)}. Shot techniques in Learn shows how.`:two.length?`You can play them all. Second try: ${list(two)}.`:'Every shot at the first try!'} ${best==null?'':s>best?`A new best, up from ${best}!`:`Your best is ${best}.`}`.trim()}
+  GM.msg=`${l.length?`To practise: ${list(l)}. `:two.length?`You can play them all. Second try: ${list(two)}.`:'Every shot at the first try!'} ${best==null?'':s>best?`A new best, up from ${best}!`:`Your best is ${best}.`}`.trim()}
  else{const f=()=>{GM.busy=false;runs=[];T=0;clrOut();BOARD=gTB(GM.i);GM.tg=GT[GM.i].tg||null;GM.msg=GM.t?`Once more. ${GT[GM.i].n}: ${GT[GM.i].t}`:gTSay();bdChanged(false);gameUI();drawT();save()};if(reduce)f();else gPend={f,t:setTimeout(gFlush,2600)}}
  if(GM.busy||GM.over)bdChanged(false),gameUI();gCam('far',false,2600);drawT();save()}
 const gDayS=()=>adScore(BOARD.map(b=>({...b,end:'stop'})),'r');
@@ -4058,7 +4060,7 @@ function gMatchOver(){if(GCP[GM.g])GS.match[GM.g][GM.sc.r>GM.sc.b?0:1]++}
 /* the two score boxes, the line under them and the button at the end */
 function gScore(){const k=GM.k,n=GM.left.r,blue=BOARD.filter(b=>b.c=='b').length,set=(a,al,b,bl)=>{$('scR').textContent=a;$('scRl').textContent=al;$('scB').textContent=b;$('scBl').textContent=bl};
  k=='clear'?set(n,n==1?'throw left':'throws left',blue,'to clear'):k=='day'?set(gSign(gDayS()),gDayS()<0?'Blue leads':'points',n,n==1?'throw left':'throws left'):k=='eight'?set(GM.sc.r,'points',n,n==1?'puck left':'pucks left'):k=='test'?set(GM.sc.r,GM.sc.r==1?'point':'points',n,n==1?'shot left':'shots left'):set(GM.sc.r,GM.sc.r==1?'hit':'hits',n,n==1?'miss left':'misses left');
- document.querySelectorAll('.sc').forEach(e=>e.classList.remove('on'));gSay(GM.msg);$('scN').hidden=!GM.over;$('scN').textContent=k=='clear'&&GM.won?GM.lv<GLV.length-1?`Level ${GM.lv+2}`:'Once more':k=='clear'?'Try again':'Play again'}
+ document.querySelectorAll('.sc').forEach(e=>e.classList.remove('on'));gSay(GM.msg);{const i=k=='test'&&GM.over?[0,1].map(p=>GM.got.indexOf(p)).find(i=>i>=0):null,q=GT[i],b=$('scL');b.hidden=!q;if(q){b.dataset.le=q.le;b.textContent='Lesson: '+GT.find(g=>g.le==q.le).ls}}$('scN').hidden=!GM.over;$('scN').textContent=k=='clear'&&GM.won?GM.lv<GLV.length-1?`Level ${GM.lv+2}`:'Once more':k=='clear'?'Try again':'Play again'}
 gLoad();
 const PAGEK='sb-page';let PAGE='play',accOn=false;
 function pageShow(p,top=false){const P=[...document.querySelectorAll('[data-page]')];if(p!='game'&&!P.some(e=>e.dataset.page==p))p='play';const ch=p!=PAGE;PAGE=p;
