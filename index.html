@@ -644,7 +644,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="234" data-d="2026-12-26">Build 234 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="236" data-d="2026-12-26">Build 236 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -882,6 +882,8 @@ const LIT='.92',STEEL=`float wv=texture2D(tNoise,vO.xz*.42+vec2(vO.y*.9,vO.y*.35
   vec3 low=mix(vec3(.10,.012,.006),vec3(.36,.25,.14),in2);low=mix(envMapColor.rgb,low,smoothstep(1.2,.5,abs(h.z)));
   low=mix(low,texture2D(tBoard,vec2(h.x/${L.toFixed(3)},.5-h.z/${(2*WH).toFixed(3)})).rgb*${LIT},in1);
   low=mix(vec3(dot(low,vec3(.3,.55,.15))),low,.42);low*=low*.95+.52;low*=mix(.12,1.,smoothstep(0.,.016,t));low*=mix(1.,.2,smoothstep(.0,.2,wv+wf*.12)*smoothstep(.2,.56,vO.y));envMapColor.rgb=mix(envMapColor.rgb,low,smoothstep(.0,.05,-r.y));}
+ /* down in the gutter the steel mirrors the lit sand it lies on, and higher up the dark felt of the walls */
+ else if(vW.y<=-.001){vec3 sd=vec3(.42,.35,.27)*mix(.3,1.,smoothstep(0.,.012,vW.y+${DEP.toFixed(3)}));sd*=mix(1.,.3,smoothstep(.0,.2,wv+wf*.12)*smoothstep(.2,.56,vO.y));envMapColor.rgb=mix(sd,envMapColor.rgb*mix(.62,1.35,smoothstep(.05,.6,r.y)),smoothstep(-.12,.3,r.y));}
  /* the room at eye level is dim beside the lamps, so the band above the board's mirror image is darker and the lit shoulder stands out */
  else envMapColor.rgb*=mix(.62,1.35,smoothstep(.05,.6,r.y));`;
 const steelM=patch(std({color:'#f1f2f4',metalness:1,roughness:.07}),{radiance:STEEL}),discM=patch(std({map:tex(TEXS.disc()),metalness:1,roughness:.3}),{}),dotM=std({color:'#fff',roughness:.4});
