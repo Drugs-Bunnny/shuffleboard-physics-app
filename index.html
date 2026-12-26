@@ -406,7 +406,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 </div></div>
 </div>
 <div class="zoomwrap" id="zoomWrap"><div class="fig zoomfig"><canvas id="zm" aria-label="Close-up of the scoring end of the table, drawn to the same true shape at a larger scale"></canvas></div><p class="note" id="zoomCap"></p></div>
-<details class="more" id="scaleMore"><summary>What is measured and what is an estimate</summary><p class="note" id="scaleNote">Simulated with 48 friction contact points under the puck. Numbers are illustrative; your table will differ.</p><p class="note">Sand friction, bounce, grip, front-edge load and spin bend are estimates until you <a href="#guide">calibrate them</a>. The board's curve and how the puck's weight is spread are estimates too.</p><p class="note">Left out: humidity, which changes the board's curve and slows the sand during a night of play, and uneven sand unless you choose Lumpy. Use the simulator for the direction of each effect, then trust your marks on the board.</p></details>
+<details class="more" id="scaleMore"><summary>What is measured and what is an estimate</summary><p class="note" id="scaleNote">Simulated with 36 friction contact points under the puck. Numbers are illustrative; your table will differ.</p><p class="note">Sand friction, bounce, grip, front-edge load and spin bend are estimates until you <a href="#guide">calibrate them</a>. The board's curve and how the puck's weight is spread are estimates too.</p><p class="note">Left out: humidity, which changes the board's curve and slows the sand during a night of play, and uneven sand unless you choose Lumpy. Use the simulator for the direction of each effect, then trust your marks on the board.</p></details>
 <div class="dock" id="dock"><button id="lsJump"></button><p id="resLine" aria-hidden="true"></p><p id="flLine" aria-hidden="true"></p><div id="dockV"></div><div class="dockrow" id="dockRow"></div></div>
 </div></div></header>
 
@@ -607,7 +607,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
  <div class="ccards">
  <details class="card light cal" id="calBend"><summary><h3>How much spin bends a puck</h3><span class="sumh">Open</span></summary>
  <p>From the centre, throw 5 ↻ and 5 ↺ lag shots at the same arm speed on fresh, even sand. The board's curve has no effect at the centre, so any gap comes from spin or your release. Measure the sideways gap between where the ↻ shots stop on average and where the ↺ shots stop. The fit uses the simulator's release speed, spin rate and sand, so set those to match your throws first. Twist shots that also stop further than straight ones show your spin bonus on this sand.</p>
- <div class="calrow"><label for="bg">Gap between ↻ and ↺, cm<input id="bg" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="2"></label><label for="bs">↻ stops<select id="bs"><option value="l">left of ↺</option><option value="r">right of ↺</option></select></label></div>
+ <div class="calrow"><label for="bg">Gap between ↻ and ↺, cm<input id="bg" type="text" inputmode="decimal" data-num autocomplete="off" min="0" max="30" step="0.5" value="2"></label><label for="bs">↻ stops<select id="bs"><option value="l">left of ↺</option><option value="r">right of ↺</option></select></label></div>
  <button id="bendGo">Fit the bend</button>
  <p class="cap" id="bendOut" aria-live="polite">Sets the front-edge load and which way spin bends the puck in the simulator.</p></details>
  <details class="card light cal" id="calGrip"><summary><h3>The grip between pucks</h3><span class="sumh">Open</span></summary>
@@ -615,8 +615,8 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
  <ol><li>Put a target puck on the centre line with room to slide beyond it.</li>
  <li>Shoot a straight puck, with no spin and fairly slowly, so that it just clips the target's edge, with about a quarter of the pucks overlapping.</li>
  <li>Mark the target's starting spot. Measure from it to where each puck stopped: how far forward (down the board) and how far to the side. Do it three times and enter the averages: the pucks only slide a short way, so a few millimetres matter.</li></ol>
- <div class="calrow"><label for="gtf">Target forward, cm<input id="gtf" type="number" inputmode="decimal" step="0.5" value="40"></label><label for="gts">Target sideways, cm<input id="gts" type="number" inputmode="decimal" step="0.5" value="33"></label>
- <label for="gsf">Shooter forward, cm<input id="gsf" type="number" inputmode="decimal" step="0.5" value="30"></label><label for="gss">Shooter sideways, cm<input id="gss" type="number" inputmode="decimal" step="0.5" value="22"></label></div>
+ <div class="calrow"><label for="gtf">Target forward, cm<input id="gtf" type="text" inputmode="decimal" data-num autocomplete="off" step="0.5" value="40"></label><label for="gts">Target sideways, cm<input id="gts" type="text" inputmode="decimal" data-num autocomplete="off" step="0.5" value="33"></label>
+ <label for="gsf">Shooter forward, cm<input id="gsf" type="text" inputmode="decimal" data-num autocomplete="off" step="0.5" value="30"></label><label for="gss">Shooter sideways, cm<input id="gss" type="text" inputmode="decimal" data-num autocomplete="off" step="0.5" value="22"></label></div>
  <p class="cap" style="margin:-4px 0 10px">Sideways distances as plain numbers: the two pucks go to opposite sides. If the shooter stopped behind the target's starting spot, enter its forward distance as a minus number. The fit uses the simulator's sand and board curve.</p>
  <div class="btns"><button id="gripGo">Fit the grip</button><button id="gripDef">Back to the estimate</button></div>
  <p class="cap" id="gripOut" aria-live="polite"></p></details>
@@ -629,7 +629,7 @@ html[data-game=on] :is(#glFig,#altFig):not([hidden]){display:block;position:fixe
 
 </div>
 
-<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="200" data-d="2026-12-26">Build 200 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="cap build"><span id="build" data-n="202" data-d="2026-12-26">Build 202 · 26 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -3121,6 +3121,10 @@ function cgSwPress(){if(!CGW.t0){CGW.t0=performance.now();CGW.msg='Running: tap 
 function cgProg(){const S=cgFitSand(),B=cgFitBnc(),used=$('sand').value=='my'&&S.n&&Math.abs(SAND.my[0]-S.mu)<5e-6&&(!B.n||Math.abs(EC-B.e)<5e-6&&bncSrc=='cal');
  const it=(ok,t)=>`<span class="${ok?'d':''}">${ok?'✓':'○'} ${t}</span>`;
  return`<span><b>Quick version:</b></span>${it(S.n>=3,`3 timed throws (${Math.min(S.n,3)} of 3)`)}${it(B.n>=3,`3 full hits (${Math.min(B.n,3)} of 3)`)}${it(used,'Use my numbers')}`}
+/* measurements are typed with a comma in much of Europe, and some phone keypads offer nothing else. A number field in an English browser drops the comma without a word, so 12,5 became 125.
+   So these are text fields that turn a comma into a point and keep only what belongs in a number, before anything else reads them */
+const numClean=v=>{const t=v.replace(/,/g,'.').replace(/[\u2212\u2013]/g,'-').replace(/[^\d.-]/g,''),i=t.indexOf('.');return(i<0?t:t.slice(0,i+1)+t.slice(i+1).replace(/\./g,'')).replace(/(?!^)-/g,'')};
+document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||el.dataset.num==null)return;const v=numClean(el.value);if(v==el.value)return;const p=numClean(el.value.slice(0,el.selectionStart??el.value.length)).length;el.value=v;try{el.setSelectionRange(p,p)}catch(q){}},true);
 const cgNum=v=>v===''||v==null?NaN:+v;
 const cgPm=(v,d)=>v<.5*10**-d?'±'+v.toFixed(d+1):'±'+v.toFixed(d);
 const cgMean=a=>a.reduce((s,x)=>s+x,0)/a.length,cgSd=a=>a.length<2?0:Math.sqrt(a.reduce((s,x)=>s+(x-cgMean(a))**2,0)/(a.length-1));
@@ -3152,7 +3156,7 @@ function cgFitBnc(rows=CG.b){
  if(!ok.length)return{n:0,R,zero};
  const es=ok.map(r=>r.e),e=cgMean(es),sd=cgSd(es),se=ok.length>1?sd/Math.sqrt(ok.length):null;
  return{n:ok.length,R,ok,zero,e,sd,se,sens:cgMean(ok.map(r=>(r.hi-r.lo)/2))}}
-const cgInp=(k,j,c,v,step,lab)=>`<input data-t="${k}" data-r="${j}" data-c="${c}" type="number" inputmode="decimal" step="${step}" value="${v==null?'':esc(v)}" aria-label="${lab} ${j+1}">`;
+const cgInp=(k,j,c,v,step,lab)=>`<input data-t="${k}" data-r="${j}" data-c="${c}" type="text" inputmode="decimal" data-num autocomplete="off" step="${step}" value="${v==null?'':esc(v)}" aria-label="${lab} ${j+1}">`;
 function cgSandBody(){const F=cgFitSand(),R=F.R;
  const rows=[...Array(CGN)].map((_,j)=>{const r=CG.s[j]||[],q=R[j],res=!q?'':q.err?`<span class="cgbad">Check: ${q.err}</span>`:F.out&&F.out.some(o=>o.k==j)?`μ ${q.mu.toFixed(3)} <span class="cgbad">left out: ${Math.round(Math.abs(q.mu/cgMed(F.keep.concat(F.out).map(z=>z.mu))-1)*100)}% from the others</span>`:`μ ${q.mu.toFixed(3)} · left your hand at ${q.v.toFixed(2)} m/s`;
   return`<tr><td>Throw ${j+1}</td><td>${cgInp('s',j,0,r[0],1,'Distance slid, cm, throw')}</td><td>${cgInp('s',j,1,r[1],.01,'Time to stop, s, throw')}</td><td class="cgr">${res}</td></tr>`}).join('');
@@ -3283,11 +3287,11 @@ function rcRender(){const F=rcFit();
  <li>After each one, measure to the <b>centre</b> of the puck: how far it is from the far end, and how far it is from the left edge of the playfield, seen from your end. Then take the puck off.</li>
  <li>Enter every throw, the bad ones too: they are what this measures. If one goes off the far end, tick Off the end. Leave out one that fell into a side gutter.</li></ol>
  <div class="scroll"><table class="cgt"><thead><tr><th></th><th>From the far end, cm</th><th>From the left edge, cm</th><th>Off the end</th><th></th></tr></thead><tbody>${[...Array(RL.n)].map((_,j)=>{const q=RL.r[j]||['','',false];
-  return`<tr><td>${j+1}</td>${[0,1].map(c=>`<td><input data-r="${j}" data-c="${c}" type="number" inputmode="decimal" step="0.5" min="0" value="${esc(q[c])}" aria-label="${c?'From the left edge':'From the far end'}, cm, lag ${j+1}"${q[2]?' disabled':''}></td>`).join('')}<td><input data-r="${j}" data-c="2" type="checkbox"${q[2]?' checked':''} aria-label="Lag ${j+1} went off the end"></td><td class="cgr">${rcRes(F.Q[j])}</td></tr>`}).join('')}</tbody></table></div>
+  return`<tr><td>${j+1}</td>${[0,1].map(c=>`<td><input data-r="${j}" data-c="${c}" type="text" inputmode="decimal" data-num autocomplete="off" step="0.5" min="0" value="${esc(q[c])}" aria-label="${c?'From the left edge':'From the far end'}, cm, lag ${j+1}"${q[2]?' disabled':''}></td>`).join('')}<td><input data-r="${j}" data-c="2" type="checkbox"${q[2]?' checked':''} aria-label="Lag ${j+1} went off the end"></td><td class="cgr">${rcRes(F.Q[j])}</td></tr>`}).join('')}</tbody></table></div>
  <div class="btns" style="margin-top:10px"><button id="rcMore"${RL.n>=RCMAX?' disabled':''}>Add 5 more rows</button><button id="rcClr">Clear the lags</button></div>
  <div id="rcFitT" aria-live="polite" style="margin-top:14px">${rcText(F)}</div>`}
 $('rcBody').addEventListener('input',e=>{const el=e.target.closest('input[data-r]');if(!el)return;const j=+el.dataset.r,c=+el.dataset.c;while(RL.r.length<=j)RL.r.push(['','',false]);
- if(c==2){RL.r[j][2]=el.checked;el.closest('tr').querySelectorAll('input[type=number]').forEach(i=>i.disabled=el.checked)}else RL.r[j][c]=el.value;rcSave();
+ if(c==2){RL.r[j][2]=el.checked;el.closest('tr').querySelectorAll('input[data-num]').forEach(i=>i.disabled=el.checked)}else RL.r[j][c]=el.value;rcSave();
  const F=rcFit();[...$('rcBody').querySelectorAll('td.cgr')].forEach((d,k)=>d.innerHTML=rcRes(F.Q[k]));$('rcFitT').innerHTML=rcText(F)});
 function rcApply(on){const F=rcFit();if(on&&!F.ok)return;if(on)RC={v:Math.max(.05,Math.min(15,F.v)),p:Math.max(.05,Math.min(15,F.p)),n:F.n,on:true};else if(RC)RC.on=false;
  if(on)prNote();rcSave();rcRender();refresh();reshoot();if(!on)$('rcOut').textContent=`Back to the slider's ±${(+$('rerr').value).toFixed(1)}%, an estimate. Your lags are kept.`}
@@ -3393,7 +3397,7 @@ function lgUse(){const F=lgFit(),off=k=>F.V.find(v=>v.k==k).st=='off',c=lgCur(),
  LG.b=b;lgMsg=did.length?`Now in use everywhere: ${did.join(', ')}.`:'';lgDone();return did}
 function lgBack(){const b=LG.b||{},c=lgCur();if(b.mu&&$('sand').value=='my'&&Math.abs(SAND.my[0]-b.mu.to)<5e-6)lgSet('mu',b.mu.from,b.mu.sand);
  if(b.crown&&Math.abs(b.crown.to-c.crown)<.026)lgSet('crown',b.crown.from);if(b.beta&&Math.abs(b.beta.to-c.beta)<.006)lgSet('beta',b.beta.from);LG.b=null;lgMsg='The settings from before are back. Your shots are kept.';lgDone()}
-const lgIn=(id,lab,step,ph='')=>`<label>${lab}<input data-f="${id}" type="number" inputmode="decimal" min="0" step="${step}" value="${esc(LG.f[id])}"${ph?` placeholder="${ph}"`:''}></label>`;
+const lgIn=(id,lab,step,ph='')=>`<label>${lab}<input data-f="${id}" type="text" inputmode="decimal" data-num autocomplete="off" min="0" step="${step}" value="${esc(LG.f[id])}"${ph?` placeholder="${ph}"`:''}></label>`;
 const LGW={t0:0};
 function lgForm(){const f=LG.f;return`<h3>Log a shot</h3><p>Any straight or twist shot that hit nothing and stopped on the board. Measure to the <b>centre</b> of the puck, with left as you see it from your end.</p>
  <div class="seg" id="lgS" role="group" aria-label="Shot type">${[0,1,-1].map(s=>`<button data-s="${s}" aria-pressed="${f.s==s}">${LGN[s]}</button>`).join('')}</div>
