@@ -298,7 +298,7 @@ button.primary:not(:disabled){background-image:linear-gradient(#ffffff2b,#fff0 6
 .still,.still *,.still *::before{animation:none!important}
 #gBdD{display:flex;align-items:center;gap:16px;margin:0 0 14px;min-height:96px;font-size:15px;line-height:1.35;color:var(--soft)}#gBdD .tn,#gBdD .gmd{flex:none;width:96px;height:96px}#gBdD b{display:block;font:600 23px/1.2 Oswald,"Arial Narrow",sans-serif;color:#fff}#gBdD small{display:block;margin-top:3px;font-size:14px;color:var(--m)}
 #gBdL{margin:0 0 16px;display:grid;gap:12px}.shf{display:grid;grid-template-columns:repeat(4,1fr);padding:0 2px;border-bottom:7px solid #8a4a26;border-radius:0 0 4px 4px;box-shadow:0 5px 8px -3px #000a,inset 0 -14px 14px -12px #0008}#gBdL button{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;display:grid;justify-items:center;align-content:start;gap:4px;padding:6px 1px 7px;border-radius:10px 10px 0 0;font-size:13px;line-height:1.15;text-align:center;color:var(--soft2)}#gBdL .got{color:#fff}#gBdL .gmd{width:min(62px,100%)}#gBdL button[aria-pressed=true]{background:#ffffff1c}#gBdL button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
-.gmr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.gmr:empty{display:none}.gmr .gmd{width:34px;height:34px}
+.gmr{display:grid;grid-template-columns:repeat(6,minmax(0,46px));justify-content:space-between;gap:8px 6px;margin-top:10px}.gmr:empty{display:none}.gmr .gmd{width:100%;height:auto}
 
 .gcp{list-style:none;display:flex;gap:4px;width:100%;margin:0 0 12px;padding:0}.gcp li{flex:1 1 auto;text-align:center;padding:6px 3px;border-radius:8px;background:#ffffff14;color:var(--soft);font-size:14px;line-height:1.2}.gcp li.won{color:var(--maple)}.gcp li[aria-current]{background:var(--maple);color:var(--deep);font-weight:600}.gcp i{font-style:normal}.ghh .gb{margin:0}
 .glv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}.glv button{padding:4px 2px;min-height:52px;font:600 20px/1.1 Oswald,sans-serif}.glv small{display:block;font:400 13px/1.2 "Source Sans 3",sans-serif;color:var(--maple)}.glv button.primary small{color:#fff}
@@ -690,7 +690,7 @@ button.primary:not(:disabled){background-image:linear-gradient(#ffffff2b,#fff0 6
 
 </div>
 
-<footer class="band"><div class="wrap"><div class="thmb light"><h2 id="thmH">Colours</h2><div class="thm" role="group" aria-labelledby="thmH"></div></div><p class="cap build"><span id="build" data-n="260" data-d="2026-12-27">Build 260 · 27 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><div class="thmb light"><h2 id="thmH">Colours</h2><div class="thm" role="group" aria-labelledby="thmH"></div></div><p class="cap build"><span id="build" data-n="262" data-d="2026-12-27">Build 262 · 27 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -4147,7 +4147,8 @@ function gLoad(){let d;try{d=JSON.parse(localStorage.getItem(GSK))}catch(e){}if(
  const w=d.now,g=w&&gmRead(w.gm);if(!w||!w.sl)return;
  GW={BOARD:[],GM:{on:false},UNDO:[],runs:[],T:0,shot:0,flick:false,view:VIEW,sl:Object.fromEntries(GSL.map(i=>[i,num(w.sl[i])?w.sl[i]:$(i).defaultValue]))};
  if(!g)return;const x=w.gm;
- if(GN[x.k]){g.k=x.k;g.lv=int(x.lv,GLV.length-1);g.n=int(x.n,9);if(x.k=='mark')g.tg=x.tg&&num(x.tg.x)&&num(x.tg.y)&&num(x.tg.r)?{x:x.tg.x,y:x.tg.y,r:x.tg.r}:gSpot(g.sc.r);g.won=int(x.won,3);if(x.k=='last'){g.lv=int(x.lv,GLA.length-1);g.msg=typeof x.msg=='string'?x.msg:'';g.head=typeof x.head=='string'?x.head:''}if(x.k=='test'){g.i=int(x.i,GT.length-1);g.t=int(x.t,1);g.got=GT.map((_,i)=>int(Array.isArray(x.got)?x.got[i]:0,2));g.tg=GT[g.i].tg||null;g.msg=typeof x.msg=='string'?x.msg:''}if(x.k=='day'){g.day=/^\d{4}-\d\d-\d\d$/.test(x.day)?x.day:dayKey()}}
+ if(typeof x.head=='string')g.head=x.head;
+ if(GN[x.k]){g.k=x.k;g.lv=int(x.lv,GLV.length-1);g.n=int(x.n,9);if(x.k=='mark')g.tg=x.tg&&num(x.tg.x)&&num(x.tg.y)&&num(x.tg.r)?{x:x.tg.x,y:x.tg.y,r:x.tg.r}:gSpot(g.sc.r);g.won=int(x.won,3);if(x.k=='last'){g.lv=int(x.lv,GLA.length-1);g.msg=typeof x.msg=='string'?x.msg:''}if(x.k=='test'){g.i=int(x.i,GT.length-1);g.t=int(x.t,1);g.got=GT.map((_,i)=>int(Array.isArray(x.got)?x.got[i]:0,2));g.tg=GT[g.i].tg||null;g.msg=typeof x.msg=='string'?x.msg:''}if(x.k=='day'){g.day=/^\d{4}-\d\d-\d\d$/.test(x.day)?x.day:dayKey()}}
  else if(x.g=='cup'){const cu=int(x.cu,CUP.length-1);Object.assign(g,gMatchOpts('cup'),{cu,em:CUP[cu].em})}
  else if(x.g=='two'||GCP[x.g])Object.assign(g,gMatchOpts(x.g),MTO.includes(x.to)?{to:x.to}:{});else return;
  if(x.gut&&Array.isArray(x.gut.a))g.gut={n:g.round,a:x.gut.n===g.round?x.gut.a.filter(q=>q&&num(q.x)&&num(q.y)&&num(q.th)&&Math.abs(q.x)<L+.2&&Math.abs(q.y)<WH+GUT&&(q.c=='r'||q.c=='b')).slice(-BMAX).map(q=>({x:q.x,y:q.y,c:q.c,th:q.th,k:0})):[]};
@@ -4203,7 +4204,7 @@ function gHomeDraw(){const next=GS.stars.findIndex(n=>!n),rec=GS.match[GS.op],li
  <button class="gc" data-g="test"><h3>${gIc('test')}<span>Shot test</span></h3><p>Six techniques, two tries each.</p>${GS.test.n?`<p class="gb">Best: ${GS.test.best} of ${2*GT.length}</p>`:''}</button>
  <button class="gc" data-g="eight"><h3>${gIc('eight')}<span>Eight pucks</span></h3><p>Every puck scores.</p>${GS.eight.n?`<p class="gb">Best: ${GS.eight.best}</p>`:''}</button>
  <button class="gc" data-g="mark"><h3>${gIc('mark')}<span>Hit the mark</span></h3><p>Stop in the ring.</p>${GS.mark.n?`<p class="gb">Best: ${GS.mark.best}</p>`:''}</button>
- <button class="gc w" data-g="badges"><h3>${gIc('stars')}<span>Rating and badges</span></h3><p>${GS.rate==null?'Play the computer to get a rating.':`Your rating: ${GS.rate}.`}</p><p class="gb">${GBD.filter(b=>GS.bdg[b[0]]).length} of ${GBD.length} badges</p><span class="gmr">${GBD.filter(b=>GS.bdg[b[0]]).map(b=>gMedal(b[0])).join('')}</span></button>
+ <button class="gc w" data-g="badges"><h3>${gIc('stars')}<span>Rating and badges</span></h3><p>${GS.rate==null?'Play the computer to get a rating.':`Your rating: ${GS.rate}.`}</p><p class="gb">${GBD.filter(b=>GS.bdg[b[0]]).length} of ${GBD.length} badges</p><span class="gmr">${GBD.filter(b=>GS.bdg[b[0]]).concat(GBD.filter(b=>!GS.bdg[b[0]])).map(b=>gMedal(b[0],!!GS.bdg[b[0]])).join('')}</span></button>
  </div>`}
 $('gHome').addEventListener('input',e=>{const c=e.target.dataset.nm;if(!c)return;GS.nm[c]=e.target.value.trim().slice(0,10);const s=gTally();$('gVs').hidden=!s;$('gVs').textContent='Matches won: '+s;save()});
 $('gHome').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.gset!=null)return;const d=b.dataset;
