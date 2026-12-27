@@ -281,6 +281,9 @@ button.primary:not(:disabled){background-image:linear-gradient(#ffffff2b,#fff0 6
 #gHome>.ghh>span{flex:none;white-space:nowrap}@media(max-width:350px){.gc .gic,.gcp .gic{width:30px;height:30px}.gc h3{gap:7px;font-size:20px}.gcp li{font-size:13px}#gHome>.ghh h2{font-size:22px}#gHome>.ghh button{padding:4px 9px}}
 .gvs{position:absolute;left:0;right:0;top:27%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 14px;padding:16px 12px 12px;background:linear-gradient(90deg,#a81f2df2 0 46%,#2347a8f2 54%);box-shadow:0 0 0 2px #ffffff30,0 14px 40px #000b;color:#fff;overflow:hidden;animation:vsB 2.6s both}.gvs div{display:grid;justify-items:center;gap:6px}.gvs .gic{width:74px;height:74px}.gvs .a .rim,.gvs .b .rim{fill:#e9ecef}.gvs .a .en{fill:#8b1420}.gvs .b .en{fill:#16357f}.gvs b{font:600 26px/1.1 Oswald,"Arial Narrow",sans-serif}.gvs i{font:italic 600 38px/1 Oswald,"Arial Narrow",sans-serif;text-shadow:0 3px 8px #0009;animation:gPop .5s .35s cubic-bezier(.3,1.7,.5,1) backwards}.gvs p{grid-column:1/-1;max-width:none;margin:8px 0 0;text-align:center;font-size:16px;font-weight:600}.gvs .a{animation:vsL .5s .1s cubic-bezier(.2,1.2,.4,1) backwards}.gvs .b{animation:vsR .5s .1s cubic-bezier(.2,1.2,.4,1) backwards}
 @keyframes vsB{0%{transform:scaleY(0)}9%,88%{transform:none;opacity:1}100%{transform:scaleY(.6);opacity:0}}@keyframes vsL{from{transform:translateX(-60vw)}}@keyframes vsR{from{transform:translateX(60vw)}}#gTop.go .gvs{display:none}@media(orientation:landscape) and (max-height:520px){.gvs{top:22%}.gvs .gic{width:56px;height:56px}}
+.gcl{position:absolute;left:0;right:0;top:calc(176px + env(safe-area-inset-top));text-align:center;font:italic 600 clamp(40px,13vw,64px)/1 Oswald,"Arial Narrow",sans-serif;color:#fff;-webkit-text-stroke:7px #7d1019;paint-order:stroke fill;filter:drop-shadow(0 5px 10px #000a);animation:gcl 1.6s both}.gcl.b{-webkit-text-stroke-color:#17337e}@keyframes gcl{0%{transform:scale(2.2) rotate(-7deg);opacity:0}14%{transform:scale(.94) rotate(-4deg);opacity:1}22%,76%{transform:rotate(-4deg);opacity:1}100%{transform:translateY(-34px) rotate(-4deg);opacity:0}}#gTop.go .gcl{display:none}@media(orientation:landscape) and (max-height:520px){.gcl{top:62%;font-size:44px}}
+#gTop .sc.up{animation:scUp .45s}@keyframes scUp{35%{transform:scale(1.16);filter:brightness(1.35)}}
+@media(min-width:601px) and (max-width:1000px){button.gc .gic{width:30px;height:30px}button.gc h3{font-size:18px;gap:8px}}@media(max-width:340px){.thm button{font-size:11.5px}}
 #gBdg{position:absolute;top:calc(66px + env(safe-area-inset-top));left:12px;right:12px;margin:0 auto;width:fit-content;max-width:min(94%,400px);--m:#ffd56a}#gBdg.S,#gBdD.S{--m:#dfe6ef}#gBdg.B,#gBdD.B{--m:#eeb180}#gBdg.G,#gBdD.G{--m:#ffd56a}
 #gBdg[hidden],#gTop.go #gBdg{display:none}
 #gTop #gBdg button{all:unset;box-sizing:border-box;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:14px;padding:10px 20px 10px 12px;border-radius:20px;background:linear-gradient(135deg,var(--walnut),var(--deep));border:2px solid var(--m);box-shadow:0 8px 30px #000a,0 0 26px -6px var(--m);color:#f3e2c8;animation:bIn .5s cubic-bezier(.2,1.5,.4,1) both}#gTop #gBdg button:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -685,7 +688,7 @@ button.primary:not(:disabled){background-image:linear-gradient(#ffffff2b,#fff0 6
 
 </div>
 
-<footer class="band"><div class="wrap"><div class="thmb light"><h2 id="thmH">Colours</h2><div class="thm" role="group" aria-labelledby="thmH"></div></div><p class="cap build"><span id="build" data-n="252" data-d="2026-12-27">Build 252 · 27 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><div class="thmb light"><h2 id="thmH">Colours</h2><div class="thm" role="group" aria-labelledby="thmH"></div></div><p class="cap build"><span id="build" data-n="254" data-d="2026-12-27">Build 254 · 27 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -1740,7 +1743,7 @@ const other=c=>c=='r'?'b':'r';
 /* o: what a match in the Game tab sets for itself (who plays Blue, how steady, points to win) */
 function newGame(o){UNDO.length=0;GM={on:true,sc:{r:0,b:0},first:'r',turn:'r',left:{r:4,b:4},round:1,roundOver:false,over:false,busy:false,msg:'',last:null,to:MO.to,cpu:MO.cpu,log:[],rounds:[],...o};MC.adv=null;BOARD=[];runs=[];clrOut();bdChanged(false);gameUI();drawT();mcBefore()}
 function gameAfter(run){
- gGutAdd(run);gBdThrow(run);if(GM.k){gAfter(run);gBdCheck();gSave();return}if(inG)gCam('far');
+ gGutAdd(run);gCall(run);gBdThrow(run);if(GM.k){gAfter(run);gBdCheck();gSave();return}if(inG)gCam('far');
  const t=GM.turn,nb=run.res.others.map((o,i)=>o.end=='stop'&&inPlay(o.x)?{x:o.x,y:o.y,c:BOARD[i].c}:null).filter(Boolean);
  const lost=run.res.others.length-nb.length;
  if(run.res.end=='stop'&&inPlay(run.res.x))nb.push({x:run.res.x,y:run.res.y,c:t});
@@ -2491,7 +2494,7 @@ function sideUI(){if(!sideOK)return;if(inG){sideOn=null;$('gTop').append($('scor
 function scUI(){if(inG)gSpUI();$('scT').style.visibility=gCn&&gCn.i<gCn.A.length?'hidden':'';$('score').hidden=!GM.on;['r','b'].forEach(c=>document.querySelector('.sc.'+c).classList.toggle('g0',!!GM.k&&(GM.k!='last'&&(c=='r'?GM.k=='clear':GM.k!='clear'))));if(!GM.on)return;if(GM.k){gScore();return}const live=!GM.roundOver&&!GM.over;
  [['r','scR'],['b','scB']].forEach(([c,id])=>{$(id).textContent=gScN(c);$(id+'l').textContent=live?`${PNAME[c]} · ${GM.left[c]} left`:PNAME[c];$(id).parentElement.classList.toggle('on',live&&GM.turn==c)});
  $('scT').textContent=GM.over?`${PNAME[GM.sc.r>GM.sc.b?'r':'b']} wins the match`:GM.roundOver?`Round ${GM.round} is over`:`${PNAME[GM.turn]}${isCpu(GM.turn)?' (computer)':''} to throw · round ${GM.round}, to ${GM.to||15}`;
- if(inG){gSay(gLine());$('scL').hidden=true;[['r','scRl'],['b','scBl']].forEach(([c,id])=>{const n=GM.left[c],w=live&&BOARD.length?Math.max(0,adNow(c)):0;/* what the round would score as it stands */$(id).innerHTML=`${esc(gName(c))}${live?`<i aria-label="${n} left${w?`, ${w} point${w>1?'s':''} as it stands`:''}">${'●'.repeat(n)}${'○'.repeat(4-n)}${w?`<em>+${w}</em>`:''}</i>`:''}`})}$('scN').hidden=live;$('scN').textContent=!GM.over?'Next round':GM.g!='cup'?'New game':GS.cup.at?`Play ${CUP[GS.cup.at].n}`:'New cup'}
+ if(inG){gSay(gLine());$('scL').hidden=true;[['r','scRl'],['b','scBl']].forEach(([c,id])=>{const n=GM.left[c],w=live&&BOARD.length?Math.max(0,adNow(c)):0;/* what the round would score as it stands */{const e=$(id).parentElement,v=gScN(c),w=+e.dataset.v;e.dataset.v=v;if(inG&&!reduce&&v>w){e.classList.remove('up');void e.offsetWidth;e.classList.add('up')}}$(id).innerHTML=`${esc(gName(c))}${live?`<i aria-label="${n} left${w?`, ${w} point${w>1?'s':''} as it stands`:''}">${'●'.repeat(n)}${'○'.repeat(4-n)}${w?`<em>+${w}</em>`:''}</i>`:''}`})}$('scN').hidden=live;$('scN').textContent=!GM.over?'Next round':GM.g!='cup'?'New game':GS.cup.at?`Play ${CUP[GS.cup.at].n}`:'New cup'}
 /* from the end of the shot test to the lesson for the first shot that went wrong, on the table in Play */
 $('scL').onclick=()=>{const k=$('scL').dataset.le;gGoHome();pageShow('play',true);lsStart(k)};
 $('scN').onclick=()=>{gCnStop();gReStop();if(GM.k){gAgain();return}$('gmNext').click();if(inG){gP={x:X0(),y:0};gPlay()}};
@@ -4206,7 +4209,7 @@ let gWk=null;function gWake(){const on=inG&&!gMenu&&document.visibilityState=='v
 document.addEventListener('visibilitychange',gWake);
 /* a short buzz as pucks meet, longer the harder they do */
 const canBuzz=typeof navigator.vibrate=='function';function gBuzz(vn){if(inG&&GS.vib&&canBuzz)try{navigator.vibrate(Math.round(Math.min(45,8+18*Math.abs(vn||0))))}catch(e){}}
-function gGoHome(){if(gCn){if(gCn.cl&&W3)gClLines(null);gCn=null;g3Beads=0}gSet=null;if(gHist){gHist=false;try{history.back()}catch(e){}}gSettle();gBClear();gVsOff();document.querySelectorAll('.pty').forEach(e=>e.remove());gMenu=true;MC.tok++;gUI();gWake();scrollTo(0,0);save()}
+function gGoHome(){if(gCn){if(gCn.cl&&W3)gClLines(null);gCn=null;g3Beads=0}gSet=null;if(gHist){gHist=false;try{history.back()}catch(e){}}gSettle();gBClear();gVsOff();document.querySelectorAll('.pty,.gcl').forEach(e=>e.remove());gMenu=true;MC.tok++;gUI();gWake();scrollTo(0,0);save()}
 /* back to, or into, the game on the table */
 function gPlay(){gMenu=false;gPush();gWake();gUI();const v=g3No?'shoot':'3d';if(VIEW!=v)setView(v);gameUI();scrollTo(0,0);/* a look at the scoring end first, when there is something there to see */gCam('aim',true);if(BOARD.length||GM.tg)gCam('far',true);drawT();mcBefore()}
 $('gBack').onclick=gGoHome;document.addEventListener('keydown',e=>{if(e.key=='Escape'&&inG&&!$('gOpt').open&&!gMenu&&GM.on)gGoHome()});
@@ -4345,6 +4348,9 @@ function gParty(){if(reduce||!inG||gMenu||gCn||!GM.over||GM.pty)return;if(GM.k?!
 const CUPI=['rookie','wall','cannon','hang','champ'];
 function gVsShow(){if(reduce||GM.g!='cup')return;gVsOff();const e=document.createElement('div');e.className='gvs';e.setAttribute('aria-hidden','true');e.innerHTML=`<div class="a">${gIc('match')}<b>You</b></div><i>vs</i><div class="b">${gIc(CUPI[GM.cu])}<b>${gFoe()}</b></div><p>${GM.cu==CUP.length-1?'The final':`Match ${GM.cu+1} of ${CUP.length}`}</p>`;$('gTop').append(e);setTimeout(()=>e.remove(),2600)}
 function gVsOff(){document.querySelectorAll('.gvs').forEach(e=>e.remove())}
+/* a word in big letters when a throw was something special, once every puck lies still. BOARD is still the board before the throw */
+function gCall(run){if(!inG||reduce||GM.k=='mark'||GM.k=='test')return;const r=run.res,me=GM.turn,off=r.others.filter((o,i)=>BOARD[i].c!=me&&inPlay(BOARD[i].x)&&o.end!='stop').length,on=r.end=='stop'&&inPlay(r.x),w=on&&pts(r.x)==4?'Hanger!':off>2?'Triple!':off==2?'Double!':off&&on?'Hit and stick!':'';if(!w)return;
+ document.querySelectorAll('.gcl').forEach(e=>e.remove());const e=document.createElement('div');e.className='gcl '+me;e.setAttribute('aria-hidden','true');e.textContent=w;$('gTop').append(e);setTimeout(()=>e.remove(),1700)}
 function gBClear(){gBq=[];gBLeft=0;$('gBdg').hidden=true}
 $('gBdg').onclick=()=>{gBLeft=0;gBTick()};
 /* what your own throw did. BOARD is still the board before it */
@@ -4353,7 +4359,7 @@ function gBdCheck(){if(GS.last.every(Boolean))gBadge('last');if(GS.stars.reduce(
 function gBdOpen(){const n=GBD.filter(b=>GS.bdg[b[0]]).length;$('gBdN').textContent=`${GS.rate==null?'':`Your rating is ${GS.rate}. You start at 1000, and a win against a better opponent brings more. `}${n} of ${GBD.length} badges.`;
  $('gBdL').innerHTML=['G','S','B'].map(m=>`<div class="shf" role="group" aria-label="${GBM[m]}">${GBD.filter(b=>GBI[b[0]][0]==m).map(([k,a])=>`<button data-b="${k}"${GS.bdg[k]?' class="got"':''} aria-label="${a}, ${GS.bdg[k]?'won':'not won yet'}">${gMedal(k,!!GS.bdg[k])}<span>${a}</span></button>`).join('')}</div>`).join('');
  /* the newest one is shown first, or the first still to win */
- const w=GBD.filter(b=>GS.bdg[b[0]]).sort((a,b)=>String(GS.bdg[b[0]]).localeCompare(String(GS.bdg[a[0]])));gBdShow((w[0]||GBD[0])[0]);$('gBd').showModal();$('gBd').scrollTop=0}
+ const w=GBD.filter(b=>GS.bdg[b[0]]).sort((a,b)=>String(GS.bdg[b[0]]).localeCompare(String(GS.bdg[a[0]])));gBdShow((w[0]||GBD[0])[0]);$('gBd').showModal();$('gBdL').querySelector('[aria-pressed=true]').focus({preventScroll:true});$('gBd').scrollTop=0}
 for(const[d,b]of[[$('gHw'),$('gHwOk')]]){b.onclick=()=>d.close();d.onclick=e=>{if(e.target==d)d.close()}}
 function gBdShow(k){const[,a,h]=GBD.find(b=>b[0]==k),w=GS.bdg[k],m=GBI[k][0];$('gBdD').className=m;$('gBdD').innerHTML=`<span class="tn${reduce?' still':''}">${gMedal(k,!!w)}${w?'<i class="gl"></i>':''}</span><span><b>${a}</b>${h}<small>${w?`${GBM[m]}, won${w==1?'':' '+new Date(w+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}`:`${GBM[m]}, not won yet`}</small></span>`;$('gBdL').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b==k))}
 $('gBdL').onclick=e=>{const b=e.target.closest('button');if(b)gBdShow(b.dataset.b)};
