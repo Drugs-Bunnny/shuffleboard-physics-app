@@ -217,7 +217,8 @@ details[open].cal summary{margin-bottom:8px}
 @media(min-width:601px){.acch{display:none}[data-page=learn]>.acc:not(.open),[data-page=calibrate]>.acc:not(.open){display:none}nav .sub a[aria-current]{color:var(--accT);box-shadow:0 2px 0 var(--red)}.cmpt{margin-top:28px}}
 .acch{margin:0 calc(-1*max(5vw,16px));letter-spacing:0}.acch button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;min-height:68px;padding:10px max(5vw,16px);border:0;border-radius:0;background:none;color:var(--ink);text-align:left;font:600 20px/1.15 Oswald,Impact,sans-serif}
 .acch small{display:block;margin-top:4px;font:400 15px/1.3 "Source Sans 3",sans-serif;color:var(--muted)}.acch button::after{content:"▾";font:400 18px/1 sans-serif;color:var(--muted)}.acc.open .acch button::after{content:"▴"}.acch button:focus-visible{outline-offset:-3px}
-.fold{padding-block:0}.fold.open{padding-bottom:24px}.fold:not(.open)>.wrap,.fold h2:not(.acch){display:none}.fold .acch{display:block}
+.fold{padding-block:0}.fold.open{padding-bottom:24px}.dnm{display:inline-block;vertical-align:middle;margin-left:4px;padding:3px 9px 3px 7px;border-radius:12px;background:#1b7a43;color:#fff;font:600 13px/1.2 "Source Sans 3",sans-serif;letter-spacing:0}.dnm::before{content:'✓ '}.prg{display:flex;align-items:center;gap:8px;margin-top:6px;font-weight:600;color:var(--ink)}.prg i{flex:0 1 120px;height:7px;border-radius:4px;background:var(--rule);overflow:hidden}.prg b{display:block;height:100%;border-radius:4px;background:#1f8a4c}
+.fold:not(.open)>.wrap,.fold h2:not(.acch){display:none}.fold .acch{display:block}
 /* recreate a real situation: its own board beside the choices, and the outcome below */
 .stg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px 28px;align-items:start;margin-top:14px}.stfig{min-height:0;aspect-ratio:2;border-radius:6px;overflow:hidden;margin:10px 0 6px}.stfig canvas{outline-offset:-3px}#stc{cursor:pointer}.stl .btns{margin-top:10px}#situations [hidden]{display:none}
 .stg .cal{margin:0;display:grid;gap:12px}.stg .cal p{margin:0}.stg .cal .seg+label{margin-top:10px}.stg .cal label+.seg{margin-top:4px}#stWarn:empty,#stMsg:empty{display:none}#stGo{background:var(--red);border-color:var(--red);color:#fff;width:100%}
@@ -688,7 +689,7 @@ button.primary:not(:disabled){background-image:linear-gradient(#ffffff2b,#fff0 6
 
 </div>
 
-<footer class="band"><div class="wrap"><div class="thmb light"><h2 id="thmH">Colours</h2><div class="thm" role="group" aria-labelledby="thmH"></div></div><p class="cap build"><span id="build" data-n="254" data-d="2026-12-27">Build 254 · 27 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><div class="thmb light"><h2 id="thmH">Colours</h2><div class="thm" role="group" aria-labelledby="thmH"></div></div><p class="cap build"><span id="build" data-n="256" data-d="2026-12-27">Build 256 · 27 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -3251,10 +3252,15 @@ const LESSONS=[
   return`<p>Players say a go-around curves as it nears the end, and that is when these act: the dish's pull grows with distance from the centre, and the slow puck spends half its time in the last quarter of its slide. In the model the bend is small. With the same release on an open board, taking the spin away moves the finish ${Math.abs((rs.y-r1.y)*IN).toFixed(1)} cm, and making the board flat as well moves it a further ${Math.abs((r1.y-r2.y)*IN).toFixed(1)} cm. Most of the shot here is the angle. The size and even the direction of the spin bend are not measured ${TE}; fit them from your own throws under <a href="#calBend">Calibrate the bend</a>.</p>`},a:[['As set, without spin, and on a flat board',()=>lCmp([['As set',{}],['No spin',{s:0}],['No spin, flat board',{s:0,crown:0}]])]]},
  {t:'Where the model simplifies',b:()=>`<p>The simulator uses one curve across the board ${TE} (with any extra dish near the ends you set in the Table tab, ${+$('ed').value?$('edO').textContent:'none now'}) and even sand. Real boards are often more dished near the ends, wax and climate adjusters change how the puck runs, and players who curl a puck around a guard on their own table may see much more bend than this. Throw a few from the side with spin and compare with the simulator: if yours bend more, the bend calibration and the curve settings will show how much.</p>`}]}
 ];
+/* what is finished: a lesson once its last step has been open, a challenge once it was predicted right or done with a shot of your own */
+const DNK='sb-done';let DN={l:[],c:[]};try{const d=JSON.parse(localStorage.getItem(DNK));if(d)for(const k of['l','c'])if(Array.isArray(d[k]))DN[k]=[...new Set(d[k].filter(q=>typeof q=='string'))]}catch(e){}
+function dnAdd(w,k){if(DN[w].includes(k))return;DN[w].push(k);try{localStorage.setItem(DNK,JSON.stringify(DN))}catch(e){}dnUI()}
+function dnUI(){for(const[w,g,s,L]of[['l','lsGrid','techniques',LESSONS],['c','chGrid','challenges',CHS]]){let n=0;$(g).querySelectorAll('button[data-k]').forEach(b=>{const on=DN[w].includes(b.dataset.k),c=b.closest('.card');n+=on;c.classList.toggle('dn',on);b.firstChild.textContent=on?'Repeat':'Start';let q=c.querySelector('.dnm');if(on&&!q){q=document.createElement('span');q.className='dnm';q.textContent='Done';c.querySelector('h3').append(' ',q)}else if(!on&&q)q.remove()});
+ const a=document.querySelector(`#${s} .acch small`);if(a){let e=a.querySelector('.prg');if(!e&&n){e=document.createElement('span');e.className='prg';a.append(e)}if(e){e.innerHTML=`<i><b style="width:${n/L.length*100}%"></b></i>${n==L.length?'All done':`${n} of ${L.length} done`}`}}}}
 function lsRender(){if(!LS)return;const l=LS.l,st=l.steps[LS.i],n=l.steps.length,j=LESSONS.indexOf(l);
  $('lsK').textContent=`Lesson ${j+1} of ${LESSONS.length}: ${l.name} · step ${LS.i+1} of ${n}`;$('lsT').textContent=st.t;$('lsB').innerHTML=st.b(LS.d);
  $('lsA').innerHTML=(st.a||[]).map(([lab],k)=>`<button data-j="${k}">${lab}</button>`).join('');
- $('lsPrev').disabled=LS.i==0;const last=LS.i==n-1;$('lsNext').textContent=last?(j<LESSONS.length-1?'Next lesson ▸':'Last step'):'Next ▸';$('lsNext').disabled=last&&j==LESSONS.length-1}
+ $('lsPrev').disabled=LS.i==0;const last=LS.i==n-1;$('lsNext').textContent=last?(j<LESSONS.length-1?'Next lesson ▸':'Last step'):'Next ▸';$('lsNext').disabled=last&&j==LESSONS.length-1;if(last)dnAdd('l',l.k)}
 function lsStart(k,i=0){if(GM.on){$('out').textContent='End the game first to start a lesson.';return}
  if(typeof chEnd=='function')chEnd();
  const l=LESSONS.find(q=>q.k==k);if(!l)return;
@@ -3802,14 +3808,14 @@ function chTable(){const k=B=>JSON.stringify(B.map(b=>[b.x,b.y,b.c]));if(k(BOARD
 function chRun(){if(!CH||CH.pick==null)return;const{c,d}=CH,back=chTable();
  const R=d.T.map(t=>sim({...params(t.s),others:BOARD,...t.o}));CH.R=R;CH.done=true;
  lastMode='one';play(d.T.map((t,i)=>({s:t.s,c:LVC[i%LVC.length],name:t.name,res:R[i]})));
- const right=chAnswer(c,R,d),hit=right.includes(CH.pick);CH.right=right;
+ const right=chAnswer(c,R,d),hit=right.includes(CH.pick);CH.right=right;if(hit)dnAdd('c',c.k);
  const each=c.ok?`<ul>${d.T.map((t,i)=>{const ok=c.ok(R[i],d);return`<li><b>${esc(t.name)}</b>: ${ok?'does it':'does not'}. Your puck ${chPos(R[i])}${R[i].others.length?`; ${R[i].others.map((o,j)=>`the ${PNAME[BOARD[j].c].toLowerCase()} puck ${o.moved<.002?'does not move':chPos(o)}`).join('; ')}`:''}.</li>`}).join('')}</ul>`:
   `<ul>${d.T.map((t,i)=>`<li><b>${esc(t.name)}</b>: your puck ${chPos(R[i])}${R[i].others.length?`; the ${PNAME[BOARD[0].c].toLowerCase()} puck ${chPos(R[i].others[0])}`:''}.</li>`).join('')}</ul>`;
  $('chOut').innerHTML=`<p class="chv ${hit?'yes':'no'}">${hit?'You were right.':'Not this time.'} ${right.length==1?`In the simulator the answer is “${esc(d.ch[right[0]])}”.`:right.length?`In the simulator ${right.map(i=>chLet(i)).join(' and ')} all do it.`:'At your settings none of the answers fits what the simulator does: see why below.'}</p>${back}${each}${c.why(R,d)}<p class="cap">The shots are thrown in the simulator at your current settings (sand, board curve and any calibrations), so the answer can change if those change. Dark, orange and purple paths are A, B and C.</p>`;
  chRender();return{right,hit}}
 /* try your own: the sliders as they are, against the challenge's goal */
 function chOwn(){if(!CH||!CH.c.ok)return null;const{c,d}=CH,back=chTable(),r=sim({...params(shot),others:BOARD});lastMode='one';
- play([{s:shot,c:COL[shot],name:'Your shot',res:r}]);const ok=c.ok(r,d);
+ play([{s:shot,c:COL[shot],name:'Your shot',res:r}]);const ok=c.ok(r,d);if(ok)dnAdd('c',c.k);
  $('chOut').innerHTML=`<p class="chv ${ok?'yes':'no'}">${ok?'Your shot does it.':'Not quite.'}</p>${back}<p>Your puck ${chPos(r)}${r.others.length?`; ${r.others.map((o,j)=>`the ${PNAME[BOARD[j].c].toLowerCase()} puck ${o.moved<.002?'does not move':chPos(o)}`).join('; ')}`:''}. ${r.hit0?`You met the first puck ${ahFull(r.hit0.cut)} (a ${r.hit0.cut.toFixed(0)}° cut) at ${lms(r.hit0.vA)}.`:''} Change the sliders under the table (release speed, start position, wrist push, shot type) and press <b>Check my shot</b> again, or press Shoot to see the cloud and ghost stops for it.</p>`;
  $('chA').innerHTML=`<button id="chCheck" class="primary">Check my shot</button><button id="chAgain">Predict again</button>${CHS.indexOf(c)<CHS.length-1?'<button id="chNext">Next challenge ▸</button>':''}`;return{ok,r}}
 function chEnd(){CH=null;$('ch').hidden=true}
@@ -4002,7 +4008,7 @@ $('shCode').addEventListener('input',()=>{$('shCopy').hidden=true});
 $('shLoad').onclick=()=>{const d=shDecode($('shCode').value);if(!d){$('shOut').textContent='That is not a setup code this page can read. A code starts with "setup-" and holds only letters, digits and hyphens.';return}shApply(d)};
 /* a copy of what this browser holds, as text: "SBN1.", the kept entries as base64, and a check sum, so a code that lost its end is noticed.
    The loaders above check every number when the page opens again; text that could be read as markup is refused here. The practice plan is left out, since the page works it out again */
-const MVK={'sb-cg':0,'sb-mu':'your sand','sb-ec':'your bounce','sb-muc':'your puck grip','sb-lags':0,'sb-rel':'your consistency','sb-log':d=>mvN(d.r,'logged shot'),'sb-prac':d=>mvN(d.s,'practice drill'),'sb-sits':d=>mvN(d.list,'saved situation'),'sb-game':'game records'},
+const MVK={'sb-cg':0,'sb-mu':'your sand','sb-ec':'your bounce','sb-muc':'your puck grip','sb-lags':0,'sb-rel':'your consistency','sb-log':d=>mvN(d.r,'logged shot'),'sb-prac':d=>mvN(d.s,'practice drill'),'sb-sits':d=>mvN(d.list,'saved situation'),'sb-game':'game records','sb-done':'finished lessons'},
  MVS=['crown','sag','ed','edL','beta','rel'],mvN=(a,n)=>Array.isArray(a)&&a.length?`${a.length} ${n}${a.length>1?'s':''}`:'',
  mvSum=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
 function mvMake(){save();const k={};for(const n in MVK){const v=localStorage.getItem(n);if(v!=null)k[n]=v}const s=JSON.parse(localStorage.getItem(SK)||'{}');
@@ -4396,7 +4402,7 @@ function accFirst(){if(WIDE.matches&&PAGE!='play'){const S=[...document.querySel
 document.querySelectorAll('[data-page]>section.band').forEach(sec=>{const h=sec.querySelector('h2');if(!h||!sec.id)return;const a=document.createElement('h2');a.className='acch';const nl=document.querySelector(`nav .sub a[href="#${sec.id}"]`);a.innerHTML=`<button aria-expanded="false">${ACCI[sec.id]?gIc(ACCI[sec.id]):''}<span>${nl?nl.innerHTML:h.innerHTML}${ACCT[sec.id]?`<small>${ACCT[sec.id]}</small>`:''}</span></button>`;sec.prepend(a);sec.classList.add('acc');
  a.firstChild.onclick=()=>{const on=!sec.classList.contains('open');accShow(sec,on);if(on)scrollTo({top:sec.getBoundingClientRect().top+scrollY-$('nav').offsetHeight})}});
 WIDE.addEventListener('change',accFirst);{/* a reload keeps the open section, such as a drill or a shot being typed in */let e=null;try{e=$(sessionStorage.getItem('sb-sec'))}catch(x){}if(e&&pageOf(e)==PAGE&&PAGE!='play'&&e.matches('section.acc'))accShow(e,true)}
-accOn=true;accFirst();secDraw();
+dnUI();accOn=true;accFirst();secDraw();
 /* bring a control into view: show its part of the page, open the tab and any folded card it sits in (used by links in the text, and by the tests) */
 function reveal(sel){const el=typeof sel=='string'?document.querySelector(sel):sel;if(!el)return false;if(el.id=='calSand')cgGo(1);if(el.id=='calBounce')cgGo(2);const pg=pageOf(el);if(pg&&pg!=PAGE)pageShow(pg);const ac=el.closest('section.acc');if(ac&&!ac.classList.contains('open'))accShow(ac,true);if(el.closest('#viewRow'))vwMore(true);
  for(let p=el;p;p=p.parentElement){if(p.tagName=='DETAILS')p.open=true;if(p.dataset&&p.dataset.tab!=null&&p.parentElement&&p.parentElement.dataset.tabset){const P=[...p.parentElement.querySelectorAll(':scope>[data-tab]')];if(p.hidden)tabShow(p.parentElement.dataset.tabset,P.indexOf(p))}}return true}
