@@ -1,7 +1,7 @@
 {
-  "name": "Shuffleboard shot physics",
-  "short_name": "Shuffleboard",
-  "description": "Table shuffleboard shots, simulated and explained.",
+  "name": "Shufflin’ – Table Shuffleboard",
+  "short_name": "Shufflin’",
+  "description": "A realistic table shuffleboard game, with a practice simulator and lessons on every shot.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
