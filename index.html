@@ -689,7 +689,7 @@ button.primary:not(:disabled){background-image:linear-gradient(#ffffff2b,#fff0 6
 
 </div>
 
-<footer class="band"><div class="wrap"><div class="thmb light"><h2 id="thmH">Colours</h2><div class="thm" role="group" aria-labelledby="thmH"></div></div><p class="cap build"><span id="build" data-n="256" data-d="2026-12-27">Build 256 · 27 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
+<footer class="band"><div class="wrap"><div class="thmb light"><h2 id="thmH">Colours</h2><div class="thm" role="group" aria-labelledby="thmH"></div></div><p class="cap build"><span id="build" data-n="258" data-d="2026-12-27">Build 258 · 27 Dec 2026</span>. The same build number on GitHub and on the live page means they match.</p></div></footer>
 
 <script id="src3">
 window.start3=()=>{
@@ -4007,7 +4007,7 @@ $('shCopy').onclick=async()=>{const t=$('shCode').value;
 $('shCode').addEventListener('input',()=>{$('shCopy').hidden=true});
 $('shLoad').onclick=()=>{const d=shDecode($('shCode').value);if(!d){$('shOut').textContent='That is not a setup code this page can read. A code starts with "setup-" and holds only letters, digits and hyphens.';return}shApply(d)};
 /* a copy of what this browser holds, as text: "SBN1.", the kept entries as base64, and a check sum, so a code that lost its end is noticed.
-   The loaders above check every number when the page opens again; text that could be read as markup is refused here. The practice plan is left out, since the page works it out again */
+   The loaders above check every number when the page opens again; text that could be read as markup is refused here, except in players' names (nm, vs), which are always shown as plain text. The practice plan is left out, since the page works it out again */
 const MVK={'sb-cg':0,'sb-mu':'your sand','sb-ec':'your bounce','sb-muc':'your puck grip','sb-lags':0,'sb-rel':'your consistency','sb-log':d=>mvN(d.r,'logged shot'),'sb-prac':d=>mvN(d.s,'practice drill'),'sb-sits':d=>mvN(d.list,'saved situation'),'sb-game':'game records','sb-done':'finished lessons'},
  MVS=['crown','sag','ed','edL','beta','rel'],mvN=(a,n)=>Array.isArray(a)&&a.length?`${a.length} ${n}${a.length>1?'s':''}`:'',
  mvSum=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
@@ -4015,20 +4015,21 @@ function mvMake(){save();const k={};for(const n in MVK){const v=localStorage.get
  const b=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({k,t:{sand:s.sand,rev:s.rev,sl:Object.fromEntries(MVS.map(i=>[i,(s.sl||{})[i]]))}}))));return`SBN1.${b}.${mvSum(b)}`}
 function mvRead(t){const m=String(t||'').replace(/\s+/g,'').match(/SBN1\.([A-Za-z0-9+/=]+)\.([0-9a-z]+)/);if(!m||mvSum(m[1])!=m[2])return null;
  try{const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0)))),k={},say=[];if(!d||!d.k||typeof d.k!='object')return null;
-  for(const n in MVK){const v=d.k[n];if(typeof v!='string'||v.length>4e5)continue;const o=JSON.parse(v),z=JSON.stringify(o);if(n!='sb-sits'&&/[<>&]|\\"/.test(z))return null;k[n]=z;const w=MVK[n],s=typeof w=='function'?w(o||{}):w;if(s)say.push(s)}
+  for(const n in MVK){const v=d.k[n];if(typeof v!='string'||v.length>4e5)continue;const o=JSON.parse(v),z=JSON.stringify(o),y=n=='sb-game'&&o?JSON.stringify({...o,nm:0,vs:0}):z;if(n!='sb-sits'&&/[<>&]|\\"/.test(y))return null;k[n]=z;const w=MVK[n],s=typeof w=='function'?w(o||{}):w;if(s)say.push(s)}
   return{k,t:d.t&&typeof d.t=='object'?d.t:{},say:[...say,'the board settings']}}catch(e){return null}}
 /* write the entries and open the page again, so that everything is read and checked as on any visit. Entries the copy does not have stay as they are */
 function mvPut(d){const s=JSON.parse(localStorage.getItem(SK)||'{}'),T=d.t;if(typeof T.sand=='string')s.sand=T.sand;if(typeof T.rev=='boolean')s.rev=T.rev;s.sl=s.sl||{};MVS.forEach(i=>{if(T.sl&&Number.isFinite(T.sl[i]))s.sl[i]=T.sl[i]});
  save=()=>{};for(const n in d.k)localStorage.setItem(n,d.k[n]);localStorage.setItem(SK,JSON.stringify(s));localStorage.removeItem('sb-plan')}
-const mvList=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0];
+/* a moment for the browser to store it all first */
+const mvOpen=()=>setTimeout(()=>location.reload(),400),mvList=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0];
 $('mvGo').onclick=async()=>{let c;try{c=mvMake()}catch(e){$('mvOut').textContent='This browser does not let the page keep anything, so there is nothing to copy.';return}
  $('mvCode').value=c;$('mvCode').hidden=false;const has=`It holds ${mvList(mvRead(c).say)}.`;
  try{await navigator.clipboard.writeText(c);$('mvOut').textContent=`Copied. ${has} Send it to yourself, in an email for example, and paste it in this same place on the other device.`}
  catch(e){$('mvCode').select();$('mvOut').textContent=`Copying was blocked here, but the code is selected in the box: copy it with Ctrl+C, or with a long press on a phone. ${has}`}};
 $('mvIn').addEventListener('input',()=>{const t=$('mvIn').value.trim(),d=t&&mvRead(t);$('mvLoad').hidden=!d;$('mvSay').textContent=!t?'':d?`This code holds ${mvList(d.say)}. They take the place of what is here.`:'That is not a whole code. It starts with "SBN1." and has to be copied to its very end.'});
-$('mvLoad').onclick=()=>{const d=mvRead($('mvIn').value);if(!d)return;try{const old=mvMake(),gone=Object.keys(d.k).filter(n=>localStorage.getItem(n)==null);mvPut(d);sessionStorage.setItem('sb-mv',JSON.stringify({old,gone,say:mvList(d.say)}));$('mvSay').textContent='Loaded. If the page does not open again by itself, reload it.';location.reload()}catch(e){$('mvSay').textContent='This browser does not let the page keep anything, so the code can\'t be loaded here.'}};
+$('mvLoad').onclick=()=>{const d=mvRead($('mvIn').value);if(!d)return;try{const old=mvMake(),gone=Object.keys(d.k).filter(n=>localStorage.getItem(n)==null);mvPut(d);sessionStorage.setItem('sb-mv',JSON.stringify({old,gone,say:mvList(d.say)}));$('mvSay').textContent='Loaded. If the page does not open again by itself, reload it.';mvOpen()}catch(e){$('mvSay').textContent='This browser does not let the page keep anything, so the code can\'t be loaded here.'}};
 {let u=null;try{u=JSON.parse(sessionStorage.getItem('sb-mv'))}catch(e){}if(u&&u.old){$('mvSay').textContent=`Loaded: ${u.say}.`;$('mvUndo').hidden=false;
- $('mvUndo').onclick=()=>{const d=mvRead(u.old);if(!d)return;mvPut(d);u.gone.forEach(n=>localStorage.removeItem(n));sessionStorage.removeItem('sb-mv');location.reload()}}}
+ $('mvUndo').onclick=()=>{const d=mvRead(u.old);if(!d)return;mvPut(d);u.gone.forEach(n=>localStorage.removeItem(n));sessionStorage.removeItem('sb-mv');mvOpen()}}}
 function shFromHash(){const h=decodeURIComponent(location.hash||'');if(!/^#setup-/i.test(h))return;try{if(localStorage.getItem('sb-shared')==h.slice(1))return}catch(e){}const d=shDecode(h);
  if(!d){$('shOut').textContent='The link held a setup this page could not read, so your own settings are shown.';return}
  if(shApply(d)){shSeen(h.slice(1));$('shCode').value=h.slice(1);$('shCopy').hidden=true;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
@@ -4060,7 +4061,7 @@ function load(){let d;try{d=JSON.parse(localStorage.getItem(SK))}catch(e){}if(!d
  hLab();
 }
 load();
-['change','click','pointerup'].forEach(ev=>document.addEventListener(ev,()=>setTimeout(save,0)));
+['change','click','pointerup'].forEach(ev=>document.addEventListener(ev,()=>setTimeout(()=>save(),0)/* looked up when it runs: mvPut switches it off */));
 bdChanged(false);gameUI();refresh();slowCalc();if(GM.on){drawT();mcBefore()}else all();drawS(performance.now());playH();
 cgRender();rcRender();/* the guide's results step reads the sand setting that load() just put back */
 shFromHash();/* a shared setup in the link wins over what this browser remembered */
