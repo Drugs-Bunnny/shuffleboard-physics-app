@@ -2,7 +2,11 @@
   "name": "Shufflin’ – Table Shuffleboard",
   "short_name": "Shufflin’",
   "description": "A realistic table shuffleboard game, with a practice simulator and lessons on every shot.",
+  "id": "./",
   "lang": "en",
+  "dir": "ltr",
+  "categories": ["games", "sports"],
+  "orientation": "any",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -13,5 +17,10 @@
     {"src": "icons/round-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
     {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
     {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "screenshots": [
+    {"src": "screens/game.jpg", "sizes": "900x1800", "type": "image/jpeg", "form_factor": "narrow", "label": "A match against the computer"},
+    {"src": "screens/home.jpg", "sizes": "900x1800", "type": "image/jpeg", "form_factor": "narrow", "label": "Matches, the cup and seven other games"},
+    {"src": "screens/wide.jpg", "sizes": "1280x720", "type": "image/jpeg", "form_factor": "wide", "label": "A match in the bar"}
   ]
 }
