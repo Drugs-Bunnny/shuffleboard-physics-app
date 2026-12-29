@@ -20,7 +20,7 @@
   ],
   "screenshots": [
     {"src": "screens/game.jpg", "sizes": "900x1800", "type": "image/jpeg", "form_factor": "narrow", "label": "A match against the computer"},
-    {"src": "screens/home.jpg", "sizes": "900x1800", "type": "image/jpeg", "form_factor": "narrow", "label": "Matches, the cup and seven other games"},
+    {"src": "screens/home.jpg", "sizes": "900x1800", "type": "image/jpeg", "form_factor": "narrow", "label": "The menu, in the bar"},
     {"src": "screens/wide.jpg", "sizes": "1280x720", "type": "image/jpeg", "form_factor": "wide", "label": "A match in the bar"}
   ]
 }
